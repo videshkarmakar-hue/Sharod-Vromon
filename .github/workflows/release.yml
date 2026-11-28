@@ -1,0 +1,88 @@
+name: Build and Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and Publish Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set Up Android SDK tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install apktool
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apktool zipalign apksigner
+
+      - name: Build APK from apktool output
+        run: |
+          set -euo pipefail
+          APKTOOL_DIR="apktool-output"
+          OUT_DIR="build/release"
+          mkdir -p "$OUT_DIR"
+          APK_NAME="Sharod-Vromon-${{ github.ref_name }}.apk"
+          UNSIGNED="$OUT_DIR/unsigned.apk"
+          ALIGNED="$OUT_DIR/aligned.apk"
+          SIGNED="$OUT_DIR/$APK_NAME"
+
+          apktool b "$APKTOOL_DIR" -o "$UNSIGNED"
+
+          # zipalign (required before apksigner)
+          ZIPALIGN="$(command -v zipalign || true)"
+          if [ -z "$ZIPALIGN" ]; then
+            ZIPALIGN="$(find "$ANDROID_SDK_ROOT" -name zipalign -type f | head -n 1)"
+          fi
+          "$ZIPALIGN" -p -f 4 "$UNSIGNED" "$ALIGNED"
+
+          # Sign with debug keystore for CI-built APK (replace with release keystore/secrets for production signing)
+          DEBUG_KEYSTORE="$HOME/.android/debug.keystore"
+          if [ ! -f "$DEBUG_KEYSTORE" ]; then
+            mkdir -p "$HOME/.android"
+            keytool -genkeypair -v \
+              -keystore "$DEBUG_KEYSTORE" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+          APKSIGNER="$(command -v apksigner || true)"
+          if [ -z "$APKSIGNER" ]; then
+            APKSIGNER="$(find "$ANDROID_SDK_ROOT" -name apksigner -type f | head -n 1)"
+          fi
+          "$APKSIGNER" sign \
+            --ks "$DEBUG_KEYSTORE" \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --out "$SIGNED" \
+            "$ALIGNED"
+          "$APKSIGNER" verify --print-certs "$SIGNED"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: "Sharod Vromon ${{ github.ref_name }}"
+          generate_release_notes: true
+          make_latest: true
+          fail_on_unmatched_files: true
+          files: |
+            build/release/*.apk
