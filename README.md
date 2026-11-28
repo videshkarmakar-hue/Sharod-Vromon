@@ -1,3 +1,11 @@
+<p align="center">
+  <img
+    src="https://cdn.phototourl.com/member/2026-11-28-c2ff0ded-de73-4e30-ac86-bc56f1da56f2.png"
+    alt="Image Preview"
+    width="250"
+  />
+</p>
+
 # শারদ ভ্রমণ | Kolkata Durga Puja Guide
 
 ### Explore More. Plan Better. Celebrate Sharad.
