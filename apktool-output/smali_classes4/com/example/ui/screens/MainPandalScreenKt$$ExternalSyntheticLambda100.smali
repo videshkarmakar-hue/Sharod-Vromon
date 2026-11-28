@@ -1,0 +1,40 @@
+.class public final synthetic Lcom/example/ui/screens/MainPandalScreenKt$$ExternalSyntheticLambda100;
+.super Ljava/lang/Object;
+.source "D8$$SyntheticClass"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function1;
+
+
+# instance fields
+.field public final synthetic f$0:Lcom/example/ui/PandalViewModel;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/example/ui/PandalViewModel;)V
+    .locals 0
+
+    .line 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/example/ui/screens/MainPandalScreenKt$$ExternalSyntheticLambda100;->f$0:Lcom/example/ui/PandalViewModel;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
+
+    .line 0
+    iget-object v0, p0, Lcom/example/ui/screens/MainPandalScreenKt$$ExternalSyntheticLambda100;->f$0:Lcom/example/ui/PandalViewModel;
+
+    check-cast p1, Lcom/example/data/PandalItem;
+
+    invoke-static {v0, p1}, Lcom/example/ui/screens/MainPandalScreenKt;->MainPandalScreen$lambda$24$lambda$23(Lcom/example/ui/PandalViewModel;Lcom/example/data/PandalItem;)Lkotlin/Unit;
+
+    move-result-object p1
+
+    return-object p1
+.end method
