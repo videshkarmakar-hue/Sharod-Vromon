@@ -347,6 +347,21 @@
 
     .line 78
     .local v6, "json":Lorg/json/JSONObject;
+    const-string v7, "tag_name"
+
+    invoke-virtual {v6, v7}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_manifest
+
+    invoke-static {v6}, Lcom/example/data/update/GithubReleaseParser;->parse(Lorg/json/JSONObject;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_manifest
     const-string v7, "versionName"
 
     invoke-virtual {v6, v7, v5}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
