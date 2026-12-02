@@ -355,7 +355,7 @@
 
     const/4 v7, 0x0
 
-    invoke-static {v5, v6, v7, v2, v7}, Landroidx/compose/animation/core/AnimationSpecKt;->spring$default(FFLjava/lang/Object;ILjava/lang/Object;)Landroidx/compose/animation/core/SpringSpec;
+    invoke-static {}, Lcom/example/ui/motion/MotionKt;->emph()Landroidx/compose/animation/core/SpringSpec;
 
     move-result-object v5
 

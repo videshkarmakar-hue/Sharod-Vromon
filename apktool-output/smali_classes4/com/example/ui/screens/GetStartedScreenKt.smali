@@ -168,6 +168,12 @@
 
     .line 510
     :cond_6
+    move-object v0, v8
+
+    move-object/from16 v65, v9
+
+    goto/16 :goto_9
+
     sget-object v1, Landroidx/compose/ui/Modifier;->Companion:Landroidx/compose/ui/Modifier$Companion;
 
     check-cast v1, Landroidx/compose/ui/Modifier;
@@ -1178,7 +1184,7 @@
     .line 531
     sget-object v0, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getMedium()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v67
 
@@ -1841,9 +1847,9 @@
     nop
 
     .line 107
-    const/16 v8, 0x898
+    const/16 v8, 0x960
 
-    invoke-static {}, Landroidx/compose/animation/core/EasingKt;->getFastOutSlowInEasing()Landroidx/compose/animation/core/Easing;
+    invoke-static {}, Lcom/example/ui/motion/MotionKt;->curve()Landroidx/compose/animation/core/Easing;
 
     move-result-object v10
 
@@ -1890,11 +1896,11 @@
     .end local v5    # "infiniteTransition":Landroidx/compose/animation/core/InfiniteTransition;
     .local v4, "infiniteTransition":Landroidx/compose/animation/core/InfiniteTransition;
     .local v16, "uriHandler":Landroidx/compose/ui/platform/UriHandler;
-    const v5, 0x3f0ccccd    # 0.55f
+    const v5, 0x3f800000    # 1.0f
 
     move/from16 v17, v6
 
-    const v6, 0x3f733333    # 0.95f
+    const v6, 0x3f800000    # 1.0f
 
     move/from16 v18, v7
 
@@ -1933,9 +1939,9 @@
     nop
 
     .line 117
-    const/16 v6, 0x5dc
+    const/16 v6, 0x960
 
-    invoke-static {}, Landroidx/compose/animation/core/EasingKt;->getFastOutSlowInEasing()Landroidx/compose/animation/core/Easing;
+    invoke-static {}, Lcom/example/ui/motion/MotionKt;->curve()Landroidx/compose/animation/core/Easing;
 
     move-result-object v7
 
@@ -1979,7 +1985,7 @@
 
     .end local v6    # "glowAlpha$delegate":Landroidx/compose/runtime/State;
     .local v8, "glowAlpha$delegate":Landroidx/compose/runtime/State;
-    const v6, 0x3f847ae1    # 1.035f
+    const v6, 0x3f800000    # 1.0f
 
     move-object v11, v8
 
@@ -4371,7 +4377,7 @@
     .line 204
     sget-object v0, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v122
 
@@ -4446,7 +4452,7 @@
     move-result-object v137
 
     .line 200
-    const-string v117, "VV5.1.1.0"
+    const-string v117, "V5.1.1.3"
 
     const/16 v118, 0x0
 
@@ -6116,7 +6122,7 @@
     .line 281
     sget-object v0, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getNormal()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v127
 
@@ -8960,7 +8966,7 @@
 
     aput-object v3, v0, v21
 
-    const v3, 0x55e59a52
+    const v3, 0x1ff0895a
 
     invoke-static {v3}, Landroidx/compose/ui/graphics/ColorKt;->Color(I)J
 
@@ -10129,7 +10135,7 @@
 
     new-array v0, v8, [Landroidx/compose/ui/graphics/Color;
 
-    const-wide v158, 0xffff9e40L
+    const-wide v158, 0xff405a8fL
 
     invoke-static/range {v158 .. v159}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -10143,7 +10149,7 @@
 
     aput-object v2, v0, v21
 
-    const-wide v158, 0xffff6e40L
+    const-wide v158, 0xff6b86bdL
 
     invoke-static/range {v158 .. v159}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -10585,7 +10591,7 @@
     move-result-wide v187
 
     .line 447
-    const-wide v0, 0xff140f0aL
+    const-wide v0, 0xff111a2bL
 
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -10802,7 +10808,7 @@
     .line 458
     sget-object v0, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v189
 
@@ -10907,7 +10913,7 @@
 
     const v180, 0xfffe
 
-    const-string v156, "CRAFTED BY"
+    const-string v156, "Crafted by"
 
     move-object/from16 v177, v3
 
@@ -10982,7 +10988,7 @@
     move-result-object v156
 
     .line 470
-    const-wide v0, 0xffff9e40L
+    const-wide v0, 0xff405a8fL
 
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -11034,7 +11040,7 @@
     move-result-wide v187
 
     .line 478
-    const-wide v0, 0xfffff2e6L
+    const-wide v0, 0xffe4e9f2L
 
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -11077,7 +11083,7 @@
 
     const-wide/16 v160, 0x0
 
-    const-string v156, "VIDESH KARMAKAR"
+    const-string v156, "Videsh Karmakar"
 
     .end local v3    # "$composer\\153":Landroidx/compose/runtime/Composer;
     .restart local v177    # "$composer\\153":Landroidx/compose/runtime/Composer;

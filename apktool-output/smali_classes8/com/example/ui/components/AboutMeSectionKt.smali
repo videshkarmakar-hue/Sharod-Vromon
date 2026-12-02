@@ -401,7 +401,7 @@
     move-result-object v23
 
     .line 107
-    const-wide v16, 0xffff3333L
+    const-wide v16, 0xff6b86bdL
 
     invoke-static/range {v16 .. v17}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -3351,7 +3351,7 @@
     .line 215
     sget-object v3, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v101
 
@@ -3415,7 +3415,7 @@
     move-result-object v116
 
     .line 210
-    const-string v96, "Explore  \u2022  Navigate  \u2022  Celebrate"
+    const-string v96, "Explore  /  Navigate  /  Celebrate"
 
     const/16 v97, 0x0
 
@@ -5252,7 +5252,7 @@
     .line 268
     sget-object v3, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getNormal()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v101
 
@@ -5674,7 +5674,7 @@
     .line 301
     sget-object v3, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getMedium()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v101
 
@@ -5742,7 +5742,7 @@
 
     const v120, 0xfffe
 
-    const-string v96, "Creative Developer \u2022 Music Producer \u2022 Graphics Designer"
+    const-string v96, "Creative Developer / Music Producer / Graphics Designer"
 
     move-object/from16 v117, v7
 
@@ -7678,7 +7678,7 @@
     .line 358
     sget-object v3, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v123
 
@@ -7734,7 +7734,7 @@
     move-result-object v138
 
     .line 353
-    const-string v118, "Explore \u2022 Navigate \u2022 Celebrate"
+    const-string v118, "Explore / Navigate / Celebrate"
 
     const/16 v119, 0x0
 
@@ -9826,7 +9826,7 @@
     .line 409
     sget-object v2, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v2}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getMedium()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v2}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v57
 
@@ -9906,7 +9906,7 @@
 
     const v76, 0xfffe
 
-    const-string v52, "Version V5.1.1.0"
+    const-string v52, "Version V5.1.1.3"
 
     move-object/from16 v73, v4
 
@@ -10108,7 +10108,7 @@
     .line 428
     sget-object v2, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v2}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v2}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v100
 
@@ -12749,7 +12749,7 @@
     .line 505
     sget-object v3, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v81
 
@@ -15851,7 +15851,7 @@
     .line 599
     sget-object v3, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getNormal()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v125
 
@@ -16123,7 +16123,7 @@
     .line 618
     sget-object v3, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getNormal()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v3}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v125
 
@@ -16171,7 +16171,7 @@
 
     const v88, 0xfffe
 
-    const-string v64, "\u09b6\u09be\u09b0\u09a6 \u09ad\u09cd\u09b0\u09ae\u09a3 \u2022 V5.1.1.0"
+    const-string v64, "\u09b6\u09be\u09b0\u09a6 \u09ad\u09cd\u09b0\u09ae\u09a3 / V5.1.1.3"
 
     move-object/from16 v85, v9
 

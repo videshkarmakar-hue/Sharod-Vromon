@@ -1339,7 +1339,7 @@
     .line 825
     sget-object v8, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v8}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getMedium()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v8}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v76
 
@@ -2678,7 +2678,7 @@
 
     const/4 v3, 0x4
 
-    invoke-static {v6, v14, v2, v3, v2}, Landroidx/compose/animation/core/AnimationSpecKt;->spring$default(FFLjava/lang/Object;ILjava/lang/Object;)Landroidx/compose/animation/core/SpringSpec;
+    invoke-static {}, Lcom/example/ui/motion/MotionKt;->emph()Landroidx/compose/animation/core/SpringSpec;
 
     move-result-object v3
 
@@ -2735,9 +2735,9 @@
     .line 146
     new-instance v0, Landroidx/compose/animation/core/CubicBezierEasing;
 
-    const v3, 0x3dcccccd    # 0.1f
+    const/4 v3, 0x0
 
-    const/high16 v5, 0x3e800000    # 0.25f
+    const v5, 0x3e4ccccd    # 0.2f
 
     const/high16 v6, 0x3f800000    # 1.0f
 
@@ -2746,7 +2746,7 @@
     check-cast v0, Landroidx/compose/animation/core/Easing;
 
     .line 144
-    const/16 v3, 0xbe
+    const/16 v3, 0xb4
 
     move/from16 v6, p5
 
@@ -2799,7 +2799,7 @@
     move-wide/from16 v16, v5
 
     .line 153
-    const/16 v0, 0x96
+    const/16 v0, 0x8c
 
     const/4 v5, 0x6
 
@@ -5068,12 +5068,12 @@
 
     if-eqz v7, :cond_b
 
-    const-wide v7, 0xff4b5563L
+    const-wide v7, 0xff5f708cL
 
     goto :goto_7
 
     :cond_b
-    const-wide v7, 0xffcbd5e1L
+    const-wide v7, 0xffb7c4daL
 
     :goto_7
     invoke-static {v7, v8}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
@@ -7437,7 +7437,7 @@
     .line 288
     sget-object v1, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v164
 
@@ -8573,12 +8573,12 @@
 
     if-eqz v1, :cond_2b
 
-    const-wide v1, 0xffffb703L
+    const-wide v1, 0xff405a8fL
 
     goto :goto_20
 
     :cond_2b
-    const-wide v1, 0xffc05a00L
+    const-wide v1, 0xff405a8fL
 
     :goto_20
     invoke-static {v1, v2}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
@@ -8697,12 +8697,12 @@
 
     if-eqz v1, :cond_2c
 
-    const-wide v1, 0xffffb703L
+    const-wide v1, 0xff405a8fL
 
     goto :goto_21
 
     :cond_2c
-    const-wide v1, 0xffb45309L
+    const-wide v1, 0xff405a8fL
 
     :goto_21
     invoke-static {v1, v2}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
@@ -10320,7 +10320,7 @@
     .line 382
     sget-object v1, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getMedium()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v108
 
@@ -12722,7 +12722,7 @@
     .line 446
     sget-object v1, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getMedium()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v164
 
@@ -15695,7 +15695,7 @@
     .line 504
     sget-object v1, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v164
 
@@ -18441,7 +18441,7 @@
     .line 584
     sget-object v1, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v164
 
@@ -19747,7 +19747,7 @@
     .line 652
     if-eqz v3, :cond_75
 
-    const-wide v6, 0xff0f2027L
+    const-wide v6, 0xff162034L
 
     invoke-static {v6, v7}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -21927,7 +21927,7 @@
     :goto_2
     sget-object v1, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v7
 

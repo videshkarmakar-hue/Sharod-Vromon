@@ -236,7 +236,7 @@
     move-result-object v3
 
     .line 691
-    invoke-static {}, Landroidx/compose/animation/core/EasingKt;->getFastOutSlowInEasing()Landroidx/compose/animation/core/Easing;
+    invoke-static {}, Lcom/example/ui/motion/MotionKt;->curve()Landroidx/compose/animation/core/Easing;
 
     move-result-object v1
 

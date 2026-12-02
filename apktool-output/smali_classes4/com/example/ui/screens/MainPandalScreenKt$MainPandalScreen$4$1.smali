@@ -291,11 +291,11 @@
     .line 318
     new-instance v1, Landroidx/compose/animation/core/CubicBezierEasing;
 
-    const v2, 0x3dcccccd    # 0.1f
+    const/4 v2, 0x0
 
     const/high16 v5, 0x3f800000    # 1.0f
 
-    const/high16 v6, 0x3e800000    # 0.25f
+    const v6, 0x3e4ccccd    # 0.2f
 
     invoke-direct {v1, v6, v2, v6, v5}, Landroidx/compose/animation/core/CubicBezierEasing;-><init>(FFFF)V
 

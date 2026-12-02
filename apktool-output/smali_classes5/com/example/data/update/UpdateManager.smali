@@ -139,7 +139,7 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Lcom/example/data/update/UpdateRepository;Lokhttp3/OkHttpClient;)V
-    .locals 2
+    .locals 6
     .param p1, "context"    # Landroid/content/Context;
     .param p2, "repository"    # Lcom/example/data/update/UpdateRepository;
     .param p3, "httpClient"    # Lokhttp3/OkHttpClient;
@@ -169,14 +169,71 @@
     iput-object p3, p0, Lcom/example/data/update/UpdateManager;->httpClient:Lokhttp3/OkHttpClient;
 
     .line 36
-    const-string v0, "V5.1.1.0"
+    # Read the installed version at runtime: the build's own versionCode can never
+    # drift from the APK that is actually installed, which is what made earlier
+    # releases offer an update, download it, reject it as "not newer" and loop.
+    const-string v0, "V5.1.1.3"
 
+    const-wide/16 v2, 0x13f9
+
+
+    :try_start_um
+    iget-object v1, p0, Lcom/example/data/update/UpdateManager;->context:Landroid/content/Context;
+
+    invoke-virtual {v1}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v1
+
+    iget-object v4, p0, Lcom/example/data/update/UpdateManager;->context:Landroid/content/Context;
+
+    invoke-virtual {v4}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v4
+
+    const/4 v5, 0x0
+
+    invoke-virtual {v1, v4, v5}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+
+    move-result-object v1
+
+    iget-object v4, v1, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
+
+    if-eqz v4, :cond_um_name
+
+    move-object v0, v4
+
+    :cond_um_name
+    sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v5, 0x1c
+
+    if-lt v4, v5, :cond_um_legacy
+
+    invoke-virtual {v1}, Landroid/content/pm/PackageInfo;->getLongVersionCode()J
+
+    move-result-wide v4
+
+    move-wide v2, v4
+
+    goto :cond_um_version_done
+
+    :cond_um_legacy
+    iget v4, v1, Landroid/content/pm/PackageInfo;->versionCode:I
+
+    int-to-long v4, v4
+
+    move-wide v2, v4
+
+    :cond_um_version_done
+    :try_end_um
+    .catch Ljava/lang/Exception; {:try_start_um .. :try_end_um} :catch_um
+
+    :catch_um
+    .line 36
     iput-object v0, p0, Lcom/example/data/update/UpdateManager;->currentVersionName:Ljava/lang/String;
 
     .line 37
-    const-wide/16 v0, 0x13f6
-
-    iput-wide v0, p0, Lcom/example/data/update/UpdateManager;->currentVersionCode:J
+    iput-wide v2, p0, Lcom/example/data/update/UpdateManager;->currentVersionCode:J
 
     .line 38
     iget-object v0, p0, Lcom/example/data/update/UpdateManager;->context:Landroid/content/Context;

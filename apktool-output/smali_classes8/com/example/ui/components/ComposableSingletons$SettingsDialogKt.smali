@@ -270,7 +270,7 @@
 
     invoke-direct {v0}, Lcom/example/ui/components/ComposableSingletons$SettingsDialogKt$$ExternalSyntheticLambda8;-><init>()V
 
-    const v1, 0x1f69365c
+    const v1, 0x1f405a8f
 
     invoke-static {v1, v2, v0}, Landroidx/compose/runtime/internal/ComposableLambdaKt;->composableLambdaInstance(IZLjava/lang/Object;)Landroidx/compose/runtime/internal/ComposableLambda;
 
@@ -735,7 +735,7 @@
 
     const-string v4, "com.example.ui.components.ComposableSingletons$SettingsDialogKt.lambda$526988892.<anonymous> (SettingsDialog.kt:1487)"
 
-    const v5, 0x1f69365c
+    const v5, 0x1f405a8f
 
     invoke-static {v5, v0, v1, v4}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
 

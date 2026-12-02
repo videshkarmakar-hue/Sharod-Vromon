@@ -908,7 +908,7 @@
     move-result-object v26
 
     .line 50
-    const/16 v0, 0x190
+    const/16 v0, 0xdc
 
     move/from16 v17, v3
 
@@ -924,7 +924,7 @@
     .end local v4    # "materialized\\2":Landroidx/compose/ui/Modifier;
     .local v17, "$changed\\1":I
     .local v18, "materialized\\2":Landroidx/compose/ui/Modifier;
-    invoke-static {v0, v1, v3, v4, v3}, Landroidx/compose/animation/core/AnimationSpecKt;->tween$default(IILandroidx/compose/animation/core/Easing;ILjava/lang/Object;)Landroidx/compose/animation/core/TweenSpec;
+    invoke-static {}, Lcom/example/ui/motion/MotionKt;->base()Landroidx/compose/animation/core/TweenSpec;
 
     move-result-object v0
 

@@ -211,7 +211,7 @@
     nop
 
     .line 841
-    invoke-static {}, Landroidx/compose/animation/core/EasingKt;->getFastOutSlowInEasing()Landroidx/compose/animation/core/Easing;
+    invoke-static {}, Lcom/example/ui/motion/MotionKt;->curve()Landroidx/compose/animation/core/Easing;
 
     move-result-object v3
 
@@ -220,7 +220,7 @@
 
     const/4 v5, 0x0
 
-    const/16 v6, 0x1c2
+    const/16 v6, 0x190
 
     const/4 v7, 0x0
 

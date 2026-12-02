@@ -1794,7 +1794,7 @@
     .line 522
     sget-object v0, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v31
 
@@ -4464,7 +4464,7 @@
     .line 1533
     sget-object v1, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getMedium()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v1}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v86
 
@@ -4522,7 +4522,7 @@
 
     const v105, 0xfffe
 
-    const-string v81, "Century-Old Kolkata Heritage Traditions \u2022 2x tap for shortcuts"
+    const-string v81, "Century-Old Kolkata Heritage Traditions / 2x tap for shortcuts"
 
     move-object/from16 v102, v4
 

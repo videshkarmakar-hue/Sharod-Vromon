@@ -12,9 +12,9 @@
 
 .field public static final MAPS_API_KEY:Ljava/lang/String; = "AIzaSyPlaceholderSharadBhromonMapsKey"
 
-.field public static final VERSION_CODE:I = 0x13f6
+.field public static final VERSION_CODE:I = 0x13f9
 
-.field public static final VERSION_NAME:Ljava/lang/String; = "V5.1.1.0"
+.field public static final VERSION_NAME:Ljava/lang/String; = "V5.1.1.3"
 
 
 # direct methods

@@ -716,7 +716,7 @@
 
     move-result-object v5
 
-    const-string v6, "\n\nApp version: V5.1.1.0\nDevice: Android"
+    const-string v6, "\n\nApp version: V5.1.1.3\nDevice: Android"
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1312,7 +1312,7 @@
 
     .end local v6    # "$this$forEach\\8":Ljava/util/Map;
     .local v24, "$this$forEach\\8":Ljava/util/Map;
-    const-string v6, "   \u2022 "
+    const-string v6, "   / "
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -586,7 +586,7 @@
 
     const/4 v15, 0x0
 
-    invoke-static {v0, v9, v15, v10, v15}, Landroidx/compose/animation/core/AnimationSpecKt;->spring$default(FFLjava/lang/Object;ILjava/lang/Object;)Landroidx/compose/animation/core/SpringSpec;
+    invoke-static {}, Lcom/example/ui/motion/MotionKt;->emph()Landroidx/compose/animation/core/SpringSpec;
 
     move-result-object v0
 
@@ -641,16 +641,16 @@
     .line 95
     new-instance v9, Landroidx/compose/animation/core/CubicBezierEasing;
 
-    const v10, 0x3dcccccd    # 0.1f
+    const/4 v10, 0x0
 
-    const/high16 v11, 0x3e800000    # 0.25f
+    const v11, 0x3e4ccccd    # 0.2f
 
     invoke-direct {v9, v11, v10, v11, v5}, Landroidx/compose/animation/core/CubicBezierEasing;-><init>(FFFF)V
 
     check-cast v9, Landroidx/compose/animation/core/Easing;
 
     .line 93
-    const/16 v5, 0xbe
+    const/16 v5, 0xb4
 
     const/4 v10, 0x2
 
@@ -4623,7 +4623,7 @@
     .line 172
     sget-object v0, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v184
 
@@ -6076,7 +6076,7 @@
     .line 205
     sget-object v0, Landroidx/compose/ui/text/font/FontWeight;->Companion:Landroidx/compose/ui/text/font/FontWeight$Companion;
 
-    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
+    invoke-virtual {v0}, Landroidx/compose/ui/text/font/FontWeight$Companion;->getExtraBold()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v178
 

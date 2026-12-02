@@ -290,6 +290,9 @@
     .param p0, "size"    # F
 
     .line 129
+    # Editorial theme: collapse every dp-based rounded rectangle to square corners.
+    const/4 p0, 0x0
+
     invoke-static {p0}, Landroidx/compose/foundation/shape/CornerSizeKt;->CornerSize-0680j_4(F)Landroidx/compose/foundation/shape/CornerSize;
 
     move-result-object v0

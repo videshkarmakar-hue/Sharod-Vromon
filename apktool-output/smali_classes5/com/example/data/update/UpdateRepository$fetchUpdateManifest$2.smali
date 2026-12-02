@@ -72,7 +72,7 @@
 
 # direct methods
 .method constructor <init>(Ljava/lang/String;Lcom/example/data/update/UpdateRepository;Lkotlin/coroutines/Continuation;)V
-    .locals 1
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -99,7 +99,7 @@
 
 # virtual methods
 .method public final create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-    .locals 3
+    .registers 6
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -126,7 +126,7 @@
 .end method
 
 .method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 1
+    .registers 4
 
     check-cast p1, Lkotlinx/coroutines/CoroutineScope;
 
@@ -140,7 +140,7 @@
 .end method
 
 .method public final invoke(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-    .locals 2
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -170,7 +170,7 @@
 .end method
 
 .method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 6
+    .registers 8
     .param p1, "$result"    # Ljava/lang/Object;
 
     invoke-static {}, Lkotlin/coroutines/intrinsics/IntrinsicsKt;->getCOROUTINE_SUSPENDED()Ljava/lang/Object;
@@ -178,7 +178,7 @@
     .line 26
     iget v0, p0, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$2;->label:I
 
-    packed-switch v0, :pswitch_data_0
+    packed-switch v0, :pswitch_data_148
 
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -188,14 +188,14 @@
 
     throw v0
 
-    :pswitch_0
+    :pswitch_10
     invoke-static {p1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
 
     .line 27
     nop
 
     .line 29
-    :try_start_0
+    :try_start_14
     iget-object v0, p0, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$2;->$url:Ljava/lang/String;
 
     const-string v1, "https://"
@@ -206,7 +206,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_37
 
     .line 30
     sget-object v0, Lkotlin/Result;->Companion:Lkotlin/Result$Companion;
@@ -236,7 +236,7 @@
     return-object v0
 
     .line 35
-    :cond_0
+    :cond_37
     new-instance v0, Lokhttp3/Request$Builder;
 
     invoke-direct {v0}, Lokhttp3/Request$Builder;-><init>()V
@@ -285,6 +285,7 @@
     .local v0, "request":Lokhttp3/Request;
     iget-object v1, p0, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$2;->this$0:Lcom/example/data/update/UpdateRepository;
 
+    # getter for: Lcom/example/data/update/UpdateRepository;->client:Lokhttp3/OkHttpClient;
     invoke-static {v1}, Lcom/example/data/update/UpdateRepository;->access$getClient$p(Lcom/example/data/update/UpdateRepository;)Lokhttp3/OkHttpClient;
 
     move-result-object v1
@@ -303,7 +304,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_1
+    if-nez v3, :cond_a4
 
     .line 45
     invoke-virtual {v1}, Lokhttp3/Response;->code()I
@@ -362,45 +363,45 @@
 
     .line 51
     .end local v2    # "code":I
-    :cond_1
+    :cond_a4
     invoke-virtual {v1}, Lokhttp3/Response;->body()Lokhttp3/ResponseBody;
 
     move-result-object v3
 
-    if-eqz v3, :cond_2
+    if-eqz v3, :cond_af
 
     invoke-virtual {v3}, Lokhttp3/ResponseBody;->string()Ljava/lang/String;
 
     move-result-object v3
 
-    goto :goto_0
+    goto :goto_b0
 
-    :cond_2
+    :cond_af
     const/4 v3, 0x0
 
     .line 52
     .local v3, "responseBody":Ljava/lang/String;
-    :goto_0
+    :goto_b0
     move-object v4, v3
 
     check-cast v4, Ljava/lang/CharSequence;
 
-    if-eqz v4, :cond_4
+    if-eqz v4, :cond_bd
 
     invoke-static {v4}, Lkotlin/text/StringsKt;->isBlank(Ljava/lang/CharSequence;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_3
+    if-eqz v4, :cond_bc
 
-    goto :goto_1
+    goto :goto_bd
 
-    :cond_3
+    :cond_bc
     const/4 v2, 0x0
 
-    :cond_4
-    :goto_1
-    if-eqz v2, :cond_5
+    :cond_bd
+    :goto_bd
+    if-eqz v2, :cond_d7
 
     .line 53
     sget-object v2, Lkotlin/Result;->Companion:Lkotlin/Result$Companion;
@@ -430,25 +431,25 @@
     return-object v2
 
     .line 58
-    :cond_5
+    :cond_d7
     iget-object v2, p0, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$2;->this$0:Lcom/example/data/update/UpdateRepository;
 
     invoke-virtual {v2, v3}, Lcom/example/data/update/UpdateRepository;->parseManifestJson-IoAF18A(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v2
-    :try_end_0
-    .catch Ljava/net/UnknownHostException; {:try_start_0 .. :try_end_0} :catch_3
-    .catch Ljava/net/SocketTimeoutException; {:try_start_0 .. :try_end_0} :catch_2
-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_1
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_dd
+    .catch Ljava/net/UnknownHostException; {:try_start_14 .. :try_end_dd} :catch_12c
+    .catch Ljava/net/SocketTimeoutException; {:try_start_14 .. :try_end_dd} :catch_114
+    .catch Lorg/json/JSONException; {:try_start_14 .. :try_end_dd} :catch_fc
+    .catch Ljava/lang/Exception; {:try_start_14 .. :try_end_dd} :catch_de
 
     .end local v0    # "request":Lokhttp3/Request;
     .end local v1    # "response":Lokhttp3/Response;
     .end local v3    # "responseBody":Ljava/lang/String;
-    goto :goto_2
+    goto :goto_143
 
     .line 65
-    :catch_0
+    :catch_de
     move-exception v0
 
     .line 66
@@ -461,11 +462,11 @@
 
     move-result-object v2
 
-    if-nez v2, :cond_6
+    if-nez v2, :cond_eb
 
     const-string v2, "Unable to check for updates"
 
-    :cond_6
+    :cond_eb
     move-object v3, v0
 
     check-cast v3, Ljava/lang/Throwable;
@@ -482,11 +483,11 @@
 
     move-result-object v2
 
-    goto :goto_2
+    goto :goto_143
 
     .line 63
     .end local v0    # "e":Ljava/lang/Exception;
-    :catch_1
+    :catch_fc
     move-exception v0
 
     .line 64
@@ -514,10 +515,10 @@
     move-result-object v2
 
     .end local v0    # "e":Lorg/json/JSONException;
-    goto :goto_2
+    goto :goto_143
 
     .line 61
-    :catch_2
+    :catch_114
     move-exception v0
 
     .line 62
@@ -545,10 +546,10 @@
     move-result-object v2
 
     .end local v0    # "e":Ljava/net/SocketTimeoutException;
-    goto :goto_2
+    goto :goto_143
 
     .line 59
-    :catch_3
+    :catch_12c
     move-exception v0
 
     .line 60
@@ -577,7 +578,7 @@
 
     .line 66
     .end local v0    # "e":Ljava/net/UnknownHostException;
-    :goto_2
+    :goto_143
     invoke-static {v2}, Lkotlin/Result;->box-impl(Ljava/lang/Object;)Lkotlin/Result;
 
     move-result-object v0
@@ -585,8 +586,8 @@
     .line 67
     return-object v0
 
-    :pswitch_data_0
+    :pswitch_data_148
     .packed-switch 0x0
-        :pswitch_0
+        :pswitch_10
     .end packed-switch
 .end method

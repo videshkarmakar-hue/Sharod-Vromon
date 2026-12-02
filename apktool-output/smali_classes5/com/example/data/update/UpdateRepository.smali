@@ -48,7 +48,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .registers 1
 
     const/16 v0, 0x8
 
@@ -58,7 +58,7 @@
 .end method
 
 .method public constructor <init>()V
-    .locals 2
+    .registers 3
 
     const/4 v0, 0x0
 
@@ -70,7 +70,7 @@
 .end method
 
 .method public constructor <init>(Lokhttp3/OkHttpClient;)V
-    .locals 1
+    .registers 3
     .param p1, "client"    # Lokhttp3/OkHttpClient;
 
     const-string v0, "client"
@@ -88,14 +88,14 @@
 .end method
 
 .method public synthetic constructor <init>(Lokhttp3/OkHttpClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-    .locals 2
+    .registers 6
 
     .line 13
     const/4 p3, 0x1
 
     and-int/2addr p2, p3
 
-    if-eqz p2, :cond_0
+    if-eqz p2, :cond_22
 
     .line 18
     nop
@@ -134,7 +134,7 @@
     move-result-object p1
 
     .line 13
-    :cond_0
+    :cond_22
     invoke-direct {p0, p1}, Lcom/example/data/update/UpdateRepository;-><init>(Lokhttp3/OkHttpClient;)V
 
     .line 19
@@ -142,7 +142,7 @@
 .end method
 
 .method public static final synthetic access$getClient$p(Lcom/example/data/update/UpdateRepository;)Lokhttp3/OkHttpClient;
-    .locals 1
+    .registers 2
     .param p0, "$this"    # Lcom/example/data/update/UpdateRepository;
 
     .line 13
@@ -152,12 +152,12 @@
 .end method
 
 .method public static synthetic fetchUpdateManifest-gIAlu-s$default(Lcom/example/data/update/UpdateRepository;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    .registers 5
 
     .line 25
     and-int/lit8 p3, p3, 0x1
 
-    if-eqz p3, :cond_0
+    if-eqz p3, :cond_a
 
     sget-object p1, Lcom/example/data/update/UpdateConfig;->INSTANCE:Lcom/example/data/update/UpdateConfig;
 
@@ -165,7 +165,7 @@
 
     move-result-object p1
 
-    :cond_0
+    :cond_a
     invoke-virtual {p0, p1, p2}, Lcom/example/data/update/UpdateRepository;->fetchUpdateManifest-gIAlu-s(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 
     move-result-object p0
@@ -176,7 +176,7 @@
 
 # virtual methods
 .method public final fetchUpdateManifest-gIAlu-s(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-    .locals 6
+    .registers 9
     .param p1, "url"    # Ljava/lang/String;
     .param p2, "$completion"    # Lkotlin/coroutines/Continuation;
     .annotation system Ldalvik/annotation/Signature;
@@ -194,7 +194,7 @@
 
     instance-of v0, p2, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$1;
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_14
 
     move-object v0, p2
 
@@ -206,7 +206,7 @@
 
     and-int/2addr v1, v2
 
-    if-eqz v1, :cond_0
+    if-eqz v1, :cond_14
 
     iget v1, v0, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$1;->label:I
 
@@ -214,15 +214,15 @@
 
     iput v1, v0, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$1;->label:I
 
-    goto :goto_0
+    goto :goto_19
 
-    :cond_0
+    :cond_14
     new-instance v0, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$1;
 
     invoke-direct {v0, p0, p2}, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$1;-><init>(Lcom/example/data/update/UpdateRepository;Lkotlin/coroutines/Continuation;)V
 
     .local v0, "$continuation":Lkotlin/coroutines/Continuation;
-    :goto_0
+    :goto_19
     iget-object v1, v0, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$1;->result:Ljava/lang/Object;
 
     .local v1, "$result":Ljava/lang/Object;
@@ -233,7 +233,7 @@
     .line 25
     iget v3, v0, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$1;->label:I
 
-    packed-switch v3, :pswitch_data_0
+    packed-switch v3, :pswitch_data_5e
 
     .end local v0    # "$continuation":Lkotlin/coroutines/Continuation;
     .end local v1    # "$result":Ljava/lang/Object;
@@ -247,7 +247,7 @@
 
     .restart local v0    # "$continuation":Lkotlin/coroutines/Continuation;
     .restart local v1    # "$result":Ljava/lang/Object;
-    :pswitch_0
+    :pswitch_2c
     iget-object v2, v0, Lcom/example/data/update/UpdateRepository$fetchUpdateManifest$1;->L$0:Ljava/lang/Object;
 
     move-object p1, v2
@@ -258,9 +258,9 @@
 
     move-object v3, v1
 
-    goto :goto_1
+    goto :goto_57
 
-    :pswitch_1
+    :pswitch_36
     invoke-static {v1}, Lkotlin/ResultKt;->throwOnFailure(Ljava/lang/Object;)V
 
     .line 26
@@ -292,14 +292,14 @@
 
     move-result-object v3
 
-    if-ne v3, v2, :cond_1
+    if-ne v3, v2, :cond_57
 
     .line 25
     return-object v2
 
     .line 26
-    :cond_1
-    :goto_1
+    :cond_57
+    :goto_57
     check-cast v3, Lkotlin/Result;
 
     invoke-virtual {v3}, Lkotlin/Result;->unbox-impl()Ljava/lang/Object;
@@ -309,15 +309,15 @@
     .line 68
     return-object v2
 
-    :pswitch_data_0
+    :pswitch_data_5e
     .packed-switch 0x0
-        :pswitch_1
-        :pswitch_0
+        :pswitch_36
+        :pswitch_2c
     .end packed-switch
 .end method
 
 .method public final parseManifestJson-IoAF18A(Ljava/lang/String;)Ljava/lang/Object;
-    .locals 16
+    .registers 18
     .param p1, "jsonString"    # Ljava/lang/String;
 
     move-object/from16 v1, p1
@@ -340,20 +340,22 @@
     nop
 
     .line 76
-    :try_start_0
+    :try_start_12
     new-instance v6, Lorg/json/JSONObject;
 
     invoke-direct {v6, v1}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
     .line 78
     .local v6, "json":Lorg/json/JSONObject;
+    # GitHub Releases API returns a release object (tag_name/assets/body), not the
+    # app manifest. Detect it and normalize it through GithubReleaseParser.
     const-string v7, "tag_name"
 
     invoke-virtual {v6, v7}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
-    move-result v7
+    move-result v8
 
-    if-eqz v7, :cond_manifest
+    if-eqz v8, :not_github_release
 
     invoke-static {v6}, Lcom/example/data/update/GithubReleaseParser;->parse(Lorg/json/JSONObject;)Ljava/lang/Object;
 
@@ -361,7 +363,7 @@
 
     return-object v0
 
-    :cond_manifest
+    :not_github_release
     const-string v7, "versionName"
 
     invoke-virtual {v6, v7, v5}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -396,17 +398,17 @@
 
     const/4 v10, 0x1
 
-    if-nez v7, :cond_0
+    if-nez v7, :cond_38
 
     move v7, v10
 
-    goto :goto_0
+    goto :goto_39
 
-    :cond_0
+    :cond_38
     move v7, v8
 
-    :goto_0
-    if-eqz v7, :cond_1
+    :goto_39
+    if-eqz v7, :cond_4f
 
     .line 80
     sget-object v0, Lkotlin/Result;->Companion:Lkotlin/Result$Companion;
@@ -432,12 +434,12 @@
     return-object v0
 
     .line 85
-    :cond_1
+    :cond_4f
     invoke-virtual {v6, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
     move-result v7
 
-    if-nez v7, :cond_2
+    if-nez v7, :cond_69
 
     .line 86
     sget-object v0, Lkotlin/Result;->Companion:Lkotlin/Result$Companion;
@@ -463,7 +465,7 @@
     return-object v0
 
     .line 90
-    :cond_2
+    :cond_69
     const-wide/16 v11, -0x1
 
     invoke-virtual {v6, v3, v11, v12}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
@@ -476,7 +478,7 @@
 
     cmp-long v3, v11, v13
 
-    if-gtz v3, :cond_3
+    if-gtz v3, :cond_a0
 
     .line 92
     sget-object v0, Lkotlin/Result;->Companion:Lkotlin/Result$Companion;
@@ -524,22 +526,22 @@
     return-object v0
 
     .line 97
-    :cond_3
+    :cond_a0
     invoke-virtual {v6, v2}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_4
+    if-eqz v3, :cond_ab
 
     .line 98
     invoke-virtual {v6, v2, v5}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    goto :goto_1
+    goto :goto_b1
 
     .line 100
-    :cond_4
+    :cond_ab
     const-string v2, "downloadUrl"
 
     invoke-virtual {v6, v2, v5}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -547,7 +549,7 @@
     move-result-object v2
 
     .line 97
-    :goto_1
+    :goto_b1
     invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
 
     .line 101
@@ -574,17 +576,17 @@
 
     move-result v3
 
-    if-nez v3, :cond_5
+    if-nez v3, :cond_ca
 
     move v3, v10
 
-    goto :goto_2
+    goto :goto_cb
 
-    :cond_5
+    :cond_ca
     move v3, v8
 
-    :goto_2
-    if-nez v3, :cond_c
+    :goto_cb
+    if-nez v3, :cond_14d
 
     const-string v3, "https://"
 
@@ -592,16 +594,16 @@
 
     move-result v3
 
-    if-nez v3, :cond_6
+    if-nez v3, :cond_d9
 
     move-wide v10, v11
 
     move-object v12, v2
 
-    goto/16 :goto_6
+    goto/16 :goto_14f
 
     .line 109
-    :cond_6
+    :cond_d9
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
@@ -618,7 +620,7 @@
 
     .line 111
     .local v3, "notesArray":Lorg/json/JSONArray;
-    if-eqz v3, :cond_9
+    if-eqz v3, :cond_113
 
     .line 112
     const/4 v0, 0x0
@@ -628,8 +630,8 @@
 
     move-result v7
 
-    :goto_3
-    if-ge v0, v7, :cond_b
+    :goto_ec
+    if-ge v0, v7, :cond_134
 
     .line 113
     invoke-virtual {v3, v0, v5}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
@@ -658,31 +660,31 @@
 
     move-result v15
 
-    if-lez v15, :cond_7
+    if-lez v15, :cond_10a
 
     move v15, v10
 
-    goto :goto_4
+    goto :goto_10b
 
-    :cond_7
+    :cond_10a
     move v15, v8
 
-    :goto_4
-    if-eqz v15, :cond_8
+    :goto_10b
+    if-eqz v15, :cond_110
 
     .line 115
     invoke-interface {v13, v14}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 112
     .end local v14    # "note":Ljava/lang/String;
-    :cond_8
+    :cond_110
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_3
+    goto :goto_ec
 
     .line 119
     .end local v0    # "i":I
-    :cond_9
+    :cond_113
     invoke-virtual {v6, v0, v5}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -709,22 +711,22 @@
 
     move-result v4
 
-    if-lez v4, :cond_a
+    if-lez v4, :cond_12e
 
-    goto :goto_5
+    goto :goto_12f
 
-    :cond_a
+    :cond_12e
     move v10, v8
 
-    :goto_5
-    if-eqz v10, :cond_b
+    :goto_12f
+    if-eqz v10, :cond_134
 
     .line 121
     invoke-interface {v13, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 125
     .end local v0    # "singleNote":Ljava/lang/String;
-    :cond_b
+    :cond_134
     const-string v0, "mandatory"
 
     invoke-virtual {v6, v0, v8}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
@@ -776,14 +778,14 @@
     .end local v12    # "rawApkUrl":Ljava/lang/String;
     .end local v13    # "releaseNotes":Ljava/util/List;
     .end local v14    # "mandatory":Z
-    goto :goto_7
+    goto :goto_17b
 
     .line 103
     .restart local v2    # "rawApkUrl":Ljava/lang/String;
     .restart local v6    # "json":Lorg/json/JSONObject;
     .restart local v9    # "versionName":Ljava/lang/String;
     .restart local v11    # "versionCode":J
-    :cond_c
+    :cond_14d
     move-wide v10, v11
 
     move-object v12, v2
@@ -793,7 +795,7 @@
     .end local v11    # "versionCode":J
     .restart local v10    # "versionCode":J
     .restart local v12    # "rawApkUrl":Ljava/lang/String;
-    :goto_6
+    :goto_14f
     sget-object v0, Lkotlin/Result;->Companion:Lkotlin/Result$Companion;
 
     .line 105
@@ -813,8 +815,8 @@
     invoke-static {v0}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    :try_end_162
+    .catch Ljava/lang/Exception; {:try_start_12 .. :try_end_162} :catch_163
 
     return-object v0
 
@@ -823,7 +825,7 @@
     .end local v9    # "versionName":Ljava/lang/String;
     .end local v10    # "versionCode":J
     .end local v12    # "rawApkUrl":Ljava/lang/String;
-    :catch_0
+    :catch_163
     move-exception v0
 
     .line 137
@@ -854,6 +856,6 @@
 
     .line 75
     .end local v0    # "e":Ljava/lang/Exception;
-    :goto_7
+    :goto_17b
     return-object v0
 .end method

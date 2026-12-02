@@ -318,7 +318,7 @@
     sput-object v1, Lcom/example/ui/theme/ColorKt;->isAppDarkTheme$delegate:Landroidx/compose/runtime/MutableState;
 
     .line 24
-    const-wide v1, 0xff0f1115L
+    const-wide v1, 0xff0b1220L
 
     invoke-static {v1, v2}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -327,7 +327,7 @@
     sput-wide v4, Lcom/example/ui/theme/ColorKt;->AutoCarbonBlack:J
 
     .line 25
-    const-wide v4, 0xff14161dL
+    const-wide v4, 0xff111a2bL
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -336,7 +336,7 @@
     sput-wide v4, Lcom/example/ui/theme/ColorKt;->AutoCarbonMid:J
 
     .line 26
-    const-wide v4, 0xff191c24L
+    const-wide v4, 0xff162034L
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -345,7 +345,7 @@
     sput-wide v4, Lcom/example/ui/theme/ColorKt;->AutoCardMatte:J
 
     .line 27
-    const-wide v4, 0xff1e222dL
+    const-wide v4, 0xff1d2940L
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -354,7 +354,7 @@
     sput-wide v4, Lcom/example/ui/theme/ColorKt;->AutoCardMatteElevated:J
 
     .line 28
-    const-wide v4, 0xff242834L
+    const-wide v4, 0xff1a2438L
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -363,7 +363,7 @@
     sput-wide v4, Lcom/example/ui/theme/ColorKt;->AutoControlMatte:J
 
     .line 29
-    const-wide v4, 0xff2e3444L
+    const-wide v4, 0xff26334dL
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -372,7 +372,7 @@
     sput-wide v4, Lcom/example/ui/theme/ColorKt;->AutoControlBorder:J
 
     .line 32
-    const-wide v4, 0xffff5018L
+    const-wide v4, 0xff405a8fL
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -381,7 +381,7 @@
     sput-wide v4, Lcom/example/ui/theme/ColorKt;->EmberOrangePrimary:J
 
     .line 33
-    const-wide v4, 0xffff6827L
+    const-wide v4, 0xff5a78b0L
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -390,7 +390,7 @@
     sput-wide v4, Lcom/example/ui/theme/ColorKt;->EmberOrangeBright:J
 
     .line 34
-    const-wide v4, 0xffd63b00L
+    const-wide v4, 0xff2e4269L
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -399,7 +399,7 @@
     sput-wide v4, Lcom/example/ui/theme/ColorKt;->EmberOrangeDeep:J
 
     .line 35
-    const-wide v4, 0x99ff5018L
+    const-wide v4, 0x00405a8fL
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -408,7 +408,7 @@
     sput-wide v4, Lcom/example/ui/theme/ColorKt;->EmberOrangeGlowHalo:J
 
     .line 36
-    const v4, 0x33ff5018
+    const v4, 0x00405a8f
 
     invoke-static {v4}, Landroidx/compose/ui/graphics/ColorKt;->Color(I)J
 
@@ -417,7 +417,7 @@
     sput-wide v4, Lcom/example/ui/theme/ColorKt;->EmberOrangeGlowSoft:J
 
     .line 37
-    const v4, 0x18ff5018
+    const v4, 0x00405a8f
 
     invoke-static {v4}, Landroidx/compose/ui/graphics/ColorKt;->Color(I)J
 
@@ -431,7 +431,7 @@
     .line 41
     new-array v3, v3, [Landroidx/compose/ui/graphics/Color;
 
-    const-wide v4, 0xffff6426L
+    const-wide v4, 0xff405a8fL
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -445,7 +445,7 @@
 
     aput-object v4, v3, v5
 
-    const-wide v4, 0xffff3e00L
+    const-wide v4, 0xff405a8fL
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -504,7 +504,7 @@
     sput-wide v3, Lcom/example/ui/theme/ColorKt;->EmeraldDepthMint:J
 
     .line 50
-    const-wide v3, 0xffff9d6eL
+    const-wide v3, 0xff9fb0ccL
 
     invoke-static {v3, v4}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -557,7 +557,7 @@
     sput-wide v5, Lcom/example/ui/theme/ColorKt;->SquircleGlassBorder:J
 
     .line 63
-    const v0, 0x2eff5018
+    const v0, 0x1fffffff
 
     invoke-static {v0}, Landroidx/compose/ui/graphics/ColorKt;->Color(I)J
 
@@ -571,7 +571,7 @@
     sput-wide v5, Lcom/example/ui/theme/ColorKt;->SquircleGlassActiveBorder:J
 
     .line 85
-    const-wide v5, 0xff13151cL
+    const-wide v5, 0xff111a2bL
 
     invoke-static {v5, v6}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -580,7 +580,7 @@
     sput-wide v5, Lcom/example/ui/theme/ColorKt;->FloatingDockBg:J
 
     .line 86
-    const-wide v5, 0xff232733L
+    const-wide v5, 0xff26334dL
 
     invoke-static {v5, v6}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -599,7 +599,7 @@
     sput-wide v5, Lcom/example/ui/theme/ColorKt;->DarkBgMid:J
 
     .line 91
-    const-wide v5, 0xff161821L
+    const-wide v5, 0xff111a2bL
 
     invoke-static {v5, v6}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -618,7 +618,7 @@
     sput-wide v5, Lcom/example/ui/theme/ColorKt;->DarkSurfElevated:J
 
     .line 96
-    const-wide v5, 0xfff4f6f9L
+    const-wide v5, 0xfff3f6fbL
 
     invoke-static {v5, v6}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -627,7 +627,7 @@
     sput-wide v5, Lcom/example/ui/theme/ColorKt;->LightBg:J
 
     .line 97
-    const-wide v5, 0xffeaeff5L
+    const-wide v5, 0xffeaf0f8L
 
     invoke-static {v5, v6}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -636,7 +636,7 @@
     sput-wide v5, Lcom/example/ui/theme/ColorKt;->LightBgMid:J
 
     .line 98
-    const-wide v5, 0xffdfe5edL
+    const-wide v5, 0xffe1e8f3L
 
     invoke-static {v5, v6}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -652,7 +652,7 @@
     sput-wide v3, Lcom/example/ui/theme/ColorKt;->LightSurf:J
 
     .line 100
-    const-wide v3, 0xfff8fafcL
+    const-wide v3, 0xfffbfcfeL
 
     invoke-static {v3, v4}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -661,7 +661,7 @@
     sput-wide v3, Lcom/example/ui/theme/ColorKt;->LightSurfElevated:J
 
     .line 253
-    const-wide v3, 0xffea580cL
+    const-wide v3, 0xff405a8fL
 
     invoke-static {v3, v4}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -670,7 +670,7 @@
     sput-wide v3, Lcom/example/ui/theme/ColorKt;->LightTealPrimary:J
 
     .line 254
-    const-wide v3, 0xffc2410cL    # 2.119996515E-314
+    const-wide v3, 0xff2e4269L    # 2.119996515E-314
 
     invoke-static {v3, v4}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -696,7 +696,7 @@
     sput-wide v0, Lcom/example/ui/theme/ColorKt;->LightTextPrimary:J
 
     .line 258
-    const-wide v0, 0xff4b5563L
+    const-wide v0, 0xff44536bL
 
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -973,7 +973,7 @@
     .line 154
     new-array v0, v3, [Landroidx/compose/ui/graphics/Color;
 
-    const-wide v5, 0xff1d2029L
+    const-wide v5, 0xff182238L
 
     invoke-static {v5, v6}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -986,7 +986,7 @@
     aput-object v3, v0, v2
 
     .line 155
-    const-wide v2, 0xff191c24L
+    const-wide v2, 0xff162034L
 
     invoke-static {v2, v3}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -1045,7 +1045,7 @@
     aput-object v4, v3, v2
 
     .line 162
-    const-wide v4, 0xfff4f6f9L
+    const-wide v4, 0xfff3f6fbL
 
     invoke-static {v4, v5}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -1256,7 +1256,7 @@
 
     new-array v0, v0, [Landroidx/compose/ui/graphics/Color;
 
-    const-wide v6, 0xff0f1115L
+    const-wide v6, 0xff0b1220L
 
     invoke-static {v6, v7}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -1269,7 +1269,7 @@
     aput-object v8, v0, v3
 
     .line 124
-    const-wide v8, 0xff12141aL
+    const-wide v8, 0xff0e1626L
 
     invoke-static {v8, v9}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -1285,7 +1285,7 @@
     nop
 
     .line 125
-    const-wide v2, 0xff14161eL
+    const-wide v2, 0xff101827L
 
     invoke-static {v2, v3}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -1483,7 +1483,7 @@
 
     if-eqz v0, :cond_0
 
-    const-wide v0, 0xff333a4aL
+    const-wide v0, 0xff33445fL
 
     goto :goto_0
 
@@ -1563,7 +1563,7 @@
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xffea580cL
+    const-wide v0, 0xff405a8fL
 
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -1588,7 +1588,7 @@
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xffea580cL
+    const-wide v0, 0xff405a8fL
 
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -1670,7 +1670,7 @@
     .line 71
     new-array v0, v3, [Landroidx/compose/ui/graphics/Color;
 
-    const-wide v5, 0xff333a4aL
+    const-wide v5, 0xff33445fL
 
     invoke-static {v5, v6}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -1882,7 +1882,7 @@
 
     if-eqz v0, :cond_0
 
-    const v0, 0x33ff5018
+    const v0, 0x00405a8f
 
     goto :goto_0
 
@@ -1982,12 +1982,12 @@
 
     if-eqz v0, :cond_0
 
-    const-wide v0, 0xff38bdf8L
+    const-wide v0, 0xff9ab3c4L
 
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xff0284c7L
+    const-wide v0, 0xff6f8fa8L
 
     :goto_0
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
@@ -2007,12 +2007,12 @@
 
     if-eqz v0, :cond_0
 
-    const-wide v0, 0xff34d399L
+    const-wide v0, 0xff5a78b0L
 
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xff059669L
+    const-wide v0, 0xff35507fL
 
     :goto_0
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
@@ -2037,7 +2037,7 @@
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xffea580cL
+    const-wide v0, 0xff405a8fL
 
     :goto_0
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
@@ -2159,7 +2159,7 @@
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xffea580cL
+    const-wide v0, 0xff405a8fL
 
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -2184,7 +2184,7 @@
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xffea580cL
+    const-wide v0, 0xff405a8fL
 
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -2209,7 +2209,7 @@
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xffc2410cL    # 2.119996515E-314
+    const-wide v0, 0xff2e4269L    # 2.119996515E-314
 
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -2259,7 +2259,7 @@
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xff0f1115L
+    const-wide v0, 0xff0b1220L
 
     :goto_0
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
@@ -2284,7 +2284,7 @@
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xff4b5563L
+    const-wide v0, 0xff44536bL
 
     :goto_0
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
@@ -2329,12 +2329,12 @@
 
     if-eqz v0, :cond_0
 
-    const-wide v0, 0xffff8a3dL
+    const-wide v0, 0xff6b86bdL
 
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xffea580cL
+    const-wide v0, 0xff405a8fL
 
     :goto_0
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
@@ -2354,12 +2354,12 @@
 
     if-eqz v0, :cond_0
 
-    const-wide v0, 0xff34d399L
+    const-wide v0, 0xff5a78b0L
 
     goto :goto_0
 
     :cond_0
-    const-wide v0, 0xff059669L
+    const-wide v0, 0xff35507fL
 
     :goto_0
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J

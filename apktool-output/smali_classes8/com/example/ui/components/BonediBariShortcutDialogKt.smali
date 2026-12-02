@@ -509,7 +509,7 @@
 
     const/4 v8, 0x4
 
-    invoke-static {v1, v7, v12, v8, v12}, Landroidx/compose/animation/core/AnimationSpecKt;->spring$default(FFLjava/lang/Object;ILjava/lang/Object;)Landroidx/compose/animation/core/SpringSpec;
+    invoke-static {}, Lcom/example/ui/motion/MotionKt;->emph()Landroidx/compose/animation/core/SpringSpec;
 
     move-result-object v1
 
@@ -573,7 +573,7 @@
     check-cast v12, Landroidx/compose/animation/core/Easing;
 
     .line 99
-    const/16 v6, 0xc8
+    const/16 v6, 0xb4
 
     const/4 v11, 0x2
 
@@ -1607,7 +1607,7 @@
     goto :goto_7
 
     :cond_a
-    const-wide v5, 0xffe2e8f0L
+    const-wide v5, 0xffe4e9f2L
 
     invoke-static {v5, v6}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -3370,7 +3370,7 @@
     goto :goto_a
 
     :cond_f
-    const-wide v85, 0xff1e2026L
+    const-wide v85, 0xff1d2940L
 
     invoke-static/range {v85 .. v86}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -3657,7 +3657,7 @@
     goto :goto_b
 
     :cond_10
-    const-wide v11, 0xfff1f5f9L
+    const-wide v11, 0xff1d2940L
 
     invoke-static {v11, v12}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -4193,7 +4193,7 @@
     goto :goto_11
 
     :cond_17
-    const-wide v86, 0xff475569L
+    const-wide v86, 0xff5f708cL
 
     invoke-static/range {v86 .. v87}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -4387,7 +4387,7 @@
     goto :goto_12
 
     :cond_18
-    const-wide v10, 0xffe2e8f0L
+    const-wide v10, 0xffe4e9f2L
 
     invoke-static {v10, v11}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -6047,7 +6047,7 @@
     goto :goto_d
 
     :cond_12
-    const-wide v13, 0xfff8fafcL
+    const-wide v13, 0xff1d2940L
 
     invoke-static {v13, v14}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -6082,7 +6082,7 @@
     goto :goto_e
 
     :cond_13
-    const-wide v15, 0xffe2e8f0L
+    const-wide v15, 0xffe4e9f2L
 
     invoke-static/range {v15 .. v16}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -8958,7 +8958,7 @@
     goto :goto_10
 
     :cond_17
-    const-wide v91, 0xff1e2026L
+    const-wide v91, 0xff1d2940L
 
     invoke-static/range {v91 .. v92}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 

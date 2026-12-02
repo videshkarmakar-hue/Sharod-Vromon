@@ -82,10 +82,30 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
+          CODE=$(grep -hE 'versionCode:' apktool-output/apktool.yml | head -1 \
+            | sed -E 's/.*versionCode:[[:space:]]*"?([0-9]+)"?/\1/')
+          EXPECTED=$(printf '%s' "$VERSION" | tr -d '.')
+
+          if [ -z "$CODE" ] || [ "$CODE" != "$EXPECTED" ]; then
+            echo "ERROR: apktool.yml versionCode ($CODE) must equal the digits of the tag (v$VERSION -> $EXPECTED)."
+            echo "The in-app updater compares its installed versionCode with the tag-derived one;"
+            echo "on a mismatch every client downloads an APK it then rejects as 'not newer'."
+            echo "Bump versionCode and versionName together in apktool-output/apktool.yml, then retry."
+            exit 1
+          fi
+
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+
           echo "Release Version: $VERSION"
           echo "Release Tag: $TAG"
+          echo "Release VersionCode: $CODE"
 
       - name: Build APK from apktool output
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
           mkdir -p release-assets
@@ -101,16 +121,29 @@ jobs:
           fi
           "$ZIPALIGN" -p -f 4 "$UNSIGNED" "$ALIGNED"
 
-          DEBUG_KEYSTORE="$HOME/.android/debug.keystore"
-          if [ ! -f "$DEBUG_KEYSTORE" ]; then
-            mkdir -p "$HOME/.android"
-            keytool -genkeypair -v \
-              -keystore "$DEBUG_KEYSTORE" \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
+          # A stable key is what lets an installed copy accept the next release.
+          # When KEYSTORE_BASE64 is configured, every release is signed with it.
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            KEYSTORE="$RUNNER_TEMP/release.jks"
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
+            KS_ALIAS="${KEY_ALIAS:-sharod}"
+            KS_PASS="${KEYSTORE_PASSWORD:-android}"
+            KEY_PASS="${KEY_PASSWORD:-$KS_PASS}"
+          else
+            KEYSTORE="$HOME/.android/debug.keystore"
+            if [ ! -f "$KEYSTORE" ]; then
+              mkdir -p "$HOME/.android"
+              keytool -genkeypair -v \
+                -keystore "$KEYSTORE" \
+                -storepass android \
+                -alias androiddebugkey \
+                -keypass android \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -dname "CN=Android Debug,O=Android,C=US"
+            fi
+            KS_ALIAS="androiddebugkey"
+            KS_PASS="android"
+            KEY_PASS="android"
           fi
 
           APKSIGNER="$(command -v apksigner || true)"
@@ -118,9 +151,10 @@ jobs:
             APKSIGNER="$(find "$ANDROID_SDK_ROOT" -name apksigner -type f | head -n 1)"
           fi
           "$APKSIGNER" sign \
-            --ks "$DEBUG_KEYSTORE" \
-            --ks-pass pass:android \
-            --key-pass pass:android \
+            --ks "$KEYSTORE" \
+            --ks-key-alias "$KS_ALIAS" \
+            --ks-pass "pass:$KS_PASS" \
+            --key-pass "pass:$KEY_PASS" \
             --out "$SIGNED" \
             "$ALIGNED"
           "$APKSIGNER" verify --print-certs "$SIGNED"
@@ -138,6 +172,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
           VERSION: ${{ steps.version.outputs.version }}
+          CODE: ${{ steps.version.outputs.code }}
           NOTES: ${{ inputs.release_notes }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
@@ -145,11 +180,15 @@ jobs:
             exit 1
           fi
 
+          # The updater prefers "versionCode: <n>" in the body; write it here so the
+          # release body and the APK can never disagree.
+          FULL_NOTES="$(printf 'versionCode: %s\n\n%s' "$CODE" "$NOTES")"
+
           gh release create "$TAG" \
             release-assets/* \
             --repo "$GITHUB_REPOSITORY" \
             --title "Sharod Vromon v$VERSION" \
-            --notes "$NOTES"
+            --notes "$FULL_NOTES"
 
       - name: Release Summary
         run: |

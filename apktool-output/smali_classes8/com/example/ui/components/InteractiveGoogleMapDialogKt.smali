@@ -2945,7 +2945,7 @@
 
     const/4 v14, 0x0
 
-    invoke-static {v2, v4, v14, v6, v14}, Landroidx/compose/animation/core/AnimationSpecKt;->spring$default(FFLjava/lang/Object;ILjava/lang/Object;)Landroidx/compose/animation/core/SpringSpec;
+    invoke-static {}, Lcom/example/ui/motion/MotionKt;->emph()Landroidx/compose/animation/core/SpringSpec;
 
     move-result-object v2
 
@@ -3002,7 +3002,7 @@
     move v13, v3
 
     .line 207
-    const/16 v3, 0xbe
+    const/16 v3, 0xb4
 
     move/from16 v14, p1
 
@@ -7498,7 +7498,7 @@
     nop
 
     .line 324
-    const-string v119, "\u09b6\u09be\u09b0\u09a6 \u09ad\u09cd\u09b0\u09ae\u09a3 \u2022 Live Map"
+    const-string v119, "\u09b6\u09be\u09b0\u09a6 \u09ad\u09cd\u09b0\u09ae\u09a3 / Live Map"
 
     const/16 v120, 0x0
 
@@ -16238,7 +16238,7 @@
 
     move-result-object v2
 
-    const-string v5, " \u2022 "
+    const-string v5, " / "
 
     invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
