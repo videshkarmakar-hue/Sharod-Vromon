@@ -23,6 +23,9 @@ echo [1/4] Cleaning previous build files...
 if exist "%OUT_DIR%" rmdir /s /q "%OUT_DIR%"
 mkdir "%OUT_DIR%"
 
+rem apktool caches compiled resources/manifest here; stale cache keeps old versionCode.
+if exist "%APKTOOL_DIR%\build" rmdir /s /q "%APKTOOL_DIR%\build"
+
 echo.
 echo [2/4] Rebuilding APK from apktool output...
 call apktool b "%APKTOOL_DIR%" -o "%UNSIGNED%"
