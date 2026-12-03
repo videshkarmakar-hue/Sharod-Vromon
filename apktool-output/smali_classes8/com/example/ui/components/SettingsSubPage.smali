@@ -59,7 +59,7 @@
 
 # direct methods
 .method private static final synthetic $values()[Lcom/example/ui/components/SettingsSubPage;
-    .locals 5
+    .locals 6
 
     sget-object v0, Lcom/example/ui/components/SettingsSubPage;->MAIN:Lcom/example/ui/components/SettingsSubPage;
 
