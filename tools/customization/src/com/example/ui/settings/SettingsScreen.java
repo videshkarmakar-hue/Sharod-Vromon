@@ -149,19 +149,8 @@ public final class SettingsScreen {
                         public void onClick(View v) {
                             showInfo(activity, "Developer Credits", "Crafted by VIDESH KARMAKAR.\n\nSharod Vromon — pandal guide, Kolkata.");
                         }
-                    }), rowParams(activity, true));
-            personalBody.addView(row(activity, dark, android.R.drawable.btn_star_big_on, "Rate this App", "", 0xFFF5C96B,
-                    new View.OnClickListener() {
-                        public void onClick(View v) {
-                            try {
-                                Intent i = new Intent(Intent.ACTION_VIEW);
-                                i.setData(android.net.Uri.parse("market://details?id=" + activity.getPackageName()));
-                                activity.startActivity(i);
-                            } catch (Throwable ignored) {
-                                showInfo(activity, "Rate this App", "Open the Play Store and rate Sharod Vromon.");
-                            }
-                        }
                     }), rowParams(activity, false));
+
             card.addView(expandable(activity, dark, "Personal", personalBody, false), expandParams(activity));
 
             // Done button

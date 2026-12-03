@@ -1,4 +1,4 @@
-.class Lcom/example/ui/settings/SettingsScreen$8$2;
+.class Lcom/example/ui/settings/SettingsScreen$7$2;
 .super Ljava/lang/Object;
 .source "SettingsScreen.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/example/ui/settings/SettingsScreen$8;->onClick(Landroid/view/View;)V
+    value = Lcom/example/ui/settings/SettingsScreen$7;->onClick(Landroid/view/View;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,13 +18,13 @@
 
 
 # instance fields
-.field final synthetic this$0:Lcom/example/ui/settings/SettingsScreen$8;
+.field final synthetic this$0:Lcom/example/ui/settings/SettingsScreen$7;
 
 .field final synthetic val$v:Landroid/view/View;
 
 
 # direct methods
-.method constructor <init>(Lcom/example/ui/settings/SettingsScreen$8;Landroid/view/View;)V
+.method constructor <init>(Lcom/example/ui/settings/SettingsScreen$7;Landroid/view/View;)V
     .registers 3
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -43,10 +43,10 @@
         }
     .end annotation
 
-    .line 295
-    iput-object p2, p0, Lcom/example/ui/settings/SettingsScreen$8$2;->val$v:Landroid/view/View;
+    .line 284
+    iput-object p2, p0, Lcom/example/ui/settings/SettingsScreen$7$2;->val$v:Landroid/view/View;
 
-    iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$8$2;->this$0:Lcom/example/ui/settings/SettingsScreen$8;
+    iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$7$2;->this$0:Lcom/example/ui/settings/SettingsScreen$7;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -58,8 +58,8 @@
 .method public run()V
     .registers 4
 
-    .line 297
-    iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$8$2;->val$v:Landroid/view/View;
+    .line 286
+    iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$7$2;->val$v:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -87,13 +87,13 @@
 
     invoke-direct {v1, v2}, Landroid/view/animation/OvershootInterpolator;-><init>(F)V
 
-    .line 298
+    .line 287
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 299
+    .line 288
     return-void
 .end method
