@@ -608,7 +608,7 @@
 .end method
 
 .method private static header(Landroid/content/Context;Z)Landroid/view/View;
-    .registers 12
+    .registers 11
 
     .line 217
     new-instance v0, Landroid/widget/LinearLayout;
@@ -736,28 +736,28 @@
     .line 234
     invoke-static {p0, v5}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
-    move-result v7
+    move-result v1
 
-    iput v7, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v1, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 235
     if-eqz p1, :cond_81
 
-    const v7, -0x161209
+    const v1, -0x161209
 
     goto :goto_84
 
     :cond_81
-    const v7, -0xe1dbcd
+    const v1, -0xe1dbcd
 
     :goto_84
-    const-string v8, "Sharod Vromon"
+    const-string v7, "Sharod Vromon"
 
-    const/16 v9, 0xf
+    const/16 v8, 0xf
 
-    invoke-static {p0, v8, v9, v7, v4}, Lcom/example/ui/settings/SettingsScreen;->text(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
+    invoke-static {p0, v7, v8, v1, v4}, Lcom/example/ui/settings/SettingsScreen;->text(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
 
-    move-result-object v4
+    move-result-object v1
 
     .line 236
     if-eqz p1, :cond_92
@@ -770,16 +770,16 @@
     const p1, -0x756f60
 
     :goto_95
-    const-string v7, "sharodvromon@gmail.com"
+    const-string v7, "\u00a9 Crafted by VIDESH KARMAKAR"
 
     const/16 v8, 0xb
 
-    invoke-static {p0, v7, v8, p1, v1}, Lcom/example/ui/settings/SettingsScreen;->text(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
+    invoke-static {p0, v7, v8, p1, v4}, Lcom/example/ui/settings/SettingsScreen;->text(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
 
     move-result-object p1
 
     .line 237
-    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 238
     invoke-virtual {v3, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V

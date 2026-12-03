@@ -233,7 +233,7 @@ public final class SettingsScreen {
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         nlp.leftMargin = dp(ctx, 10);
         TextView name = text(ctx, "Sharod Vromon", 15, dark ? D_TEXT : L_TEXT, Typeface.BOLD);
-        TextView mail = text(ctx, "sharodvromon@gmail.com", 11, dark ? D_MUTED : L_MUTED, Typeface.NORMAL);
+        TextView mail = text(ctx, "© Crafted by VIDESH KARMAKAR", 11, dark ? D_MUTED : L_MUTED, Typeface.BOLD);
         nameCol.addView(name);
         nameCol.addView(mail);
         header.addView(nameCol, nlp);
