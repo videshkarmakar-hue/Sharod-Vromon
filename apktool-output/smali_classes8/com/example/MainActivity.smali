@@ -1615,3 +1615,24 @@
     .line 71
     return-void
 .end method
+
+.method protected onResume()V
+    .locals 1
+
+    invoke-super {p0}, Landroidx/activity/ComponentActivity;->onResume()V
+
+    # Launch-time update gate: checks the latest GitHub release and, when a
+    # newer build with a direct APK asset exists, blocks the app with a
+    # non-cancellable in-app download and install flow.
+    :try_start_gate
+    invoke-static {p0}, Lcom/example/update/UpdateGate;->check(Landroid/app/Activity;)V
+    :try_end_gate
+    .catch Ljava/lang/Throwable; {:try_start_gate .. :try_end_gate} :catch_gate
+
+    return-void
+
+    :catch_gate
+    move-exception v0
+
+    return-void
+.end method
