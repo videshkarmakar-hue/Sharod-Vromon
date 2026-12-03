@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 351
+    .line 392
     iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$pandal:Lcom/example/ui/m3/Data$Pandal;
 
     iput-boolean p3, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$visited:Z
@@ -70,7 +70,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 354
+    .line 395
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$7;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     # getter for: Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
@@ -88,7 +88,7 @@
 
     invoke-static {p1, v0, v1}, Lcom/example/ui/m3/Visits;->set(Landroid/content/Context;Ljava/lang/String;Z)V
 
-    .line 355
+    .line 396
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$7;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     # getter for: Lcom/example/ui/m3/ExploreScreen;->host:Lcom/example/ui/m3/Shell$Host;
@@ -98,7 +98,7 @@
 
     invoke-interface {p1}, Lcom/example/ui/m3/Shell$Host;->refreshTrips()V
 
-    .line 356
+    .line 397
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$7;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$pandal:Lcom/example/ui/m3/Data$Pandal;
@@ -107,7 +107,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/example/ui/m3/ExploreScreen;->showDetail(Lcom/example/ui/m3/Data$Pandal;Z)V
 
-    .line 357
+    .line 398
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$7;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     # getter for: Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
@@ -115,7 +115,7 @@
 
     move-result-object p1
 
-    .line 358
+    .line 399
     iget-boolean v0, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$visited:Z
 
     if-eqz v0, :cond_30
@@ -127,7 +127,7 @@
     :cond_30
     const-string v0, "Marked as visited"
 
-    .line 357
+    .line 398
     :goto_32
     const/4 v1, 0x0
 
@@ -135,9 +135,9 @@
 
     move-result-object p1
 
-    .line 359
+    .line 400
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 360
+    .line 401
     return-void
 .end method

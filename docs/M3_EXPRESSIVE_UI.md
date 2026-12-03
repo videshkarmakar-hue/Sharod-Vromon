@@ -9,12 +9,15 @@ and `ThemePandalRepository`; the full map/trail experience stays reachable throu
 
 ## Structure before styling
 Four top-level destinations in a bottom navigation bar: **Home**, **Explore**,
-**Trips**, **Settings**.
+**Trips**, **Settings**. The app always launches on **Explore**, the browse screen,
+because choosing a pandal is the primary task.
 
 - Home: orientation, one primary action, one featured pandal, quick filters, trails.
 - Explore: scan a filtered list, search, detail, map, mark visited, contextual FAB.
-  Every pandal row and detail shows a toilet indicator when nearby toilets are
-  recorded; a "Toilets" filter narrows the list to those pandals.
+  The filter slot is a scrolling row of 44dp icon pills: All, North, South,
+  Bonedi Bari, Metro, Train and Toilets. Every pandal row and detail shows a
+  toilet indicator when nearby toilets are recorded; the Toilets pill narrows the
+  list to those pandals.
 - Trips: visited count and list, with a real empty state and a clear action.
 - Settings: developer credits first, then appearance, interaction, data, about.
 

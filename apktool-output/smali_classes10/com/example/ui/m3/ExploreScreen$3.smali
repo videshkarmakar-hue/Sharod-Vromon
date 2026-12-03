@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/example/ui/m3/ExploreScreen;->build()Landroid/view/View;
+    value = Lcom/example/ui/m3/ExploreScreen;->buildFilters()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 110
+    .line 175
     iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$3;->val$key:Ljava/lang/String;
 
     iput-object p1, p0, Lcom/example/ui/m3/ExploreScreen$3;->this$0:Lcom/example/ui/m3/ExploreScreen;
@@ -58,7 +58,20 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 113
+    .line 178
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->haptics()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a
+
+    .line 179
+    const/4 v0, 0x1
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->performHapticFeedback(I)Z
+
+    .line 182
+    :cond_a
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$3;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$3;->val$key:Ljava/lang/String;
@@ -66,19 +79,19 @@
     # setter for: Lcom/example/ui/m3/ExploreScreen;->trail:Ljava/lang/String;
     invoke-static {p1, v0}, Lcom/example/ui/m3/ExploreScreen;->access$002(Lcom/example/ui/m3/ExploreScreen;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 114
+    .line 183
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$3;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     # invokes: Lcom/example/ui/m3/ExploreScreen;->paintFilters()V
     invoke-static {p1}, Lcom/example/ui/m3/ExploreScreen;->access$100(Lcom/example/ui/m3/ExploreScreen;)V
 
-    .line 115
+    .line 184
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$3;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$3;->val$key:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Lcom/example/ui/m3/ExploreScreen;->showList(Ljava/lang/String;)V
 
-    .line 116
+    .line 185
     return-void
 .end method

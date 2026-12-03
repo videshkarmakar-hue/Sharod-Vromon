@@ -97,7 +97,7 @@
 .end method
 
 .method constructor <init>(Landroid/app/Activity;)V
-    .registers 5
+    .registers 4
 
     .line 57
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -130,11 +130,11 @@
     iput v0, p0, Lcom/example/ui/m3/Shell;->current:I
 
     .line 262
-    new-instance v1, Lcom/example/ui/m3/Shell$4;
+    new-instance v0, Lcom/example/ui/m3/Shell$4;
 
-    invoke-direct {v1, p0}, Lcom/example/ui/m3/Shell$4;-><init>(Lcom/example/ui/m3/Shell;)V
+    invoke-direct {v0, p0}, Lcom/example/ui/m3/Shell$4;-><init>(Lcom/example/ui/m3/Shell;)V
 
-    iput-object v1, p0, Lcom/example/ui/m3/Shell;->host:Lcom/example/ui/m3/Shell$Host;
+    iput-object v0, p0, Lcom/example/ui/m3/Shell;->host:Lcom/example/ui/m3/Shell$Host;
 
     .line 58
     iput-object p1, p0, Lcom/example/ui/m3/Shell;->activity:Landroid/app/Activity;
@@ -142,34 +142,13 @@
     .line 59
     invoke-static {p1}, Lcom/example/ui/m3/Tokens;->of(Landroid/content/Context;)Lcom/example/ui/m3/Tokens;
 
-    move-result-object v1
+    move-result-object v0
 
-    iput-object v1, p0, Lcom/example/ui/m3/Shell;->t:Lcom/example/ui/m3/Tokens;
-
-    .line 60
-    const-string v1, "pandal_prefs"
-
-    invoke-virtual {p1, v1, v0}, Landroid/app/Activity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
-
-    move-result-object v1
-
-    .line 61
-    const-string v2, "m3_tab"
-
-    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-
-    move-result v1
+    iput-object v0, p0, Lcom/example/ui/m3/Shell;->t:Lcom/example/ui/m3/Tokens;
 
     .line 62
-    if-ltz v1, :cond_38
+    const/4 v0, 0x1
 
-    const/4 v2, 0x3
-
-    if-gt v1, v2, :cond_38
-
-    move v0, v1
-
-    :cond_38
     iput v0, p0, Lcom/example/ui/m3/Shell;->current:I
 
     .line 63

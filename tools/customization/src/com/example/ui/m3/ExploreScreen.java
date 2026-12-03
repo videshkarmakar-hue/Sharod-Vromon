@@ -2,7 +2,10 @@ package com.example.ui.m3;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
 import android.text.Editable;
 import android.text.InputType;
@@ -32,13 +35,13 @@ import java.util.Random;
 final class ExploreScreen {
 
     private static final String[][] FILTERS = {
-            {"All", null},
-            {"Must visit", "MUST_VISIT"},
-            {"Metro", "METRO_ROUTES"},
-            {"Toilets", "TOILETS"},
-            {"Heritage", "BONEDI_BARI"},
-            {"Theme", "KOLKATA_THEME_2026"},
-            {"Kalyani", "KALYANI"}
+            {"All", null, "rf_grid"},
+            {"North", "NORTH_KOLKATA", "rf_city"},
+            {"South", "SOUTH_KOLKATA", "rf_temple"},
+            {"Bonedi Bari", "BONEDI_BARI", "rf_layers"},
+            {"Metro", "METRO_ROUTES", "rf_train"},
+            {"Train", "TRAIN_ROUTES", "rf_train"},
+            {"Toilets", "TOILETS", "m3_toilet"}
     };
 
     private final Activity activity;
@@ -98,28 +101,26 @@ final class ExploreScreen {
                 M3.dp(activity, 44), M3.dp(activity, 44)));
         page.addView(top);
 
+        LinearLayout labelRow = M3.row(activity);
+        labelRow.setGravity(Gravity.CENTER_VERTICAL);
+        labelRow.addView(M3.type(activity, "BROWSE BY " + allPandals().size() + " PANDALS",
+                        Tokens.LABEL_SMALL, t.onSurfaceVariant,
+                        android.graphics.Typeface.BOLD, 0.14f),
+                new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        labelRow.addView(M3.type(activity, "Swipe", Tokens.LABEL_SMALL, t.outline,
+                android.graphics.Typeface.NORMAL, 0.04f));
+        page.addView(labelRow, M3.lp(activity, LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 2, Tokens.SPACE_XL, 2, 8));
+
         HorizontalScrollView filters = new HorizontalScrollView(activity);
         filters.setHorizontalScrollBarEnabled(false);
-        for (int i = 0; i < FILTERS.length; i++) {
-            final String key = FILTERS[i][1];
-            LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT);
-            if (i > 0) fp.leftMargin = M3.dp(activity, Tokens.SPACE_SM);
-            filterStrip.addView(M3.chip(activity, t, FILTERS[i][0], i == 0,
-                    new View.OnClickListener() {
-                        @Override
-                        public void onClick(View v) {
-                            trail = key;
-                            paintFilters();
-                            showList(key);
-                        }
-                    }), fp);
-        }
-        filterStrip.setPadding(0, M3.dp(activity, 4), 0, M3.dp(activity, 4));
+        filters.setClipToPadding(false);
+        filters.setPadding(0, 0, M3.dp(activity, Tokens.SPACE_XL), 0);
+        filterStrip.setPadding(0, 0, 0, 0);
+        buildFilters();
         filters.addView(filterStrip);
         page.addView(filters, M3.lp(activity, LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 0, Tokens.SPACE_MD, 0, 0));
+                LinearLayout.LayoutParams.WRAP_CONTENT, 0, 0, 0, Tokens.SPACE_LG));
 
         page.addView(body, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -135,15 +136,66 @@ final class ExploreScreen {
         return root;
     }
 
-    private void paintFilters() {
-        for (int i = 0; i < filterStrip.getChildCount(); i++) {
-            View child = filterStrip.getChildAt(i);
-            child.setSelected(i == selectedIndex());
-            if (child instanceof TextView) {
-                boolean active = i == selectedIndex();
-                GradientDrawableCompat(child, active);
-            }
+    /** Rebuilds the filter slot so the selected category is unmistakable. */
+    private void buildFilters() {
+        filterStrip.removeAllViews();
+        int active = selectedIndex();
+        for (int i = 0; i < FILTERS.length; i++) {
+            final String key = FILTERS[i][1];
+            final boolean on = i == active;
+
+            LinearLayout chip = M3.row(activity);
+            chip.setGravity(Gravity.CENTER);
+            chip.setMinimumHeight(M3.dp(activity, 44));
+            chip.setPadding(M3.dp(activity, 14), M3.dp(activity, 8),
+                    M3.dp(activity, 16), M3.dp(activity, 8));
+
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(on ? t.primary : t.surfaceContainerLow);
+            bg.setCornerRadius(M3.pillPx(activity));
+            if (!on) bg.setStroke(M3.dp(activity, 1), t.outlineVariant);
+            chip.setBackground(new RippleDrawable(
+                    ColorStateList.valueOf(t.ripple), bg, null));
+
+            chip.addView(M3.icon(activity, FILTERS[i][2], 16f,
+                            on ? t.onPrimary : t.onSurfaceVariant),
+                    new LinearLayout.LayoutParams(M3.dp(activity, 16), M3.dp(activity, 16)));
+            TextView text = M3.type(activity, FILTERS[i][0], Tokens.LABEL_MEDIUM,
+                    on ? t.onPrimary : t.onSurfaceVariant,
+                    on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL,
+                    0.01f);
+            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            tp.leftMargin = M3.dp(activity, 7);
+            chip.addView(text, tp);
+
+            chip.setContentDescription(FILTERS[i][0] + (on ? ", selected" : ""));
+            chip.setClickable(true);
+            chip.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if (AppPrefs.haptics()) {
+                        v.performHapticFeedback(
+                                android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+                    }
+                    trail = key;
+                    paintFilters();
+                    showList(key);
+                }
+            });
+            M3.press(chip);
+
+            LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            if (i > 0) fp.leftMargin = M3.dp(activity, Tokens.SPACE_SM);
+            filterStrip.addView(chip, fp);
         }
+    }
+
+    private void paintFilters() {
+        buildFilters();
     }
 
     private int selectedIndex() {
@@ -151,17 +203,6 @@ final class ExploreScreen {
             if (eq(FILTERS[i][1], trail)) return i;
         }
         return 0;
-    }
-
-    private void GradientDrawableCompat(View view, boolean active) {
-        TextView tv = (TextView) view;
-        android.graphics.drawable.GradientDrawable bg =
-                new android.graphics.drawable.GradientDrawable();
-        bg.setColor(active ? t.primary : t.surfaceContainerHigh);
-        bg.setCornerRadius(M3.pillPx(activity));
-        if (!active) bg.setStroke(M3.dp(activity, 1), t.outlineVariant);
-        tv.setTextColor(active ? t.onPrimary : t.onSurfaceVariant);
-        view.setBackground(bg);
     }
 
     private static boolean eq(String a, String b) {
@@ -394,13 +435,16 @@ final class ExploreScreen {
             list = new ArrayList<Data.Pandal>();
             for (Data.Pandal p : allPandals()) if (p.mustVisit) list.add(p);
         } else if ("METRO_ROUTES".equals(key)) {
-            list = new ArrayList<Data.Pandal>();
-            for (Data.Pandal p : allPandals()) if (p.metro.length() > 0) list.add(p);
+            showRoutes(true, false);
+            return;
         } else if ("TOILETS".equals(key)) {
             list = new ArrayList<Data.Pandal>();
             for (Data.Pandal p : allPandals()) if (p.toilet.length() > 0) list.add(p);
         } else if ("ROUTES".equals(key)) {
-            showRoutes();
+            showRoutes(false, false);
+            return;
+        } else if ("TRAIN_ROUTES".equals(key)) {
+            showRoutes(false, true);
             return;
         } else if (key == null) {
             list = allPandals();
@@ -452,19 +496,27 @@ final class ExploreScreen {
         setBody(scroll, "Explore", 0);
     }
 
-    private void showRoutes() {
+    private void showRoutes(boolean metroOnly, boolean trainsOnly) {
         ScrollView scroll = new ScrollView(activity);
         scroll.setVerticalScrollBarEnabled(false);
         LinearLayout col = M3.column(activity);
         col.setPadding(0, 0, 0, M3.dp(activity, Tokens.SPACE_XL));
         scroll.addView(col, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        addRoutes(col, "Metro", Data.metro(), t.primary, "rf_train");
-        addRoutes(col, "Local trains", Data.trains(), t.secondary, "rf_train");
-        if (Data.metro().isEmpty() && Data.trains().isEmpty()) {
+        if (!trainsOnly) {
+            addRoutes(col, "Metro", Data.metro(), t.primary, "rf_train");
+        }
+        if (!metroOnly) {
+            addRoutes(col, "Local trains", Data.trains(), t.secondary, "rf_train");
+        }
+        boolean emptyMetro = metroOnly && Data.metro().isEmpty();
+        boolean emptyTrains = trainsOnly && Data.trains().isEmpty();
+        if (!metroOnly && !trainsOnly && Data.metro().isEmpty() && Data.trains().isEmpty()) {
+            empty(col, "Route information is unavailable right now.");
+        } else if (emptyMetro || emptyTrains) {
             empty(col, "Route information is unavailable right now.");
         }
-        setBody(scroll, "Metro & trains", 0);
+        setBody(scroll, metroOnly ? "Metro" : (trainsOnly ? "Local trains" : "Metro & trains"), 0);
     }
 
     private void addRoutes(LinearLayout col, String label, List<Data.Route> routes,

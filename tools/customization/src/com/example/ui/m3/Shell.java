@@ -57,9 +57,9 @@ final class Shell {
     Shell(Activity activity) {
         this.activity = activity;
         this.t = Tokens.of(activity);
-        SharedPreferences saved = activity.getSharedPreferences("pandal_prefs", 0);
-        int tab = saved.getInt("m3_tab", HOME);
-        this.current = (tab >= HOME && tab <= SETTINGS) ? tab : HOME;
+        // The guide opens on the browse screen every time; remembering the last
+        // tab is not useful when the primary task is picking a pandal to visit.
+        this.current = EXPLORE;
         this.root = new FrameLayout(activity);
         this.content = new FrameLayout(activity);
         this.navHost = new FrameLayout(activity);
