@@ -90,6 +90,18 @@ public final class SettingsScreen {
             // Header
             card.addView(header(activity, dark), wrapMatch());
 
+            // Developer Credits section - top Settings slot
+            card.addView(sectionLabel(activity, dark, "DEVELOPER CREDITS", false), labelParams(activity));
+            LinearLayout devCard = new LinearLayout(activity);
+            devCard.setOrientation(LinearLayout.VERTICAL);
+            rounded(devCard, dark ? D_CARD_2 : L_CARD_2, 22, activity);
+            devCard.addView(row(activity, dark, android.R.drawable.ic_menu_edit,
+                    "Developer Credits", "View", 0xFFF0C05A,
+                    new View.OnClickListener() {
+                        public void onClick(View v) { DeveloperCreditsScreen.show(activity); }
+                    }), rowParams(activity, false));
+            card.addView(devCard, wrapMatch());
+
             // Work section (expandable, detailed slots)
             final LinearLayout workBody = new LinearLayout(activity);
             workBody.setOrientation(LinearLayout.VERTICAL);
@@ -159,18 +171,6 @@ public final class SettingsScreen {
                     }), rowParams(activity, false));
             card.addView(expandable(activity, dark, "Work", workBody, true), expandParams(activity));
 
-            // Personal section (expandable)
-            final LinearLayout personalBody = new LinearLayout(activity);
-            personalBody.setOrientation(LinearLayout.VERTICAL);
-            personalBody.setVisibility(View.GONE);
-            personalBody.addView(row(activity, dark, android.R.drawable.ic_menu_edit, "Developer Credits", "", 0xFFE9B25C,
-                    new View.OnClickListener() {
-                        public void onClick(View v) {
-                            showInfo(activity, "Developer Credits", "Crafted by VIDESH KARMAKAR.\n\nSharod Vromon — pandal guide, Kolkata.");
-                        }
-                    }), rowParams(activity, false));
-
-            card.addView(expandable(activity, dark, "Personal", personalBody, false), expandParams(activity));
 
             // Done button
             TextView done = text(activity, "Done", 15, dark ? 0xFF141B33 : 0xFFFFFFFF, Typeface.BOLD);

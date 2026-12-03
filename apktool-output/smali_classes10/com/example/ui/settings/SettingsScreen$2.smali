@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 110
+    .line 112
     iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$2;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,49 +43,61 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 113
-    :try_start_0
-    const-string p1, "com.example.update.UpdateGate"
-
-    invoke-static {p1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
-
-    move-result-object p1
-
-    .line 114
-    const-string v0, "check"
-
-    const-class v1, Landroid/app/Activity;
-
-    filled-new-array {v1}, [Ljava/lang/Class;
-
-    move-result-object v1
-
-    invoke-virtual {p1, v0, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object p1
-
     .line 115
-    iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$2;->val$activity:Landroid/app/Activity;
+    :try_start_0
+    new-instance p1, Landroid/content/Intent;
 
-    filled-new-array {v0}, [Ljava/lang/Object;
+    const-string v0, "android.settings.APPLICATION_DETAILS_SETTINGS"
+
+    invoke-direct {p1, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    .line 116
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "package:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const/4 v1, 0x0
+    iget-object v1, p0, Lcom/example/ui/settings/SettingsScreen$2;->val$activity:Landroid/app/Activity;
 
-    invoke-virtual {p1, v1, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_1c
-    .catchall {:try_start_0 .. :try_end_1c} :catchall_1d
+    invoke-virtual {v1}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
-    goto :goto_1e
+    move-result-object v1
 
-    .line 116
-    :catchall_1d
-    move-exception p1
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    :goto_1e
-    nop
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
 
     .line 117
+    iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$2;->val$activity:Landroid/app/Activity;
+
+    invoke-virtual {v0, p1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    :try_end_2c
+    .catchall {:try_start_0 .. :try_end_2c} :catchall_2d
+
+    goto :goto_2e
+
+    .line 118
+    :catchall_2d
+    move-exception p1
+
+    :goto_2e
+    nop
+
+    .line 119
     return-void
 .end method

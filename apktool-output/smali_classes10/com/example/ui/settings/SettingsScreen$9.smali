@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 149
+    .line 157
     iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$9;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 150
+    .line 158
     iget-object p1, p0, Lcom/example/ui/settings/SettingsScreen$9;->val$activity:Landroid/app/Activity;
 
     invoke-static {p1}, Lcom/example/ui/settings/CustomizationDialog;->show(Landroid/content/Context;)V

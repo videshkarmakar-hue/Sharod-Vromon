@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 120
+    .line 122
     iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$3;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,22 +43,49 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 122
-    iget-object p1, p0, Lcom/example/ui/settings/SettingsScreen$3;->val$activity:Landroid/app/Activity;
+    .line 125
+    :try_start_0
+    const-string p1, "com.example.update.UpdateGate"
 
-    # invokes: Lcom/example/ui/settings/SettingsScreen;->clearCache(Landroid/content/Context;)V
-    invoke-static {p1}, Lcom/example/ui/settings/SettingsScreen;->access$000(Landroid/content/Context;)V
+    invoke-static {p1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
-    .line 123
-    iget-object p1, p0, Lcom/example/ui/settings/SettingsScreen$3;->val$activity:Landroid/app/Activity;
+    move-result-object p1
 
-    const-string v0, "Storage & Cache"
+    .line 126
+    const-string v0, "check"
 
-    const-string v1, "Temporary update files and cache have been cleared."
+    const-class v1, Landroid/app/Activity;
 
-    # invokes: Lcom/example/ui/settings/SettingsScreen;->showInfo(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
-    invoke-static {p1, v0, v1}, Lcom/example/ui/settings/SettingsScreen;->access$100(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+    filled-new-array {v1}, [Ljava/lang/Class;
 
-    .line 124
+    move-result-object v1
+
+    invoke-virtual {p1, v0, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object p1
+
+    .line 127
+    iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$3;->val$activity:Landroid/app/Activity;
+
+    filled-new-array {v0}, [Ljava/lang/Object;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v1, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_1c
+    .catchall {:try_start_0 .. :try_end_1c} :catchall_1d
+
+    goto :goto_1e
+
+    .line 128
+    :catchall_1d
+    move-exception p1
+
+    :goto_1e
+    nop
+
+    .line 129
     return-void
 .end method

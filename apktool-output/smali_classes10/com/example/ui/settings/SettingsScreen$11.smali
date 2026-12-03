@@ -46,9 +46,9 @@
     .line 169
     iget-object p1, p0, Lcom/example/ui/settings/SettingsScreen$11;->val$activity:Landroid/app/Activity;
 
-    const-string v0, "Developer Credits"
+    const-string v0, "About App"
 
-    const-string v1, "Crafted by VIDESH KARMAKAR.\n\nSharod Vromon \u2014 pandal guide, Kolkata."
+    const-string v1, "Sharod Vromon \u2014 a guide to the Durga Puja pandals of Kolkata. Discover, plan and explore with a bold, slate-themed interface."
 
     # invokes: Lcom/example/ui/settings/SettingsScreen;->showInfo(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
     invoke-static {p1, v0, v1}, Lcom/example/ui/settings/SettingsScreen;->access$100(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V

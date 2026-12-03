@@ -41,63 +41,12 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 4
+    .registers 2
 
-    .line 103
-    :try_start_0
-    new-instance p1, Landroid/content/Intent;
+    .line 101
+    iget-object p1, p0, Lcom/example/ui/settings/SettingsScreen$1;->val$activity:Landroid/app/Activity;
 
-    const-string v0, "android.settings.APPLICATION_DETAILS_SETTINGS"
+    invoke-static {p1}, Lcom/example/ui/settings/DeveloperCreditsScreen;->show(Landroid/content/Context;)V
 
-    invoke-direct {p1, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    .line 104
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "package:"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/example/ui/settings/SettingsScreen$1;->val$activity:Landroid/app/Activity;
-
-    invoke-virtual {v1}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
-
-    .line 105
-    iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$1;->val$activity:Landroid/app/Activity;
-
-    invoke-virtual {v0, p1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-    :try_end_2c
-    .catchall {:try_start_0 .. :try_end_2c} :catchall_2d
-
-    goto :goto_2e
-
-    .line 106
-    :catchall_2d
-    move-exception p1
-
-    :goto_2e
-    nop
-
-    .line 107
     return-void
 .end method
