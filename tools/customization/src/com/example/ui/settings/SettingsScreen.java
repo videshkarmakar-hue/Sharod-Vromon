@@ -221,12 +221,10 @@ public final class SettingsScreen {
         header.setPadding(dp(ctx, 12), dp(ctx, 10), dp(ctx, 12), dp(ctx, 10));
 
         // Avatar
-        TextView avatar = text(ctx, "J", 16, 0xFFFFFFFF, Typeface.BOLD);
-        avatar.setGravity(Gravity.CENTER);
-        GradientDrawable avatarBg = new GradientDrawable();
-        avatarBg.setShape(GradientDrawable.OVAL);
-        avatarBg.setColor(0xFF8B9DC3);
-        avatar.setBackground(avatarBg);
+        ImageView avatar = new ImageView(ctx);
+        int logoId = ctx.getResources().getIdentifier("app_logo", "drawable", ctx.getPackageName());
+        if (logoId != 0) avatar.setImageResource(logoId);
+        avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
         LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(dp(ctx, 42), dp(ctx, 42));
         header.addView(avatar, alp);
 

@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 292
+    .line 290
     iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$open:[Z
 
     iput-object p2, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$body:Landroid/widget/LinearLayout;
@@ -55,7 +55,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 6
 
-    .line 294
+    .line 292
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$open:[Z
 
     iget-object v1, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$open:[Z
@@ -68,7 +68,7 @@
 
     aput-boolean v1, v0, v2
 
-    .line 295
+    .line 293
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$open:[Z
 
     aget-boolean v0, v0, v2
@@ -79,17 +79,17 @@
 
     if-eqz v0, :cond_59
 
-    .line 296
+    .line 294
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$body:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 297
+    .line 295
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$body:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 298
+    .line 296
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$body:Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$ctx:Landroid/content/Context;
@@ -105,7 +105,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setTranslationY(F)V
 
-    .line 299
+    .line 297
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$body:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
@@ -134,14 +134,14 @@
 
     invoke-direct {v1, v2}, Landroid/view/animation/OvershootInterpolator;-><init>(F)V
 
-    .line 300
+    .line 298
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 301
+    .line 299
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$chev:Landroid/widget/ImageView;
 
     const v1, 0x1080003
@@ -150,7 +150,7 @@
 
     goto :goto_8b
 
-    .line 303
+    .line 301
     :cond_59
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$body:Landroid/widget/LinearLayout;
 
@@ -189,22 +189,22 @@
 
     invoke-direct {v1, p0, v2}, Lcom/example/ui/settings/SettingsScreen$13$1;-><init>(Lcom/example/ui/settings/SettingsScreen$13;Landroid/widget/LinearLayout;)V
 
-    .line 304
+    .line 302
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 306
+    .line 304
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 307
+    .line 305
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$13;->val$chev:Landroid/widget/ImageView;
 
     const v1, 0x1080002
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 309
+    .line 307
     :goto_8b
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -230,14 +230,14 @@
 
     invoke-direct {v1, p0, p1}, Lcom/example/ui/settings/SettingsScreen$13$2;-><init>(Lcom/example/ui/settings/SettingsScreen$13;Landroid/view/View;)V
 
-    .line 310
+    .line 308
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
-    .line 315
+    .line 313
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 316
+    .line 314
     return-void
 .end method
