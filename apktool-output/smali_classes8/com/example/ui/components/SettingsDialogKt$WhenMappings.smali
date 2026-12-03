@@ -135,6 +135,25 @@
     move-exception v1
 
     :goto_4
+    :try_start_5
+    sget-object v1, Lcom/example/ui/components/SettingsSubPage;->CUSTOMIZATION:Lcom/example/ui/components/SettingsSubPage;
+
+    invoke-virtual {v1}, Lcom/example/ui/components/SettingsSubPage;->ordinal()I
+
+    move-result v1
+
+    const/4 v2, 0x6
+
+    aput v2, v0, v1
+    :try_end_5
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_5 .. :try_end_5} :catch_5
+
+    goto :goto_5
+
+    :catch_5
+    move-exception v1
+
+    :goto_5
     sput-object v0, Lcom/example/ui/components/SettingsDialogKt$WhenMappings;->$EnumSwitchMapping$0:[I
 
     return-void

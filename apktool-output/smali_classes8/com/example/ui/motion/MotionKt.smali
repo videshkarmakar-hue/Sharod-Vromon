@@ -25,13 +25,17 @@
 
     new-instance v0, Landroidx/compose/animation/core/CubicBezierEasing;
 
-    const v1, 0x3e4ccccd    # 0.2f
+    const v1, 0x3dcccccd    # 0.1f
 
-    const/4 v2, 0x0
+    const v4, 0x3f666666    # 0.9f
+
+    const v5, 0x3e4ccccd    # 0.2f
 
     const/high16 v3, 0x3f800000    # 1.0f
 
-    invoke-direct {v0, v1, v2, v2, v3}, Landroidx/compose/animation/core/CubicBezierEasing;-><init>(FFFF)V
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v1, v4, v5, v3}, Landroidx/compose/animation/core/CubicBezierEasing;-><init>(FFFF)V
 
     sput-object v0, Lcom/example/ui/motion/MotionKt;->Curve:Landroidx/compose/animation/core/CubicBezierEasing;
 

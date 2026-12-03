@@ -42577,11 +42577,48 @@
 
     invoke-static/range {v44 .. v54}, Lcom/example/ui/components/SettingsDialogKt;->SettingsMenuCard-3f6hBDE(Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;JLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
 
-    .line 405
+        .line 405
     move-object/from16 v7, v52
 
-    .end local v52    # "$composer\\16":Landroidx/compose/runtime/Composer;
-    .local v7, "$composer\\16":Landroidx/compose/runtime/Composer;
+    const-string v4, "CUSTOMIZATION"
+
+    const/4 v9, 0x6
+
+    invoke-static {v4, v7, v9}, Lcom/example/ui/components/SettingsDialogKt;->SettingsSectionHeader(Ljava/lang/String;Landroidx/compose/runtime/Composer;I)V
+
+    sget-object v4, Landroidx/compose/material/icons/Icons$Filled;->INSTANCE:Landroidx/compose/material/icons/Icons$Filled;
+
+    invoke-static {v4}, Landroidx/compose/material/icons/filled/SettingsKt;->getSettings(Landroidx/compose/material/icons/Icons$Filled;)Landroidx/compose/ui/graphics/vector/ImageVector;
+
+    move-result-object v46
+
+    invoke-static {}, Lcom/example/ui/theme/ColorKt;->getEmberOrangePrimary()J
+
+    move-result-wide v48
+
+    new-instance v4, Lcom/example/ui/components/SettingsDialogKt$$ExternalSyntheticLambda41;
+
+    invoke-direct {v4, v0}, Lcom/example/ui/components/SettingsDialogKt$$ExternalSyntheticLambda41;-><init>(Lkotlin/jvm/functions/Function1;)V
+
+    move-object/from16 v50, v4
+
+    const-string v44, "Customize App"
+
+    const-string v45, "Theme, colors, fonts, motion, layout and more"
+
+    const-string v47, "New"
+
+    const-string v51, "settings_customization_item"
+
+    const v53, 0x180c36
+
+    const/16 v54, 0x0
+
+    invoke-static/range {v44 .. v54}, Lcom/example/ui/components/SettingsDialogKt;->SettingsMenuCard-3f6hBDE(Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;JLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+
+    move-object/from16 v7, v52
+
+    .line 406
     const-string v4, "FEEDBACK & REVIEWS"
 
     const/4 v9, 0x6
@@ -48668,6 +48705,33 @@
     throw v0
 
     .line 274
+    :pswitch_5
+    const v0, -0x278a9000
+
+    invoke-interface {p5, v0}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
+
+    const-string v0, "274@12280L20"
+
+    invoke-static {p5, v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformation(Landroidx/compose/runtime/Composer;Ljava/lang/String;)V
+
+    invoke-static {p0}, Lcom/example/ui/settings/CustomizationDialog;->show(Landroid/content/Context;)V
+
+    sget-object v0, Lcom/example/ui/components/SettingsSubPage;->MAIN:Lcom/example/ui/components/SettingsSubPage;
+
+    invoke-interface {p2, v0}, Landroidx/compose/runtime/MutableState;->setValue(Ljava/lang/Object;)V
+
+    new-instance v6, Lcom/example/ui/components/SettingsDialogKt$$ExternalSyntheticLambda0;
+
+    invoke-direct {v6, p2}, Lcom/example/ui/components/SettingsDialogKt$$ExternalSyntheticLambda0;-><init>(Landroidx/compose/runtime/MutableState;)V
+
+    const/4 v0, 0x0
+
+    invoke-static {v6, p5, v0}, Lcom/example/ui/components/SettingsDialogKt;->MainSettingsMenu(Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+
+    invoke-interface {p5}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    goto/16 :goto_1
+
     :pswitch_0
     const v0, -0x278aa5f8
 
@@ -48849,6 +48913,7 @@
         :pswitch_2
         :pswitch_1
         :pswitch_0
+        :pswitch_5
     .end packed-switch
 .end method
 
@@ -54363,4 +54428,17 @@
     invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
     return-object v2
+.end method
+
+.method static final MainSettingsMenu$lambda$49$lambda$custom(Lkotlin/jvm/functions/Function1;)Lkotlin/Unit;
+    .locals 1
+    .param p0, "$onNavigate"    # Lkotlin/jvm/functions/Function1;
+
+    sget-object v0, Lcom/example/ui/components/SettingsSubPage;->CUSTOMIZATION:Lcom/example/ui/components/SettingsSubPage;
+
+    invoke-interface {p0, v0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
 .end method

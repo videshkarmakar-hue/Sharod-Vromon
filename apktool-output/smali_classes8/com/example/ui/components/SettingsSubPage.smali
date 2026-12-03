@@ -14,7 +14,7 @@
 
 .annotation runtime Lkotlin/Metadata;
     d1 = {
-        "\u0000\u000c\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\u0008\u0008\u0008\u0086\u0081\u0002\u0018\u00002\u0008\u0012\u0004\u0012\u00020\u00000\u0001B\t\u0008\u0002\u00a2\u0006\u0004\u0008\u0002\u0010\u0003j\u0002\u0008\u0004j\u0002\u0008\u0005j\u0002\u0008\u0006j\u0002\u0008\u0007j\u0002\u0008\u0008\u00a8\u0006\t"
+        "\u0000\u000c\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\u0008\t\u0008\u0086\u0081\u0002\u0018\u00002\u0008\u0012\u0004\u0012\u00020\u00000\u0001B\t\u0008\u0002\u00a2\u0006\u0004\u0008\u0002\u0010\u0003j\u0002\u0008\u0004j\u0002\u0008\u0005j\u0002\u0008\u0006j\u0002\u0008\u0007j\u0002\u0008\u0008j\u0002\u0008\t\u00a8\u0006\n"
     }
     d2 = {
         "Lcom/example/ui/components/SettingsSubPage;",
@@ -26,6 +26,7 @@
         "CHECK_UPDATES",
         "DEVELOPER_CREDITS",
         "ABOUT_APP",
+        "CUSTOMIZATION",
         "app"
     }
     k = 0x1
@@ -49,6 +50,8 @@
 
 .field public static final enum CHECK_UPDATES:Lcom/example/ui/components/SettingsSubPage;
 
+.field public static final enum CUSTOMIZATION:Lcom/example/ui/components/SettingsSubPage;
+
 .field public static final enum DEVELOPER_CREDITS:Lcom/example/ui/components/SettingsSubPage;
 
 .field public static final enum MAIN:Lcom/example/ui/components/SettingsSubPage;
@@ -68,7 +71,9 @@
 
     sget-object v4, Lcom/example/ui/components/SettingsSubPage;->ABOUT_APP:Lcom/example/ui/components/SettingsSubPage;
 
-    filled-new-array {v0, v1, v2, v3, v4}, [Lcom/example/ui/components/SettingsSubPage;
+    sget-object v5, Lcom/example/ui/components/SettingsSubPage;->CUSTOMIZATION:Lcom/example/ui/components/SettingsSubPage;
+
+    filled-new-array/range {v0 .. v5}, [Lcom/example/ui/components/SettingsSubPage;
 
     move-result-object v0
 
@@ -132,6 +137,16 @@
     invoke-direct {v0, v1, v2}, Lcom/example/ui/components/SettingsSubPage;-><init>(Ljava/lang/String;I)V
 
     sput-object v0, Lcom/example/ui/components/SettingsSubPage;->ABOUT_APP:Lcom/example/ui/components/SettingsSubPage;
+
+    new-instance v0, Lcom/example/ui/components/SettingsSubPage;
+
+    const-string v1, "CUSTOMIZATION"
+
+    const/4 v2, 0x5
+
+    invoke-direct {v0, v1, v2}, Lcom/example/ui/components/SettingsSubPage;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/example/ui/components/SettingsSubPage;->CUSTOMIZATION:Lcom/example/ui/components/SettingsSubPage;
 
     invoke-static {}, Lcom/example/ui/components/SettingsSubPage;->$values()[Lcom/example/ui/components/SettingsSubPage;
 

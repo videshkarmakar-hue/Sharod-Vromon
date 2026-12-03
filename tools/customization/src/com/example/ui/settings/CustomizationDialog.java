@@ -1,0 +1,224 @@
+package com.example.ui.settings;
+
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.SeekBar;
+import android.widget.Switch;
+import android.widget.TextView;
+
+public final class CustomizationDialog {
+    private static final String PREF = "pandal_prefs";
+
+    private CustomizationDialog() {}
+
+    public static void show(Context ctx) {
+        if (ctx == null) return;
+        try {
+            Dialog d = new Dialog(ctx);
+            d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            FrameLayout root = new FrameLayout(ctx);
+            GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[]{Color.parseColor("#1C2D3E"), Color.parseColor("#111A23")});
+            bg.setCornerRadius(dp(ctx, 28));
+            root.setBackground(bg);
+            root.setPadding(dp(ctx, 16), dp(ctx, 16), dp(ctx, 16), dp(ctx, 16));
+
+            ScrollView sv = new ScrollView(ctx);
+            sv.setVerticalScrollBarEnabled(false);
+            LinearLayout col = new LinearLayout(ctx);
+            col.setOrientation(LinearLayout.VERTICAL);
+            sv.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            root.addView(sv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            TextView title = boldText(ctx, "Customize App", 22, "#E8EEF3");
+            title.setGravity(Gravity.CENTER);
+            col.addView(title, lp(-1, -2, 0, 0, 0, dp(ctx, 4)));
+            TextView sub = boldText(ctx, "Tweak every element to your style", 13, "#A8B5C2");
+            sub.setGravity(Gravity.CENTER);
+            col.addView(sub, lp(-1, -2, 0, 0, 0, dp(ctx, 16)));
+
+            SharedPreferences sp = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+
+            addSection(col, ctx, "THEME & COLORS");
+            addSwitch(col, ctx, sp, "Dark Mode", "Use dark theme across the app", "dark_mode", true);
+            addSwitch(col, ctx, sp, "AMOLED Black", "Pure black backgrounds for OLED", "amoled_black", false);
+            addSwitch(col, ctx, sp, "Dynamic Accent", "Use vibrant accent highlights", "dynamic_accent", true);
+            addSlider(col, ctx, sp, "Accent Intensity", "accent_intensity", 70, 0, 100);
+
+            addSection(col, ctx, "TYPOGRAPHY");
+            addSlider(col, ctx, sp, "Font Scale", "font_scale", 100, 80, 140);
+            addSwitch(col, ctx, sp, "Extra Bold Text", "Force maximum font weight", "extra_bold", true);
+            addSwitch(col, ctx, sp, "Compact Text", "Tighter line spacing and padding", "compact_text", false);
+
+            addSection(col, ctx, "LAYOUT & SHAPE");
+            addSlider(col, ctx, sp, "Corner Roundness", "corner_radius", 100, 0, 150);
+            addSlider(col, ctx, sp, "Card Spacing", "card_spacing", 100, 50, 150);
+            addSwitch(col, ctx, sp, "Compact Mode", "Reduce paddings for more content", "compact_mode", false);
+
+            addSection(col, ctx, "MOTION & ANIMATION");
+            addSlider(col, ctx, sp, "Animation Speed", "anim_speed", 100, 25, 200);
+            addSwitch(col, ctx, sp, "Crazy Animations", "Extra bouncy springs and transitions", "crazy_anim", true);
+            addSwitch(col, ctx, sp, "Reduce Motion", "Minimize animations for comfort", "reduce_motion", false);
+            addSwitch(col, ctx, sp, "Haptic Feedback", "Vibrate on interactions", "haptics", true);
+
+            addSection(col, ctx, "CONTENT & DISPLAY");
+            addSwitch(col, ctx, sp, "Show Images", "Display pandal images and banners", "show_images", true);
+            addSwitch(col, ctx, sp, "Show Distances", "Display distance info on cards", "show_distances", true);
+            addSwitch(col, ctx, sp, "Show Badges", "Display status and category badges", "show_badges", true);
+            addSwitch(col, ctx, sp, "Compact Cards", "Smaller pandal cards in lists", "compact_cards", false);
+
+            TextView close = boldText(ctx, "Done", 15, "#111A23");
+            close.setGravity(Gravity.CENTER);
+            GradientDrawable btnBg = new GradientDrawable();
+            btnBg.setColor(Color.parseColor("#7E96A6"));
+            btnBg.setCornerRadius(dp(ctx, 16));
+            close.setBackground(btnBg);
+            close.setPadding(0, dp(ctx, 12), 0, dp(ctx, 12));
+            LinearLayout.LayoutParams blp = lp(-1, -2, 0, dp(ctx, 18), 0, dp(ctx, 4));
+            col.addView(close, blp);
+            close.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { d.dismiss(); }
+            });
+
+            d.setContentView(root, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            Window w = d.getWindow();
+            if (w != null) {
+                w.setBackgroundDrawableResource(android.R.color.transparent);
+                w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            }
+            d.show();
+
+            // Crazy entrance animations
+            root.setAlpha(0f);
+            root.setScaleX(0.85f);
+            root.setScaleY(0.85f);
+            root.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(420).setInterpolator(new OvershootInterpolator(1.2f)).start();
+            stagger(col, ctx);
+        } catch (Throwable ignored) {}
+    }
+
+    private static void stagger(LinearLayout col, Context ctx) {
+        for (int i = 0; i < col.getChildCount(); i++) {
+            View child = col.getChildAt(i);
+            child.setAlpha(0f);
+            child.setTranslationY(dp(ctx, 30));
+            child.animate().alpha(1f).translationY(0f).setStartDelay(40L * i).setDuration(380)
+                    .setInterpolator(new DecelerateInterpolator(1.4f)).start();
+        }
+    }
+
+    private static void addSection(LinearLayout col, Context ctx, String label) {
+        TextView t = boldText(ctx, label, 11, "#5E7281");
+        t.setLetterSpacing(0.15f);
+        col.addView(t, lp(-1, -2, dp(ctx, 4), dp(ctx, 14), 0, dp(ctx, 6)));
+    }
+
+    private static void addSwitch(LinearLayout col, Context ctx, SharedPreferences sp, String title, String desc, String key, boolean def) {
+        LinearLayout row = new LinearLayout(ctx);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable rbg = new GradientDrawable();
+        rbg.setColor(Color.parseColor("#243748"));
+        rbg.setCornerRadius(dp(ctx, 16));
+        row.setBackground(rbg);
+        row.setPadding(dp(ctx, 14), dp(ctx, 12), dp(ctx, 14), dp(ctx, 12));
+
+        LinearLayout texts = new LinearLayout(ctx);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        TextView tt = boldText(ctx, title, 14, "#E8EEF3");
+        TextView td = boldText(ctx, desc, 11, "#A8B5C2");
+        texts.addView(tt);
+        texts.addView(td);
+        row.addView(texts, tlp);
+
+        Switch sw = new Switch(ctx);
+        sw.setChecked(sp.getBoolean(key, def));
+        sw.setOnCheckedChangeListener((b, checked) -> {
+            sp.edit().putBoolean(key, checked).apply();
+            pulse(b);
+        });
+        row.addView(sw, new LinearLayout.LayoutParams(-2, -2));
+        col.addView(row, lp(-1, -2, 0, 0, 0, dp(ctx, 8)));
+
+        row.setOnClickListener(v -> { sw.toggle(); pulse(row); });
+    }
+
+    private static void addSlider(LinearLayout col, Context ctx, SharedPreferences sp, String title, String key, int def, int min, int max) {
+        LinearLayout box = new LinearLayout(ctx);
+        box.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable rbg = new GradientDrawable();
+        rbg.setColor(Color.parseColor("#243748"));
+        rbg.setCornerRadius(dp(ctx, 16));
+        box.setBackground(rbg);
+        box.setPadding(dp(ctx, 14), dp(ctx, 12), dp(ctx, 14), dp(ctx, 10));
+
+        LinearLayout top = new LinearLayout(ctx);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView tt = boldText(ctx, title, 14, "#E8EEF3");
+        LinearLayout.LayoutParams ttp = new LinearLayout.LayoutParams(0, -2, 1f);
+        top.addView(tt, ttp);
+        int val = sp.getInt(key, def);
+        TextView vv = boldText(ctx, val + "%", 13, "#7E96A6");
+        top.addView(vv);
+        box.addView(top);
+
+        SeekBar sb = new SeekBar(ctx);
+        sb.setMax(max - min);
+        sb.setProgress(val - min);
+        sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                int v = progress + min;
+                vv.setText(v + "%");
+                if (fromUser) sp.edit().putInt(key, v).apply();
+            }
+            public void onStartTrackingTouch(SeekBar seekBar) { pulse(box); }
+            public void onStopTrackingTouch(SeekBar seekBar) { }
+        });
+        box.addView(sb, lp(-1, -2, 0, dp(ctx, 4), 0, 0));
+        col.addView(box, lp(-1, -2, 0, 0, 0, dp(ctx, 8)));
+    }
+
+    private static void pulse(View v) {
+        v.animate().scaleX(0.97f).scaleY(0.97f).setDuration(80).withEndAction(() ->
+            v.animate().scaleX(1f).scaleY(1f).setDuration(220).setInterpolator(new OvershootInterpolator(2f)).start()
+        ).start();
+    }
+
+    private static TextView boldText(Context ctx, String text, int sp, String color) {
+        TextView t = new TextView(ctx);
+        t.setText(text);
+        t.setTextSize(sp);
+        t.setTextColor(Color.parseColor(color));
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        return t;
+    }
+
+    private static int dp(Context ctx, int v) {
+        return Math.round(ctx.getResources().getDisplayMetrics().density * v);
+    }
+
+    private static LinearLayout.LayoutParams lp(int w, int h, int l, int t, int r, int b) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h);
+        p.setMargins(l, t, r, b);
+        return p;
+    }
+}
