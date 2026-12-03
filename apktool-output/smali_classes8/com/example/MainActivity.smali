@@ -1425,49 +1425,11 @@
 .end method
 
 .method private static final onCreate$lambda$13$lambda$2(Landroidx/compose/runtime/MutableState;)Z
-    .locals 4
-    .param p0, "$hasStarted$delegate"    # Landroidx/compose/runtime/MutableState;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroidx/compose/runtime/MutableState<",
-            "Ljava/lang/Boolean;",
-            ">;)Z"
-        }
-    .end annotation
+    .locals 1
+    const/4 v0, 0x1
 
-    .line 35
-    move-object v0, p0
-
-    check-cast v0, Landroidx/compose/runtime/State;
-
-    .local v0, "$this$getValue\\1":Landroidx/compose/runtime/State;
-    const/4 v1, 0x0
-
-    .local v1, "this_\\1":Ljava/lang/Object;
-    const/4 v2, 0x0
-
-    .local v2, "property\\1":Lkotlin/reflect/KProperty;
-    const/4 v3, 0x0
-
-    .line 88
-    .local v3, "$i$f$getValue\\1\\35":I
-    invoke-interface {v0}, Landroidx/compose/runtime/State;->getValue()Ljava/lang/Object;
-
-    move-result-object v0
-
-    .end local v0    # "$this$getValue\\1":Landroidx/compose/runtime/State;
-    .end local v1    # "this_\\1":Ljava/lang/Object;
-    .end local v2    # "property\\1":Lkotlin/reflect/KProperty;
-    .end local v3    # "$i$f$getValue\\1\\35":I
-    check-cast v0, Ljava/lang/Boolean;
-
-    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v0
-
-    .line 35
     return v0
+
 .end method
 
 .method private static final onCreate$lambda$13$lambda$3(Landroidx/compose/runtime/MutableState;Z)V
@@ -1579,38 +1541,6 @@
 
     .line 30
     invoke-super {p0, p1}, Landroidx/activity/ComponentActivity;->onCreate(Landroid/os/Bundle;)V
-
-    # A stale home-screen shortcut can still launch this component directly.
-    # Route it back to the Material shell unless the full guide was requested.
-    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
-
-    move-result-object v0
-
-    const/4 v1, 0x0
-
-    const-string v2, "full_guide"
-
-    invoke-virtual {v0, v2, v1}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    if-nez v0, :full_guide
-
-    new-instance v0, Landroid/content/Intent;
-
-    invoke-direct {v0}, Landroid/content/Intent;-><init>()V
-
-    const-string v1, "com.aistudio.sharadiyabhromon.pkfwtg"
-
-    const-string v2, "com.example.ui.m3.MaterialActivity"
-
-    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-
-    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
-
-    return-void
 
     :full_guide
 

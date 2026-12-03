@@ -1,5 +1,9 @@
 # Material 3 Expressive UI — design brief
 
+> **Launch behaviour (V5.1.1.27):** the app now launches the original full guide
+> directly, skipping its Get Started intro. The Material 3 shell described here
+> remains built and installed but is no longer the launcher.
+
 ## Product task
 Sharod Vromon is a pandal guide for Durga Puja in Kolkata. The primary task is to
 decide where to go, find the pandal, open its transit notes and maps, and remember
