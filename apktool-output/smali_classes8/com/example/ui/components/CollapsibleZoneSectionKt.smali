@@ -3642,7 +3642,6 @@
 
     const/16 v121, 0x0
 
-    invoke-static/range {v114 .. v121}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     invoke-static/range {v119 .. v119}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
 
@@ -7111,7 +7110,6 @@
 
     const/16 v123, 0x0
 
-    invoke-static/range {v116 .. v123}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     invoke-static/range {v121 .. v121}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
 
@@ -8304,7 +8302,6 @@
 
     const/16 v104, 0x0
 
-    invoke-static/range {v97 .. v104}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     .line 264
     move-object/from16 v6, v102
@@ -10228,7 +10225,6 @@
 
     const/16 v123, 0x0
 
-    invoke-static/range {v116 .. v123}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     .line 305
     move-object/from16 v8, v121
@@ -11619,7 +11615,6 @@
 
     const-string v104, "Area Food"
 
-    invoke-static/range {v103 .. v110}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     .line 339
     move-object/from16 v2, v108

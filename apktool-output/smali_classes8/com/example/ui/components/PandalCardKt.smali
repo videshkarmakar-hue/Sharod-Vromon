@@ -4694,7 +4694,6 @@
 
     const/16 v109, 0x0
 
-    invoke-static/range {v102 .. v109}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     .line 279
     move-object/from16 v6, v107
@@ -7845,7 +7844,6 @@
 
     const/16 v173, 0x0
 
-    invoke-static/range {v166 .. v173}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     .line 361
     move-object/from16 v4, v171
@@ -10769,7 +10767,6 @@
 
     const/16 v174, 0x0
 
-    invoke-static/range {v167 .. v174}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     .line 435
     move-object/from16 v12, v172
@@ -12178,7 +12175,6 @@
 
     const/16 v170, 0x0
 
-    invoke-static/range {v163 .. v170}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     .line 468
     move-object/from16 v4, v168
