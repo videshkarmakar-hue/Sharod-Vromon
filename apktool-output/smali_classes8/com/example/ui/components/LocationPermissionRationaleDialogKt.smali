@@ -2468,6 +2468,7 @@
 
     const-string v70, "Location Access"
 
+    invoke-static/range {v69 .. v76}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     invoke-static/range {v74 .. v74}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
 
@@ -6525,6 +6526,7 @@
     .local v45, "factory\\6":Lkotlin/jvm/functions/Function0;
     .local v47, "$composer\\10":Landroidx/compose/runtime/Composer;
     .restart local p3    # "$composer":Landroidx/compose/runtime/Composer;
+    invoke-static/range {v0 .. v7}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     invoke-static {v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
 

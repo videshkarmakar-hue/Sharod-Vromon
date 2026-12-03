@@ -1131,6 +1131,7 @@
     .local v59, "materialized\\15":Landroidx/compose/ui/Modifier;
     .local v60, "factory\\16":Lkotlin/jvm/functions/Function0;
     .local v61, "$composer\\20":Landroidx/compose/runtime/Composer;
+    invoke-static/range {v0 .. v7}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     .line 526
     sget-object v0, Landroidx/compose/ui/Modifier;->Companion:Landroidx/compose/ui/Modifier$Companion;

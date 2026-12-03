@@ -186,6 +186,7 @@
 
     .end local p0    # "$composer":Landroidx/compose/runtime/Composer;
     .local v6, "$composer":Landroidx/compose/runtime/Composer;
+    invoke-static/range {v1 .. v8}, Landroidx/compose/material3/IconKt;->Icon-ww6aTOc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 
     invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
 
