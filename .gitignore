@@ -33,3 +33,6 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Local reverse-engineering scratch builds
+tools/update-gate/build-fix/

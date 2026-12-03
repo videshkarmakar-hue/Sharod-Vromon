@@ -26,18 +26,18 @@
 .method constructor <init>(Ljava/lang/String;JLjava/lang/String;)V
     .registers 5
 
-    .line 642
+    .line 660
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 643
+    .line 661
     iput-object p1, p0, Lcom/example/update/UpdateGate$Release;->versionName:Ljava/lang/String;
 
-    .line 644
+    .line 662
     iput-wide p2, p0, Lcom/example/update/UpdateGate$Release;->versionCode:J
 
-    .line 645
+    .line 663
     iput-object p4, p0, Lcom/example/update/UpdateGate$Release;->apkUrl:Ljava/lang/String;
 
-    .line 646
+    .line 664
     return-void
 .end method

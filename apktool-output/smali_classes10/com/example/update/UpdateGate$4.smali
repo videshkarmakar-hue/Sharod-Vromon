@@ -42,7 +42,7 @@
         }
     .end annotation
 
-    .line 521
+    .line 539
     iput-object p1, p0, Lcom/example/update/UpdateGate$4;->val$dialog:Landroid/app/AlertDialog;
 
     iput-object p2, p0, Lcom/example/update/UpdateGate$4;->val$activity:Landroid/app/Activity;
@@ -67,7 +67,7 @@
 .method public run()V
     .registers 5
 
-    .line 524
+    .line 542
     iget-object v0, p0, Lcom/example/update/UpdateGate$4;->val$dialog:Landroid/app/AlertDialog;
 
     invoke-virtual {v0}, Landroid/app/AlertDialog;->isShowing()Z
@@ -76,10 +76,10 @@
 
     if-nez v0, :cond_9
 
-    .line 525
+    .line 543
     return-void
 
-    .line 527
+    .line 545
     :cond_9
     iget-object v0, p0, Lcom/example/update/UpdateGate$4;->val$activity:Landroid/app/Activity;
 
@@ -92,26 +92,26 @@
 
     if-eqz v0, :cond_31
 
-    .line 528
+    .line 546
     iget-object v0, p0, Lcom/example/update/UpdateGate$4;->val$action:Landroid/widget/Button;
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 529
+    .line 547
     iget-object v0, p0, Lcom/example/update/UpdateGate$4;->val$action:Landroid/widget/Button;
 
-    const-string v1, "INSTALL UPDATE"
+    const-string v1, "Install update"
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 530
+    .line 548
     iget-object v0, p0, Lcom/example/update/UpdateGate$4;->val$status:Landroid/widget/TextView;
 
     const-string v1, "Permission granted. Finishing the update."
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 531
+    .line 549
     iget-object v0, p0, Lcom/example/update/UpdateGate$4;->val$activity:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/example/update/UpdateGate$4;->val$apk:Ljava/io/File;
@@ -123,10 +123,10 @@
     # invokes: Lcom/example/update/UpdateGate;->install(Landroid/app/Activity;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
     invoke-static {v0, v1, v2, v3}, Lcom/example/update/UpdateGate;->access$900(Landroid/app/Activity;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
 
-    .line 532
+    .line 550
     return-void
 
-    .line 534
+    .line 552
     :cond_31
     iget-object v0, p0, Lcom/example/update/UpdateGate$4;->val$attempts:[I
 
@@ -138,7 +138,7 @@
 
     aput v3, v0, v2
 
-    .line 535
+    .line 553
     iget-object v0, p0, Lcom/example/update/UpdateGate$4;->val$attempts:[I
 
     aget v0, v0, v2
@@ -147,14 +147,14 @@
 
     if-ge v0, v1, :cond_48
 
-    .line 536
+    .line 554
     iget-object v0, p0, Lcom/example/update/UpdateGate$4;->val$handler:Landroid/os/Handler;
 
     const-wide/16 v1, 0x320
 
     invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 538
+    .line 556
     :cond_48
     return-void
 .end method

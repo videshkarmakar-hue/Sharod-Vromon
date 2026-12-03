@@ -268,8 +268,22 @@
 .method public final getLight()Landroidx/compose/ui/text/font/FontWeight;
     .locals 1
 
-    .line 70
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->extraBold()Z
+
+    move-result v0
+
+    if-nez v0, :eb_light
+
     invoke-static {}, Landroidx/compose/ui/text/font/FontWeight;->access$getLight$cp()Landroidx/compose/ui/text/font/FontWeight;
+
+    move-result-object v0
+
+    return-object v0
+
+    :eb_light
+
+    .line 70
+    invoke-static {}, Landroidx/compose/ui/text/font/FontWeight;->access$getBold$cp()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v0
 
@@ -279,8 +293,22 @@
 .method public final getMedium()Landroidx/compose/ui/text/font/FontWeight;
     .locals 1
 
-    .line 76
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->extraBold()Z
+
+    move-result v0
+
+    if-nez v0, :eb_medium
+
     invoke-static {}, Landroidx/compose/ui/text/font/FontWeight;->access$getMedium$cp()Landroidx/compose/ui/text/font/FontWeight;
+
+    move-result-object v0
+
+    return-object v0
+
+    :eb_medium
+
+    .line 76
+    invoke-static {}, Landroidx/compose/ui/text/font/FontWeight;->access$getBold$cp()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v0
 
@@ -290,8 +318,22 @@
 .method public final getNormal()Landroidx/compose/ui/text/font/FontWeight;
     .locals 1
 
-    .line 73
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->extraBold()Z
+
+    move-result v0
+
+    if-nez v0, :eb_normal
+
     invoke-static {}, Landroidx/compose/ui/text/font/FontWeight;->access$getNormal$cp()Landroidx/compose/ui/text/font/FontWeight;
+
+    move-result-object v0
+
+    return-object v0
+
+    :eb_normal
+
+    .line 73
+    invoke-static {}, Landroidx/compose/ui/text/font/FontWeight;->access$getBold$cp()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v0
 
@@ -301,8 +343,22 @@
 .method public final getSemiBold()Landroidx/compose/ui/text/font/FontWeight;
     .locals 1
 
-    .line 79
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->extraBold()Z
+
+    move-result v0
+
+    if-nez v0, :eb_semibold
+
     invoke-static {}, Landroidx/compose/ui/text/font/FontWeight;->access$getSemiBold$cp()Landroidx/compose/ui/text/font/FontWeight;
+
+    move-result-object v0
+
+    return-object v0
+
+    :eb_semibold
+
+    .line 79
+    invoke-static {}, Landroidx/compose/ui/text/font/FontWeight;->access$getExtraBold$cp()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v0
 
@@ -312,8 +368,22 @@
 .method public final getThin()Landroidx/compose/ui/text/font/FontWeight;
     .locals 1
 
-    .line 64
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->extraBold()Z
+
+    move-result v0
+
+    if-nez v0, :eb_thin
+
     invoke-static {}, Landroidx/compose/ui/text/font/FontWeight;->access$getThin$cp()Landroidx/compose/ui/text/font/FontWeight;
+
+    move-result-object v0
+
+    return-object v0
+
+    :eb_thin
+
+    .line 64
+    invoke-static {}, Landroidx/compose/ui/text/font/FontWeight;->access$getBold$cp()Landroidx/compose/ui/text/font/FontWeight;
 
     move-result-object v0
 
