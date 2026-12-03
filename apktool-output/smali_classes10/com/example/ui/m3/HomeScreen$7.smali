@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 257
+    .line 272
     iput-object p1, p0, Lcom/example/ui/m3/HomeScreen$7;->this$0:Lcom/example/ui/m3/HomeScreen;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 260
+    .line 275
     iget-object p1, p0, Lcom/example/ui/m3/HomeScreen$7;->this$0:Lcom/example/ui/m3/HomeScreen;
 
     # getter for: Lcom/example/ui/m3/HomeScreen;->host:Lcom/example/ui/m3/Shell$Host;
@@ -58,6 +58,6 @@
 
     invoke-interface {p1, v0}, Lcom/example/ui/m3/Shell$Host;->go(I)V
 
-    .line 261
+    .line 276
     return-void
 .end method

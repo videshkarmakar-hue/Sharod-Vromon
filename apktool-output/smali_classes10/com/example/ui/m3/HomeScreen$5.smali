@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 179
+    .line 194
     iput-object p2, p0, Lcom/example/ui/m3/HomeScreen$5;->val$featured:Lcom/example/ui/m3/Data$Pandal;
 
     iput-object p1, p0, Lcom/example/ui/m3/HomeScreen$5;->this$0:Lcom/example/ui/m3/HomeScreen;
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 182
+    .line 197
     iget-object p1, p0, Lcom/example/ui/m3/HomeScreen$5;->val$featured:Lcom/example/ui/m3/Data$Pandal;
 
     if-eqz p1, :cond_10
@@ -76,7 +76,7 @@
 
     goto :goto_1a
 
-    .line 183
+    .line 198
     :cond_10
     iget-object p1, p0, Lcom/example/ui/m3/HomeScreen$5;->this$0:Lcom/example/ui/m3/HomeScreen;
 
@@ -89,7 +89,7 @@
 
     invoke-interface {p1, v0}, Lcom/example/ui/m3/Shell$Host;->openTrail(Ljava/lang/String;)V
 
-    .line 184
+    .line 199
     :goto_1a
     return-void
 .end method

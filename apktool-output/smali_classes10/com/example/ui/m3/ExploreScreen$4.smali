@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 213
+    .line 214
     iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$4;->val$results:Landroid/widget/LinearLayout;
 
     iput-object p1, p0, Lcom/example/ui/m3/ExploreScreen$4;->this$0:Lcom/example/ui/m3/ExploreScreen;
@@ -58,12 +58,12 @@
 .method public afterTextChanged(Landroid/text/Editable;)V
     .registers 5
 
-    .line 222
+    .line 223
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$4;->val$results:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 223
+    .line 224
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
     move-result-object p1
@@ -72,14 +72,14 @@
 
     move-result-object p1
 
-    .line 224
+    .line 225
     invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
     if-eqz v0, :cond_1d
 
-    .line 225
+    .line 226
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$4;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$4;->val$results:Landroid/widget/LinearLayout;
@@ -91,7 +91,7 @@
 
     goto :goto_26
 
-    .line 227
+    .line 228
     :cond_1d
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$4;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
@@ -102,7 +102,7 @@
     # invokes: Lcom/example/ui/m3/ExploreScreen;->render(Landroid/widget/LinearLayout;Ljava/util/List;I)V
     invoke-static {v0, v1, p1, v2}, Lcom/example/ui/m3/ExploreScreen;->access$300(Lcom/example/ui/m3/ExploreScreen;Landroid/widget/LinearLayout;Ljava/util/List;I)V
 
-    .line 229
+    .line 230
     :goto_26
     return-void
 .end method
@@ -110,13 +110,13 @@
 .method public beforeTextChanged(Ljava/lang/CharSequence;III)V
     .registers 5
 
-    .line 215
+    .line 216
     return-void
 .end method
 
 .method public onTextChanged(Ljava/lang/CharSequence;III)V
     .registers 5
 
-    .line 218
+    .line 219
     return-void
 .end method

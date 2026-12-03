@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 131
+    .line 139
     iput-object p2, p0, Lcom/example/ui/m3/TripsScreen$2;->val$pandal:Lcom/example/ui/m3/Data$Pandal;
 
     iput-object p1, p0, Lcom/example/ui/m3/TripsScreen$2;->this$0:Lcom/example/ui/m3/TripsScreen;
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 134
+    .line 142
     iget-object p1, p0, Lcom/example/ui/m3/TripsScreen$2;->this$0:Lcom/example/ui/m3/TripsScreen;
 
     # getter for: Lcom/example/ui/m3/TripsScreen;->host:Lcom/example/ui/m3/Shell$Host;
@@ -70,6 +70,6 @@
 
     invoke-interface {p1, v0}, Lcom/example/ui/m3/Shell$Host;->openPandal(Lcom/example/ui/m3/Data$Pandal;)V
 
-    .line 135
+    .line 143
     return-void
 .end method

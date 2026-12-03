@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 144
+    .line 152
     iput-object p1, p0, Lcom/example/ui/m3/TripsScreen$3;->this$0:Lcom/example/ui/m3/TripsScreen;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 147
+    .line 155
     new-instance p1, Landroid/app/AlertDialog$Builder;
 
     iget-object v0, p0, Lcom/example/ui/m3/TripsScreen$3;->this$0:Lcom/example/ui/m3/TripsScreen;
@@ -58,21 +58,21 @@
 
     invoke-direct {p1, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 148
+    .line 156
     const-string v0, "Clear visited pandals?"
 
     invoke-virtual {p1, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 149
+    .line 157
     const-string v0, "This removes your visited marks. It cannot be undone."
 
     invoke-virtual {p1, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 150
+    .line 158
     const-string v0, "Cancel"
 
     const/4 v1, 0x0
@@ -85,16 +85,16 @@
 
     invoke-direct {v0, p0}, Lcom/example/ui/m3/TripsScreen$3$1;-><init>(Lcom/example/ui/m3/TripsScreen$3;)V
 
-    .line 151
+    .line 159
     const-string v1, "Clear"
 
     invoke-virtual {p1, v1, v0}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 158
+    .line 166
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 159
+    .line 167
     return-void
 .end method

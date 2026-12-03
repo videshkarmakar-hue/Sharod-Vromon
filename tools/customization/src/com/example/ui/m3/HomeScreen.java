@@ -174,6 +174,21 @@ final class HomeScreen {
                 android.graphics.Typeface.NORMAL, 0f),
                 M3.lp(activity, LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT, 0, 4, 0, 0));
+        if (featured != null && featured.toilet.length() > 0) {
+            LinearLayout toilet = M3.row(activity);
+            toilet.addView(M3.icon(activity, "m3_toilet", 14f, t.onPrimaryContainer),
+                    new LinearLayout.LayoutParams(M3.dp(activity, 14), M3.dp(activity, 14)));
+            TextView toiletLabel = M3.type(activity, "Toilets nearby", Tokens.BODY_SMALL,
+                    t.blend(t.primaryContainer, t.onPrimaryContainer, 0.18f),
+                    android.graphics.Typeface.NORMAL, 0f);
+            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            tl.leftMargin = M3.dp(activity, 5);
+            toilet.addView(toiletLabel, tl);
+            toilet.setContentDescription("Nearby toilet available");
+            card.addView(toilet, M3.lp(activity, LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT, 0, 8, 0, 0));
+        }
 
         View action = M3.button(activity, t, "View details", null, M3.TONAL,
                 new View.OnClickListener() {

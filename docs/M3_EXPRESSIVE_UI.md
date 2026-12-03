@@ -13,6 +13,8 @@ Four top-level destinations in a bottom navigation bar: **Home**, **Explore**,
 
 - Home: orientation, one primary action, one featured pandal, quick filters, trails.
 - Explore: scan a filtered list, search, detail, map, mark visited, contextual FAB.
+  Every pandal row and detail shows a toilet indicator when nearby toilets are
+  recorded; a "Toilets" filter narrows the list to those pandals.
 - Trips: visited count and list, with a real empty state and a clear action.
 - Settings: developer credits first, then appearance, interaction, data, about.
 

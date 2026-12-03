@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 63
+    .line 64
     iput-object p1, p0, Lcom/example/ui/m3/ExploreScreen$1;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,11 +46,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 66
+    .line 67
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$1;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     invoke-virtual {p1}, Lcom/example/ui/m3/ExploreScreen;->showRandom()V
 
-    .line 67
+    .line 68
     return-void
 .end method

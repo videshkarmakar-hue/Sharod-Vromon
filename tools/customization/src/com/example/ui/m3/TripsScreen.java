@@ -126,6 +126,14 @@ final class TripsScreen {
                     LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
             tp.leftMargin = M3.dp(activity, 14);
             row.addView(texts, tp);
+            if (pandal.toilet.length() > 0) {
+                android.widget.ImageView toilet = M3.icon(activity, "m3_toilet", 15f, t.secondary);
+                toilet.setContentDescription("Nearby toilet");
+                LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(
+                        M3.dp(activity, 15), M3.dp(activity, 15));
+                ip.leftMargin = M3.dp(activity, Tokens.SPACE_SM);
+                row.addView(toilet, ip);
+            }
             row.addView(M3.icon(activity, "rf_arrow_right", 16f, t.outline),
                     new LinearLayout.LayoutParams(M3.dp(activity, 16), M3.dp(activity, 16)));
             row.setOnClickListener(new View.OnClickListener() {

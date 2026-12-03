@@ -624,7 +624,7 @@
     :goto_1ee
     const/4 v11, -0x2
 
-    if-ge v10, v7, :cond_2f2
+    if-ge v10, v7, :cond_32b
 
     .line 111
     invoke-interface {v1, v10}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -820,6 +820,68 @@
     invoke-virtual {v13, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 129
+    iget-object v4, v12, Lcom/example/ui/m3/Data$Pandal;->toilet:Ljava/lang/String;
+
+    invoke-virtual {v4}, Ljava/lang/String;->length()I
+
+    move-result v4
+
+    if-lez v4, :cond_2e1
+
+    .line 130
+    iget-object v4, v0, Lcom/example/ui/m3/TripsScreen;->activity:Landroid/app/Activity;
+
+    iget-object v6, v0, Lcom/example/ui/m3/TripsScreen;->t:Lcom/example/ui/m3/Tokens;
+
+    iget v6, v6, Lcom/example/ui/m3/Tokens;->secondary:I
+
+    const-string v8, "m3_toilet"
+
+    const/high16 v11, 0x41700000    # 15.0f
+
+    invoke-static {v4, v8, v11, v6}, Lcom/example/ui/m3/M3;->icon(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/ImageView;
+
+    move-result-object v4
+
+    .line 131
+    const-string v6, "Nearby toilet"
+
+    invoke-virtual {v4, v6}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    .line 132
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    iget-object v8, v0, Lcom/example/ui/m3/TripsScreen;->activity:Landroid/app/Activity;
+
+    .line 133
+    invoke-static {v8, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v8
+
+    iget-object v14, v0, Lcom/example/ui/m3/TripsScreen;->activity:Landroid/app/Activity;
+
+    invoke-static {v14, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v11
+
+    invoke-direct {v6, v8, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 134
+    iget-object v8, v0, Lcom/example/ui/m3/TripsScreen;->activity:Landroid/app/Activity;
+
+    const/high16 v11, 0x41000000    # 8.0f
+
+    invoke-static {v8, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v8
+
+    iput v8, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 135
+    invoke-virtual {v13, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 137
+    :cond_2e1
     iget-object v4, v0, Lcom/example/ui/m3/TripsScreen;->activity:Landroid/app/Activity;
 
     iget-object v6, v0, Lcom/example/ui/m3/TripsScreen;->t:Lcom/example/ui/m3/Tokens;
@@ -838,7 +900,7 @@
 
     iget-object v8, v0, Lcom/example/ui/m3/TripsScreen;->activity:Landroid/app/Activity;
 
-    .line 130
+    .line 138
     invoke-static {v8, v14}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
     move-result v8
@@ -851,26 +913,26 @@
 
     invoke-direct {v6, v8, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 129
+    .line 137
     invoke-virtual {v13, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 131
+    .line 139
     new-instance v4, Lcom/example/ui/m3/TripsScreen$2;
 
     invoke-direct {v4, v0, v12}, Lcom/example/ui/m3/TripsScreen$2;-><init>(Lcom/example/ui/m3/TripsScreen;Lcom/example/ui/m3/Data$Pandal;)V
 
     invoke-virtual {v13, v4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 137
+    .line 145
     invoke-static {v13}, Lcom/example/ui/m3/M3;->press(Landroid/view/View;)V
 
-    .line 138
+    .line 146
     invoke-virtual {v3, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 139
+    .line 147
     add-int/lit8 v4, v7, -0x1
 
-    if-ge v10, v4, :cond_2e9
+    if-ge v10, v4, :cond_322
 
     iget-object v4, v0, Lcom/example/ui/m3/TripsScreen;->activity:Landroid/app/Activity;
 
@@ -885,7 +947,7 @@
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 110
-    :cond_2e9
+    :cond_322
     add-int/lit8 v10, v10, 0x1
 
     move v8, v14
@@ -896,11 +958,11 @@
 
     goto/16 :goto_1ee
 
-    .line 141
-    :cond_2f2
+    .line 149
+    :cond_32b
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 143
+    .line 151
     iget-object v1, v0, Lcom/example/ui/m3/TripsScreen;->activity:Landroid/app/Activity;
 
     iget-object v3, v0, Lcom/example/ui/m3/TripsScreen;->t:Lcom/example/ui/m3/Tokens;
@@ -925,12 +987,12 @@
 
     move-result-object v1
 
-    .line 161
+    .line 169
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     iget-object v4, v0, Lcom/example/ui/m3/TripsScreen;->activity:Landroid/app/Activity;
 
-    .line 162
+    .line 170
     const/high16 v5, 0x42400000    # 48.0f
 
     invoke-static {v4, v5}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
@@ -939,7 +1001,7 @@
 
     invoke-direct {v3, v11, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 163
+    .line 171
     iget-object v4, v0, Lcom/example/ui/m3/TripsScreen;->activity:Landroid/app/Activity;
 
     const/high16 v5, 0x41c00000    # 24.0f
@@ -950,10 +1012,10 @@
 
     iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 164
+    .line 172
     invoke-virtual {v2, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 165
+    .line 173
     return-object v2
 .end method
 

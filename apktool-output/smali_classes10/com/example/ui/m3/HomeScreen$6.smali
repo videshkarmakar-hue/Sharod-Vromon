@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 242
+    .line 257
     iput-object p2, p0, Lcom/example/ui/m3/HomeScreen$6;->val$trail:Ljava/lang/String;
 
     iput-object p1, p0, Lcom/example/ui/m3/HomeScreen$6;->this$0:Lcom/example/ui/m3/HomeScreen;
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 245
+    .line 260
     iget-object p1, p0, Lcom/example/ui/m3/HomeScreen$6;->this$0:Lcom/example/ui/m3/HomeScreen;
 
     # getter for: Lcom/example/ui/m3/HomeScreen;->host:Lcom/example/ui/m3/Shell$Host;
@@ -70,6 +70,6 @@
 
     invoke-interface {p1, v0}, Lcom/example/ui/m3/Shell$Host;->openTrail(Ljava/lang/String;)V
 
-    .line 246
+    .line 261
     return-void
 .end method

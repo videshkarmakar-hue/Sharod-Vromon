@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 151
+    .line 159
     iput-object p1, p0, Lcom/example/ui/m3/TripsScreen$3$1;->this$1:Lcom/example/ui/m3/TripsScreen$3;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .registers 3
 
-    .line 154
+    .line 162
     iget-object p1, p0, Lcom/example/ui/m3/TripsScreen$3$1;->this$1:Lcom/example/ui/m3/TripsScreen$3;
 
     iget-object p1, p1, Lcom/example/ui/m3/TripsScreen$3;->this$0:Lcom/example/ui/m3/TripsScreen;
@@ -58,7 +58,7 @@
 
     invoke-static {p1}, Lcom/example/ui/m3/Visits;->clear(Landroid/content/Context;)V
 
-    .line 155
+    .line 163
     iget-object p1, p0, Lcom/example/ui/m3/TripsScreen$3$1;->this$1:Lcom/example/ui/m3/TripsScreen$3;
 
     iget-object p1, p1, Lcom/example/ui/m3/TripsScreen$3;->this$0:Lcom/example/ui/m3/TripsScreen;
@@ -70,6 +70,6 @@
 
     invoke-interface {p1}, Lcom/example/ui/m3/Shell$Host;->refreshTrips()V
 
-    .line 156
+    .line 164
     return-void
 .end method

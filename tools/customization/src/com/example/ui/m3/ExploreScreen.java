@@ -35,6 +35,7 @@ final class ExploreScreen {
             {"All", null},
             {"Must visit", "MUST_VISIT"},
             {"Metro", "METRO_ROUTES"},
+            {"Toilets", "TOILETS"},
             {"Heritage", "BONEDI_BARI"},
             {"Theme", "KOLKATA_THEME_2026"},
             {"Kalyani", "KALYANI"}
@@ -271,6 +272,22 @@ final class ExploreScreen {
         if (pandal.mustVisit) {
             meta.addView(M3.chip(activity, t, "Must visit", true, null));
         }
+        if (pandal.toilet.length() > 0) {
+            LinearLayout toilet = M3.row(activity);
+            toilet.addView(M3.icon(activity, "m3_toilet", 14f, t.secondary),
+                    new LinearLayout.LayoutParams(M3.dp(activity, 14), M3.dp(activity, 14)));
+            TextView toiletLabel = M3.type(activity, "Toilets nearby", Tokens.BODY_SMALL,
+                    t.onSurfaceVariant, android.graphics.Typeface.NORMAL, 0f);
+            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            tl.leftMargin = M3.dp(activity, 5);
+            toilet.addView(toiletLabel, tl);
+            toilet.setContentDescription("Nearby toilet available");
+            LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            if (meta.getChildCount() > 0) ml.leftMargin = M3.dp(activity, Tokens.SPACE_SM);
+            meta.addView(toilet, ml);
+        }
         if (Visits.is(activity, pandal.id)) {
             LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -312,7 +329,7 @@ final class ExploreScreen {
             card.setPadding(M3.dp(activity, 8), M3.dp(activity, 4),
                     M3.dp(activity, 8), M3.dp(activity, 4));
             if (hasMetro) info(card, "rf_train", "Nearest metro", pandal.metro);
-            if (hasToilet) info(card, "rf_pin", "Toilets", pandal.toilet);
+            if (hasToilet) info(card, "m3_toilet", "Toilets", pandal.toilet);
             if (hasFood) info(card, "rf_heart", "Food nearby", pandal.food);
             col.addView(card);
         }
@@ -379,6 +396,9 @@ final class ExploreScreen {
         } else if ("METRO_ROUTES".equals(key)) {
             list = new ArrayList<Data.Pandal>();
             for (Data.Pandal p : allPandals()) if (p.metro.length() > 0) list.add(p);
+        } else if ("TOILETS".equals(key)) {
+            list = new ArrayList<Data.Pandal>();
+            for (Data.Pandal p : allPandals()) if (p.toilet.length() > 0) list.add(p);
         } else if ("ROUTES".equals(key)) {
             showRoutes();
             return;
@@ -515,6 +535,14 @@ final class ExploreScreen {
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         tp.leftMargin = M3.dp(activity, 14);
         r.addView(texts, tp);
+        if (pandal.toilet.length() > 0) {
+            ImageView toiletIcon = M3.icon(activity, "m3_toilet", 15f, t.secondary);
+            toiletIcon.setContentDescription("Nearby toilet");
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(
+                    M3.dp(activity, 15), M3.dp(activity, 15));
+            ip.leftMargin = M3.dp(activity, Tokens.SPACE_SM);
+            r.addView(toiletIcon, ip);
+        }
         r.addView(M3.icon(activity, "rf_arrow_right", 16f, t.outline),
                 new LinearLayout.LayoutParams(M3.dp(activity, 16), M3.dp(activity, 16)));
         r.setOnClickListener(new View.OnClickListener() {
