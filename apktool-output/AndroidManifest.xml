@@ -22,7 +22,8 @@
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
         </provider>
         <activity android:exported="true" android:label="@string/app_name" android:name="com.example.ui.m3.MaterialActivity" android:theme="@style/Theme.MaterialApp"/>
-        <activity android:exported="true" android:label="@string/app_name" android:theme="@style/Theme.MyApplication" android:name="com.example.MainActivity">
+        <activity android:exported="true" android:label="@string/app_name" android:theme="@style/Theme.MyApplication" android:name="com.example.MainActivity"/>
+        <activity android:exported="true" android:label="@string/app_name" android:theme="@style/Theme.Splash" android:name="com.example.ui.m3.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
