@@ -20,7 +20,6 @@ import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
-import android.widget.FrameLayout;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -65,12 +64,6 @@ public final class UpdateGate {
     private static WeakReference<AlertDialog> activeDialog = new WeakReference<>(null);
 
     private UpdateGate() {
-    }
-
-    /** Manual check from the UI: ignores the throttle window. */
-    public static void checkNow(Activity activity) {
-        lastCheckAt = 0L;
-        check(activity);
     }
 
     /** Call from Activity.onResume(). Safe to call repeatedly. */
@@ -259,10 +252,10 @@ public final class UpdateGate {
     private static void showDialog(final Activity activity, final Release release) {
         final boolean dark = (activity.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        final int background = dark ? 0xFF21253A : 0xFFFFFFFF;
-        final int foreground = dark ? 0xFFEDEFFA : 0xFF20243D;
-        final int muted = dark ? 0xFF9CA3C0 : 0xFF8A90A6;
-        final int accent = dark ? 0xFF8F93FF : 0xFF5B5FEF;
+        final int background = dark ? 0xFF111A2B : 0xFFFFFFFF;
+        final int foreground = dark ? 0xFFEAF0F8 : 0xFF0B1220;
+        final int muted = dark ? 0xFF9FB0C8 : 0xFF5A6B82;
+        final int accent = 0xFF405A8F;
 
         final File updatesDir = new File(activity.getCacheDir(), "updates");
         if (!updatesDir.exists()) {
@@ -270,32 +263,27 @@ public final class UpdateGate {
         }
         final File apkFile = new File(updatesDir, "update.apk");
 
-        FrameLayout frame = new FrameLayout(activity);
-        frame.setPadding(dp(activity, 18), dp(activity, 18), dp(activity, 18), dp(activity, 18));
-
         LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(activity, 22), dp(activity, 22), dp(activity, 22), dp(activity, 20));
+        root.setPadding(dp(activity, 24), dp(activity, 22), dp(activity, 24), dp(activity, 18));
         GradientDrawable panel = new GradientDrawable();
         panel.setColor(background);
-        panel.setCornerRadius(dp(activity, 24));
+        panel.setCornerRadius(0f);
         root.setBackground(panel);
-        frame.addView(root, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        TextView kicker = makeText(activity, "UPDATE AVAILABLE", 10, accent, Typeface.BOLD);
-        kicker.setLetterSpacing(0.18f);
+        TextView kicker = makeText(activity, "APP UPDATE", 11, accent, Typeface.BOLD);
+        kicker.setLetterSpacing(0.2f);
         root.addView(kicker, wrap());
 
-        TextView title = makeText(activity, "Update required", 22, foreground, Typeface.BOLD);
-        title.setPadding(0, dp(activity, 9), 0, dp(activity, 9));
+        TextView title = makeText(activity, "Update required", 26, foreground, Typeface.BOLD);
+        title.setPadding(0, dp(activity, 8), 0, dp(activity, 10));
         root.addView(title, wrap());
 
         String installedName = installedVersionName(activity);
         TextView body = makeText(activity,
                 "Version " + release.versionName + " is ready. You are on " + installedName
                         + ". Install it now to keep using the app.",
-                13, muted, Typeface.NORMAL);
+                14, muted, Typeface.NORMAL);
         body.setLineSpacing(dp(activity, 3), 1f);
         root.addView(body, wrap());
 
@@ -304,11 +292,6 @@ public final class UpdateGate {
         progress.setMax(100);
         progress.setProgress(0);
         progress.setVisibility(View.GONE);
-        try {
-            progress.setProgressTintList(android.content.res.ColorStateList.valueOf(accent));
-            progress.setProgressBackgroundTintList(
-                    android.content.res.ColorStateList.valueOf(dark ? 0xFF2E3350 : 0xFFE6E7F2));
-        } catch (Throwable ignored) {}
         LinearLayout.LayoutParams progressParams =
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 4));
         progressParams.topMargin = dp(activity, 18);
@@ -321,36 +304,35 @@ public final class UpdateGate {
         root.addView(status, statusParams);
 
         final Button action = new Button(activity);
-        action.setText("Update now");
+        action.setText("UPDATE NOW");
         action.setTextColor(Color.WHITE);
-        action.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        action.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        action.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        action.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         action.setAllCaps(false);
-        action.setLetterSpacing(0.01f);
+        action.setLetterSpacing(0.08f);
         action.setMinHeight(0);
         action.setMinimumHeight(0);
-        action.setPadding(dp(activity, 18), dp(activity, 15), dp(activity, 18), dp(activity, 15));
+        action.setPadding(dp(activity, 18), dp(activity, 14), dp(activity, 18), dp(activity, 14));
         GradientDrawable buttonBackground = new GradientDrawable();
         buttonBackground.setColor(accent);
-        buttonBackground.setCornerRadius(dp(activity, 16));
+        buttonBackground.setCornerRadius(0f);
         action.setBackground(buttonBackground);
         LinearLayout.LayoutParams actionParams =
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT);
-        actionParams.topMargin = dp(activity, 16);
+        actionParams.topMargin = dp(activity, 18);
         root.addView(action, actionParams);
 
         final AlertDialog dialog = new AlertDialog.Builder(activity)
-                .setView(frame)
+                .setView(root)
                 .setCancelable(false)
                 .create();
         dialog.setCanceledOnTouchOutside(false);
         dialog.setOnDismissListener(d -> activeDialog = new WeakReference<>(null));
         if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            dialog.getWindow().setDimAmount(0.5f);
-            dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            // Square window background: the editorial UI has no rounded panels.
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(background));
+            dialog.getWindow().setDimAmount(0.65f);
             dialog.getWindow().setSoftInputMode(
                     WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
         }
@@ -388,7 +370,7 @@ public final class UpdateGate {
                                       final File target, final ProgressBar progress,
                                       final TextView status, final Button action) {
         action.setEnabled(false);
-        action.setText("Downloading...");
+        action.setText("DOWNLOADING");
         progress.setVisibility(View.VISIBLE);
         progress.setIndeterminate(true);
         status.setVisibility(View.VISIBLE);
@@ -434,14 +416,14 @@ public final class UpdateGate {
                                     install(activity, target, status, action);
                                 } else {
                                     action.setEnabled(true);
-                                    action.setText("Allow installs");
+                                    action.setText("ALLOW INSTALLS");
                                     status.setText(
                                             "Allow installs from this app to finish the update.");
                                 }
                             } else {
                                 progress.setVisibility(View.GONE);
                                 action.setEnabled(true);
-                                action.setText("Retry");
+                                action.setText("RETRY");
                                 status.setText(failure
                                         + " Check your connection and try again.");
                             }
@@ -544,7 +526,7 @@ public final class UpdateGate {
                 }
                 if (canInstall(activity)) {
                     action.setEnabled(true);
-                    action.setText("Install update");
+                    action.setText("INSTALL UPDATE");
                     status.setText("Permission granted. Finishing the update.");
                     install(activity, apk, status, action);
                     return;
@@ -595,11 +577,11 @@ public final class UpdateGate {
             activity.startActivity(intent);
 
             action.setEnabled(true);
-            action.setText("Install again");
+            action.setText("INSTALL AGAIN");
             status.setText("Complete the install in the system dialog to continue.");
         } catch (Throwable t) {
             action.setEnabled(true);
-            action.setText("Retry install");
+            action.setText("RETRY INSTALL");
             String message = t.getMessage();
             status.setText("Could not open the installer"
                     + (message == null || message.length() == 0 ? "." : ": " + message));

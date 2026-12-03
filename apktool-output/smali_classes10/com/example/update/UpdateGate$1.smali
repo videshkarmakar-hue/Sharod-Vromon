@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 101
+    .line 94
     iput-object p1, p0, Lcom/example/update/UpdateGate$1;->val$host:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,10 +43,10 @@
 .method public run()V
     .registers 5
 
-    .line 104
+    .line 97
     nop
 
-    .line 106
+    .line 99
     :try_start_1
     # invokes: Lcom/example/update/UpdateGate;->fetchLatest()Lcom/example/update/UpdateGate$Release;
     invoke-static {}, Lcom/example/update/UpdateGate;->access$000()Lcom/example/update/UpdateGate$Release;
@@ -55,20 +55,20 @@
     :try_end_5
     .catchall {:try_start_1 .. :try_end_5} :catchall_6
 
-    .line 109
+    .line 102
     goto :goto_8
 
-    .line 107
+    .line 100
     :catchall_6
     move-exception v0
 
     const/4 v0, 0x0
 
-    .line 110
+    .line 103
     :goto_8
     nop
 
-    .line 111
+    .line 104
     # getter for: Lcom/example/update/UpdateGate;->MAIN:Landroid/os/Handler;
     invoke-static {}, Lcom/example/update/UpdateGate;->access$500()Landroid/os/Handler;
 
@@ -82,6 +82,6 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 136
+    .line 129
     return-void
 .end method

@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 111
+    .line 104
     iput-object p2, p0, Lcom/example/update/UpdateGate$1$1;->val$host:Landroid/app/Activity;
 
     iput-object p3, p0, Lcom/example/update/UpdateGate$1$1;->val$found:Lcom/example/update/UpdateGate$Release;
@@ -64,7 +64,7 @@
 .method public run()V
     .registers 5
 
-    .line 114
+    .line 107
     # getter for: Lcom/example/update/UpdateGate;->LOCK:Ljava/lang/Object;
     invoke-static {}, Lcom/example/update/UpdateGate;->access$100()Ljava/lang/Object;
 
@@ -72,19 +72,19 @@
 
     monitor-enter v0
 
-    .line 115
+    .line 108
     const/4 v1, 0x0
 
     :try_start_6
     # setter for: Lcom/example/update/UpdateGate;->fetching:Z
     invoke-static {v1}, Lcom/example/update/UpdateGate;->access$202(Z)Z
 
-    .line 116
+    .line 109
     monitor-exit v0
     :try_end_a
     .catchall {:try_start_6 .. :try_end_a} :catchall_41
 
-    .line 117
+    .line 110
     iget-object v0, p0, Lcom/example/update/UpdateGate$1$1;->val$host:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
@@ -93,10 +93,10 @@
 
     if-eqz v0, :cond_13
 
-    .line 118
+    .line 111
     return-void
 
-    .line 120
+    .line 113
     :cond_13
     iget-object v0, p0, Lcom/example/update/UpdateGate$1$1;->val$host:Landroid/app/Activity;
 
@@ -106,10 +106,10 @@
 
     if-eqz v0, :cond_1c
 
-    .line 121
+    .line 114
     return-void
 
-    .line 123
+    .line 116
     :cond_1c
     iget-object v0, p0, Lcom/example/update/UpdateGate$1$1;->val$found:Lcom/example/update/UpdateGate$Release;
 
@@ -123,7 +123,7 @@
 
     goto :goto_40
 
-    .line 126
+    .line 119
     :cond_27
     iget-object v0, p0, Lcom/example/update/UpdateGate$1$1;->val$found:Lcom/example/update/UpdateGate$Release;
 
@@ -140,10 +140,10 @@
 
     if-gtz v0, :cond_36
 
-    .line 127
+    .line 120
     return-void
 
-    .line 130
+    .line 123
     :cond_36
     :try_start_36
     iget-object v0, p0, Lcom/example/update/UpdateGate$1$1;->val$host:Landroid/app/Activity;
@@ -155,23 +155,23 @@
     :try_end_3d
     .catchall {:try_start_36 .. :try_end_3d} :catchall_3e
 
-    .line 133
+    .line 126
     goto :goto_3f
 
-    .line 131
+    .line 124
     :catchall_3e
     move-exception v0
 
-    .line 134
+    .line 127
     :goto_3f
     return-void
 
-    .line 124
+    .line 117
     :cond_40
     :goto_40
     return-void
 
-    .line 116
+    .line 109
     :catchall_41
     move-exception v1
 

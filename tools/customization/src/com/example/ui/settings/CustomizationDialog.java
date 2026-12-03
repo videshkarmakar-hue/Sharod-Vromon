@@ -36,7 +36,7 @@ public final class CustomizationDialog {
             d.requestWindowFeature(Window.FEATURE_NO_TITLE);
             FrameLayout root = new FrameLayout(ctx);
             GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                    new int[]{Color.parseColor("#FFFFFF"), Color.parseColor("#FFFFFF")});
+                    new int[]{Color.parseColor("#1C2D3E"), Color.parseColor("#111A23")});
             bg.setCornerRadius(dp(ctx, 28));
             root.setBackground(bg);
             root.setPadding(dp(ctx, 16), dp(ctx, 16), dp(ctx, 16), dp(ctx, 16));
@@ -46,12 +46,12 @@ public final class CustomizationDialog {
             LinearLayout col = new LinearLayout(ctx);
             col.setOrientation(LinearLayout.VERTICAL);
             sv.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            root.addView(sv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            root.addView(sv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-            TextView title = boldText(ctx, "Customize App", 22, "#20243D");
+            TextView title = boldText(ctx, "Customize App", 22, "#E8EEF3");
             title.setGravity(Gravity.CENTER);
             col.addView(title, lp(-1, -2, 0, 0, 0, dp(ctx, 4)));
-            TextView sub = boldText(ctx, "Tweak every element to your style", 13, "#8A90A6");
+            TextView sub = boldText(ctx, "Tweak every element to your style", 13, "#A8B5C2");
             sub.setGravity(Gravity.CENTER);
             col.addView(sub, lp(-1, -2, 0, 0, 0, dp(ctx, 10)));
 
@@ -65,7 +65,7 @@ public final class CustomizationDialog {
             col.addView(presets, lp(-1, -2, 0, dp(ctx, 6), 0, dp(ctx, 10)));
 
             addSection(col, ctx, "THEME & COLORS");
-            addSwitch(col, ctx, sp, "Dark Mode", "Use dark theme across the app", "dark_mode", false);
+            addSwitch(col, ctx, sp, "Dark Mode", "Use dark theme across the app", "dark_mode", true);
             addSwitch(col, ctx, sp, "AMOLED Black", "Pure black backgrounds for OLED", "amoled_black", false);
             addSwitch(col, ctx, sp, "Dynamic Accent", "Use vibrant accent highlights", "dynamic_accent", true);
             addSlider(col, ctx, sp, "Accent Intensity", "accent_intensity", 70, 0, 100);
@@ -92,10 +92,10 @@ public final class CustomizationDialog {
             addSwitch(col, ctx, sp, "Show Badges", "Display status and category badges", "show_badges", true);
             addSwitch(col, ctx, sp, "Compact Cards", "Smaller pandal cards in lists", "compact_cards", false);
 
-            TextView reset = boldText(ctx, "Reset All", 13, "#8A90A6");
+            TextView reset = boldText(ctx, "Reset All", 13, "#A8B5C2");
             reset.setGravity(Gravity.CENTER);
             GradientDrawable resetBg = new GradientDrawable();
-            resetBg.setColor(Color.parseColor("#F0F1F8"));
+            resetBg.setColor(Color.parseColor("#3F5568"));
             resetBg.setCornerRadius(dp(ctx, 14));
             reset.setBackground(resetBg);
             reset.setPadding(0, dp(ctx, 10), 0, dp(ctx, 10));
@@ -107,10 +107,10 @@ public final class CustomizationDialog {
                 }
             });
 
-            TextView close = boldText(ctx, "Done", 15, "#FFFFFF");
+            TextView close = boldText(ctx, "Done", 15, "#111A23");
             close.setGravity(Gravity.CENTER);
             GradientDrawable btnBg = new GradientDrawable();
-            btnBg.setColor(Color.parseColor("#5B5FEF"));
+            btnBg.setColor(Color.parseColor("#7E96A6"));
             btnBg.setCornerRadius(dp(ctx, 16));
             close.setBackground(btnBg);
             close.setPadding(0, dp(ctx, 12), 0, dp(ctx, 12));
@@ -120,37 +120,20 @@ public final class CustomizationDialog {
                 public void onClick(View v) { d.dismiss(); }
             });
 
-            d.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
-                @Override
-                public void onDismiss(android.content.DialogInterface dialog) {
-                    if (ctx instanceof android.app.Activity) {
-                        android.app.Activity host = (android.app.Activity) ctx;
-                        if (!host.isFinishing()) host.recreate();
-                    }
-                }
-            });
-            FrameLayout sheet = new FrameLayout(ctx);
-            sheet.setPadding(dp(ctx, 14), dp(ctx, 24), dp(ctx, 14), dp(ctx, 24));
-            sheet.addView(root, new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            d.setContentView(sheet, new ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            d.setContentView(root, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             Window w = d.getWindow();
             if (w != null) {
                 w.setBackgroundDrawableResource(android.R.color.transparent);
-                w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+                w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             }
             d.show();
 
             // Crazy entrance animations
-            if (!AppPrefs.reduceMotion()) {
-                root.setAlpha(0f);
-                root.setScaleX(0.985f);
-                root.setScaleY(0.985f);
-                root.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                        .setDuration(AppPrefs.scaledDuration(220)).start();
-                stagger(col, ctx);
-            }
+            root.setAlpha(0f);
+            root.setScaleX(0.85f);
+            root.setScaleY(0.85f);
+            root.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(420).setInterpolator(new OvershootInterpolator(1.2f)).start();
+            stagger(col, ctx);
         } catch (Throwable ignored) {}
     }
 
@@ -158,14 +141,14 @@ public final class CustomizationDialog {
         for (int i = 0; i < col.getChildCount(); i++) {
             View child = col.getChildAt(i);
             child.setAlpha(0f);
-            child.setTranslationY(dp(ctx, 10));
-            child.animate().alpha(1f).translationY(0f).setStartDelay(18L * i)
-                    .setDuration(AppPrefs.scaledDuration(200)).start();
+            child.setTranslationY(dp(ctx, 30));
+            child.animate().alpha(1f).translationY(0f).setStartDelay(40L * i).setDuration(380)
+                    .setInterpolator(new DecelerateInterpolator(1.4f)).start();
         }
     }
 
     private static void addSection(LinearLayout col, Context ctx, String label) {
-        TextView t = boldText(ctx, label, 11, "#A9AEC2");
+        TextView t = boldText(ctx, label, 11, "#5E7281");
         t.setLetterSpacing(0.15f);
         col.addView(t, lp(-1, -2, dp(ctx, 4), dp(ctx, 14), 0, dp(ctx, 6)));
     }
@@ -175,7 +158,7 @@ public final class CustomizationDialog {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         GradientDrawable rbg = new GradientDrawable();
-        rbg.setColor(Color.parseColor("#F7F7FE"));
+        rbg.setColor(Color.parseColor("#243748"));
         rbg.setCornerRadius(dp(ctx, 16));
         row.setBackground(rbg);
         row.setPadding(dp(ctx, 14), dp(ctx, 12), dp(ctx, 14), dp(ctx, 12));
@@ -183,21 +166,14 @@ public final class CustomizationDialog {
         LinearLayout texts = new LinearLayout(ctx);
         texts.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        TextView tt = boldText(ctx, title, 14, "#20243D");
-        TextView td = boldText(ctx, desc, 11, "#8A90A6");
+        TextView tt = boldText(ctx, title, 14, "#E8EEF3");
+        TextView td = boldText(ctx, desc, 11, "#A8B5C2");
         texts.addView(tt);
         texts.addView(td);
         row.addView(texts, tlp);
 
         Switch sw = new Switch(ctx);
         sw.setChecked(sp.getBoolean(key, def));
-        try {
-            int[][] states = new int[][]{{android.R.attr.state_checked}, new int[]{}};
-            sw.setThumbTintList(new android.content.res.ColorStateList(states,
-                    new int[]{0xFF5B5FEF, 0xFFFFFFFF}));
-            sw.setTrackTintList(new android.content.res.ColorStateList(states,
-                    new int[]{0xFFB9BCF9, 0xFFDDDFEA}));
-        } catch (Throwable ignored) {}
         sw.setOnCheckedChangeListener((b, checked) -> {
             sp.edit().putBoolean(key, checked).apply();
             pulse(b);
@@ -212,7 +188,7 @@ public final class CustomizationDialog {
         LinearLayout box = new LinearLayout(ctx);
         box.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable rbg = new GradientDrawable();
-        rbg.setColor(Color.parseColor("#F7F7FE"));
+        rbg.setColor(Color.parseColor("#243748"));
         rbg.setCornerRadius(dp(ctx, 16));
         box.setBackground(rbg);
         box.setPadding(dp(ctx, 14), dp(ctx, 12), dp(ctx, 14), dp(ctx, 10));
@@ -220,20 +196,15 @@ public final class CustomizationDialog {
         LinearLayout top = new LinearLayout(ctx);
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView tt = boldText(ctx, title, 14, "#20243D");
+        TextView tt = boldText(ctx, title, 14, "#E8EEF3");
         LinearLayout.LayoutParams ttp = new LinearLayout.LayoutParams(0, -2, 1f);
         top.addView(tt, ttp);
         int val = sp.getInt(key, def);
-        TextView vv = boldText(ctx, val + "%", 13, "#5B5FEF");
+        TextView vv = boldText(ctx, val + "%", 13, "#7E96A6");
         top.addView(vv);
         box.addView(top);
 
         SeekBar sb = new SeekBar(ctx);
-        try {
-            sb.setProgressTintList(android.content.res.ColorStateList.valueOf(0xFF5B5FEF));
-            sb.setThumbTintList(android.content.res.ColorStateList.valueOf(0xFF5B5FEF));
-            sb.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(0xFFE6E7F2));
-        } catch (Throwable ignored) {}
         sb.setMax(max - min);
         sb.setProgress(val - min);
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -259,10 +230,10 @@ public final class CustomizationDialog {
     private static TextView presetButton(final Context ctx, final SharedPreferences sp,
                                          final String label, final String k1, final boolean v1,
                                          final String k2, final boolean v2) {
-        TextView b = boldText(ctx, label, 12, "#20243D");
+        TextView b = boldText(ctx, label, 12, "#E8EEF3");
         b.setGravity(Gravity.CENTER);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Color.parseColor("#F0F1F8"));
+        bg.setColor(Color.parseColor("#3F5568"));
         bg.setCornerRadius(dp(ctx, 14));
         b.setBackground(bg);
         b.setPadding(0, dp(ctx, 9), 0, dp(ctx, 9));

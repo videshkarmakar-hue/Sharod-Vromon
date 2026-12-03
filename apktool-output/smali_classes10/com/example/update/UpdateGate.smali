@@ -41,14 +41,14 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 60
+    .line 59
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     sput-object v0, Lcom/example/update/UpdateGate;->LOCK:Ljava/lang/Object;
 
-    .line 61
+    .line 60
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -59,17 +59,17 @@
 
     sput-object v0, Lcom/example/update/UpdateGate;->MAIN:Landroid/os/Handler;
 
-    .line 63
+    .line 62
     const/4 v0, 0x0
 
     sput-boolean v0, Lcom/example/update/UpdateGate;->fetching:Z
 
-    .line 64
+    .line 63
     const-wide/16 v0, 0x0
 
     sput-wide v0, Lcom/example/update/UpdateGate;->lastCheckAt:J
 
-    .line 65
+    .line 64
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     const/4 v1, 0x0
@@ -84,10 +84,10 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 67
+    .line 66
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 68
+    .line 67
     return-void
 .end method
 
@@ -99,7 +99,7 @@
         }
     .end annotation
 
-    .line 53
+    .line 52
     invoke-static {}, Lcom/example/update/UpdateGate;->fetchLatest()Lcom/example/update/UpdateGate$Release;
 
     move-result-object v0
@@ -110,7 +110,7 @@
 .method static synthetic access$100()Ljava/lang/Object;
     .registers 1
 
-    .line 53
+    .line 52
     sget-object v0, Lcom/example/update/UpdateGate;->LOCK:Ljava/lang/Object;
 
     return-object v0
@@ -119,7 +119,7 @@
 .method static synthetic access$202(Z)Z
     .registers 1
 
-    .line 53
+    .line 52
     sput-boolean p0, Lcom/example/update/UpdateGate;->fetching:Z
 
     return p0
@@ -128,7 +128,7 @@
 .method static synthetic access$300(Landroid/content/Context;)J
     .registers 3
 
-    .line 53
+    .line 52
     invoke-static {p0}, Lcom/example/update/UpdateGate;->installedVersionCode(Landroid/content/Context;)J
 
     move-result-wide v0
@@ -139,7 +139,7 @@
 .method static synthetic access$400(Landroid/app/Activity;Lcom/example/update/UpdateGate$Release;)V
     .registers 2
 
-    .line 53
+    .line 52
     invoke-static {p0, p1}, Lcom/example/update/UpdateGate;->showDialog(Landroid/app/Activity;Lcom/example/update/UpdateGate$Release;)V
 
     return-void
@@ -148,7 +148,7 @@
 .method static synthetic access$500()Landroid/os/Handler;
     .registers 1
 
-    .line 53
+    .line 52
     sget-object v0, Lcom/example/update/UpdateGate;->MAIN:Landroid/os/Handler;
 
     return-object v0
@@ -162,7 +162,7 @@
         }
     .end annotation
 
-    .line 53
+    .line 52
     invoke-static {p0, p1, p2, p3}, Lcom/example/update/UpdateGate;->download(Ljava/lang/String;Ljava/io/File;Landroid/widget/ProgressBar;Landroid/widget/TextView;)V
 
     return-void
@@ -171,7 +171,7 @@
 .method static synthetic access$700(Landroid/app/Activity;Ljava/io/File;)Ljava/lang/String;
     .registers 2
 
-    .line 53
+    .line 52
     invoke-static {p0, p1}, Lcom/example/update/UpdateGate;->validate(Landroid/app/Activity;Ljava/io/File;)Ljava/lang/String;
 
     move-result-object p0
@@ -182,7 +182,7 @@
 .method static synthetic access$800(Landroid/app/Activity;)Z
     .registers 1
 
-    .line 53
+    .line 52
     invoke-static {p0}, Lcom/example/update/UpdateGate;->canInstall(Landroid/app/Activity;)Z
 
     move-result p0
@@ -193,7 +193,7 @@
 .method static synthetic access$900(Landroid/app/Activity;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
     .registers 4
 
-    .line 53
+    .line 52
     invoke-static {p0, p1, p2, p3}, Lcom/example/update/UpdateGate;->install(Landroid/app/Activity;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
 
     return-void
@@ -202,7 +202,7 @@
 .method private static canInstall(Landroid/app/Activity;)Z
     .registers 4
 
-    .line 573
+    .line 555
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
@@ -211,10 +211,10 @@
 
     if-ge v0, v1, :cond_8
 
-    .line 574
+    .line 556
     return v2
 
-    .line 577
+    .line 559
     :cond_8
     :try_start_8
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
@@ -229,18 +229,18 @@
 
     return p0
 
-    .line 578
+    .line 560
     :catchall_11
     move-exception p0
 
-    .line 579
+    .line 561
     return v2
 .end method
 
 .method public static check(Landroid/app/Activity;)V
     .registers 8
 
-    .line 78
+    .line 71
     if-eqz p0, :cond_58
 
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
@@ -251,7 +251,7 @@
 
     goto :goto_58
 
-    .line 81
+    .line 74
     :cond_9
     invoke-virtual {p0}, Landroid/app/Activity;->isDestroyed()Z
 
@@ -259,10 +259,10 @@
 
     if-eqz v0, :cond_10
 
-    .line 82
+    .line 75
     return-void
 
-    .line 84
+    .line 77
     :cond_10
     sget-object v0, Lcom/example/update/UpdateGate;->activeDialog:Ljava/lang/ref/WeakReference;
 
@@ -272,7 +272,7 @@
 
     check-cast v0, Landroid/app/AlertDialog;
 
-    .line 85
+    .line 78
     if-eqz v0, :cond_21
 
     invoke-virtual {v0}, Landroid/app/AlertDialog;->isShowing()Z
@@ -281,32 +281,32 @@
 
     if-eqz v0, :cond_21
 
-    .line 86
+    .line 79
     return-void
 
-    .line 88
+    .line 81
     :cond_21
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 89
+    .line 82
     sget-object v2, Lcom/example/update/UpdateGate;->LOCK:Ljava/lang/Object;
 
     monitor-enter v2
 
-    .line 90
+    .line 83
     :try_start_28
     sget-boolean v3, Lcom/example/update/UpdateGate;->fetching:Z
 
     if-eqz v3, :cond_2e
 
-    .line 91
+    .line 84
     monitor-exit v2
 
     return-void
 
-    .line 93
+    .line 86
     :cond_2e
     sget-wide v3, Lcom/example/update/UpdateGate;->lastCheckAt:J
 
@@ -318,29 +318,29 @@
 
     if-gez v3, :cond_3b
 
-    .line 94
+    .line 87
     monitor-exit v2
 
     return-void
 
-    .line 96
+    .line 89
     :cond_3b
     const/4 v3, 0x1
 
     sput-boolean v3, Lcom/example/update/UpdateGate;->fetching:Z
 
-    .line 97
+    .line 90
     sput-wide v0, Lcom/example/update/UpdateGate;->lastCheckAt:J
 
-    .line 98
+    .line 91
     monitor-exit v2
     :try_end_41
     .catchall {:try_start_28 .. :try_end_41} :catchall_55
 
-    .line 100
+    .line 93
     nop
 
-    .line 101
+    .line 94
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/example/update/UpdateGate$1;
@@ -351,16 +351,16 @@
 
     invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 138
+    .line 131
     invoke-virtual {v0, v3}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 139
+    .line 132
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 140
+    .line 133
     return-void
 
-    .line 98
+    .line 91
     :catchall_55
     move-exception p0
 
@@ -371,24 +371,9 @@
 
     throw p0
 
-    .line 79
+    .line 72
     :cond_58
     :goto_58
-    return-void
-.end method
-
-.method public static checkNow(Landroid/app/Activity;)V
-    .registers 3
-
-    .line 72
-    const-wide/16 v0, 0x0
-
-    sput-wide v0, Lcom/example/update/UpdateGate;->lastCheckAt:J
-
-    .line 73
-    invoke-static {p0}, Lcom/example/update/UpdateGate;->check(Landroid/app/Activity;)V
-
-    .line 74
     return-void
 .end method
 
@@ -400,7 +385,7 @@
         }
     .end annotation
 
-    .line 461
+    .line 443
     new-instance v0, Ljava/net/URL;
 
     invoke-direct {v0, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
@@ -411,68 +396,68 @@
 
     check-cast p0, Ljava/net/HttpURLConnection;
 
-    .line 462
+    .line 444
     const/16 v0, 0x3a98
 
     invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 463
+    .line 445
     const v0, 0xea60
 
     invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 464
+    .line 446
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 
-    .line 465
+    .line 447
     const-string v0, "User-Agent"
 
     const-string v1, "Sharod-Vromon-Updater"
 
     invoke-virtual {p0, v0, v1}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 467
+    .line 449
     :try_start_21
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v0
 
-    .line 468
+    .line 450
     const/16 v1, 0xc8
 
     if-ne v0, v1, :cond_84
 
-    .line 471
+    .line 453
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getContentLengthLong()J
 
     move-result-wide v0
 
-    .line 472
+    .line 454
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v2
 
-    .line 473
+    .line 455
     new-instance v3, Ljava/io/FileOutputStream;
 
     invoke-direct {v3, p1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
     :try_end_36
     .catchall {:try_start_21 .. :try_end_36} :catchall_a3
 
-    .line 475
+    .line 457
     const/16 p1, 0x4000
 
     :try_start_38
     new-array p1, p1, [B
 
-    .line 476
+    .line 458
     const-wide/16 v4, 0x0
 
     move-wide v6, v4
 
-    .line 478
+    .line 460
     :goto_3d
     invoke-virtual {v2, p1}, Ljava/io/InputStream;->read([B)I
 
@@ -482,22 +467,22 @@
 
     if-eq v8, v9, :cond_65
 
-    .line 479
+    .line 461
     const/4 v10, 0x0
 
     invoke-virtual {v3, p1, v10, v8}, Ljava/io/FileOutputStream;->write([BII)V
 
-    .line 480
+    .line 462
     int-to-long v10, v8
 
     add-long/2addr v6, v10
 
-    .line 481
+    .line 463
     cmp-long v8, v0, v4
 
     if-lez v8, :cond_59
 
-    .line 482
+    .line 464
     const-wide/16 v8, 0x64
 
     mul-long v10, v6, v8
@@ -512,11 +497,11 @@
 
     goto :goto_5a
 
-    .line 483
+    .line 465
     :cond_59
     nop
 
-    .line 484
+    .line 466
     :goto_5a
     sget-object v8, Lcom/example/update/UpdateGate;->MAIN:Landroid/os/Handler;
 
@@ -526,30 +511,30 @@
 
     invoke-virtual {v8, v10}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 494
+    .line 476
     goto :goto_3d
 
-    .line 495
+    .line 477
     :cond_65
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->flush()V
     :try_end_68
     .catchall {:try_start_38 .. :try_end_68} :catchall_78
 
-    .line 498
+    .line 480
     :try_start_68
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
     :try_end_6b
     .catch Ljava/io/IOException; {:try_start_68 .. :try_end_6b} :catch_6c
     .catchall {:try_start_68 .. :try_end_6b} :catchall_a3
 
-    .line 501
+    .line 483
     goto :goto_6d
 
-    .line 499
+    .line 481
     :catch_6c
     move-exception p1
 
-    .line 503
+    .line 485
     :goto_6d
     :try_start_6d
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
@@ -557,45 +542,45 @@
     .catch Ljava/io/IOException; {:try_start_6d .. :try_end_70} :catch_71
     .catchall {:try_start_6d .. :try_end_70} :catchall_a3
 
-    .line 506
+    .line 488
     goto :goto_73
 
-    .line 504
+    .line 486
     :catch_71
     move-exception p1
 
-    .line 507
+    .line 489
     nop
 
-    .line 509
+    .line 491
     :goto_73
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 510
+    .line 492
     nop
 
-    .line 511
+    .line 493
     return-void
 
-    .line 497
+    .line 479
     :catchall_78
     move-exception p1
 
-    .line 498
+    .line 480
     :try_start_79
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
     :try_end_7c
     .catch Ljava/io/IOException; {:try_start_79 .. :try_end_7c} :catch_7d
     .catchall {:try_start_79 .. :try_end_7c} :catchall_a3
 
-    .line 501
+    .line 483
     goto :goto_7e
 
-    .line 499
+    .line 481
     :catch_7d
     move-exception p2
 
-    .line 503
+    .line 485
     :goto_7e
     :try_start_7e
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
@@ -603,19 +588,19 @@
     .catch Ljava/io/IOException; {:try_start_7e .. :try_end_81} :catch_82
     .catchall {:try_start_7e .. :try_end_81} :catchall_a3
 
-    .line 506
+    .line 488
     goto :goto_83
 
-    .line 504
+    .line 486
     :catch_82
     move-exception p2
 
-    .line 507
+    .line 489
     :goto_83
     :try_start_83
     throw p1
 
-    .line 469
+    .line 451
     :cond_84
     new-instance p1, Ljava/io/IOException;
 
@@ -649,20 +634,20 @@
     :try_end_a3
     .catchall {:try_start_83 .. :try_end_a3} :catchall_a3
 
-    .line 509
+    .line 491
     :catchall_a3
     move-exception p1
 
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 510
+    .line 492
     throw p1
 .end method
 
 .method private static dp(Landroid/content/Context;I)I
     .registers 2
 
-    .line 652
+    .line 634
     int-to-float p1, p1
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -692,7 +677,7 @@
         }
     .end annotation
 
-    .line 147
+    .line 140
     const-string v0, ""
 
     new-instance v1, Ljava/net/URL;
@@ -707,47 +692,47 @@
 
     check-cast v1, Ljava/net/HttpURLConnection;
 
-    .line 148
+    .line 141
     const/16 v2, 0x2710
 
     invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 149
+    .line 142
     const/16 v2, 0x3a98
 
     invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 150
+    .line 143
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 
-    .line 151
+    .line 144
     const-string v2, "Accept"
 
     const-string v3, "application/vnd.github+json"
 
     invoke-virtual {v1, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 152
+    .line 145
     const-string v2, "User-Agent"
 
     const-string v3, "Sharod-Vromon-Updater"
 
     invoke-virtual {v1, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 154
+    .line 147
     :try_start_2b
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v2
 
-    .line 155
+    .line 148
     const/16 v3, 0xc8
 
     if-ne v2, v3, :cond_8e
 
-    .line 158
+    .line 151
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v2
@@ -756,12 +741,12 @@
 
     move-result-object v2
 
-    .line 159
+    .line 152
     new-instance v3, Lorg/json/JSONObject;
 
     invoke-direct {v3, v2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 161
+    .line 154
     const-string v2, "tag_name"
 
     invoke-virtual {v3, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -772,14 +757,14 @@
 
     move-result-object v2
 
-    .line 162
+    .line 155
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v4
 
     if-nez v4, :cond_5a
 
-    .line 163
+    .line 156
     const-string v2, "name"
 
     invoke-virtual {v3, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -790,7 +775,7 @@
 
     move-result-object v2
 
-    .line 165
+    .line 158
     :cond_5a
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
@@ -802,16 +787,16 @@
 
     if-nez v4, :cond_66
 
-    .line 166
+    .line 159
     nop
 
-    .line 176
+    .line 169
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 166
+    .line 159
     return-object v5
 
-    .line 168
+    .line 161
     :cond_66
     :try_start_66
     const-string v4, "body"
@@ -820,30 +805,30 @@
 
     move-result-object v0
 
-    .line 169
+    .line 162
     invoke-static {v0, v2}, Lcom/example/update/UpdateGate;->parseVersionCode(Ljava/lang/String;Ljava/lang/String;)J
 
     move-result-wide v6
     :try_end_70
     .catchall {:try_start_66 .. :try_end_70} :catchall_a7
 
-    .line 170
+    .line 163
     const-wide/16 v8, 0x0
 
     cmp-long v0, v6, v8
 
     if-gtz v0, :cond_7b
 
-    .line 171
+    .line 164
     nop
 
-    .line 176
+    .line 169
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 171
+    .line 164
     return-object v5
 
-    .line 173
+    .line 166
     :cond_7b
     :try_start_7b
     const-string v0, "assets"
@@ -856,20 +841,20 @@
 
     move-result-object v0
 
-    .line 174
+    .line 167
     new-instance v3, Lcom/example/update/UpdateGate$Release;
 
     invoke-direct {v3, v2, v6, v7, v0}, Lcom/example/update/UpdateGate$Release;-><init>(Ljava/lang/String;JLjava/lang/String;)V
     :try_end_8a
     .catchall {:try_start_7b .. :try_end_8a} :catchall_a7
 
-    .line 176
+    .line 169
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 174
+    .line 167
     return-object v3
 
-    .line 156
+    .line 149
     :cond_8e
     :try_start_8e
     new-instance v0, Ljava/io/IOException;
@@ -898,20 +883,20 @@
     :try_end_a7
     .catchall {:try_start_8e .. :try_end_a7} :catchall_a7
 
-    .line 176
+    .line 169
     :catchall_a7
     move-exception v0
 
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 177
+    .line 170
     throw v0
 .end method
 
 .method private static install(Landroid/app/Activity;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
     .registers 10
 
-    .line 585
+    .line 567
     const/4 v0, 0x1
 
     :try_start_1
@@ -921,7 +906,7 @@
 
     move-result-object v1
 
-    .line 586
+    .line 568
     const-string v2, "getUriForFile"
 
     const-class v3, Landroid/content/Context;
@@ -938,12 +923,12 @@
 
     move-result-object v1
 
-    .line 588
+    .line 570
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 589
+    .line 571
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
     move-result-object v3
@@ -966,7 +951,7 @@
 
     move-result-object p1
 
-    .line 588
+    .line 570
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
@@ -975,65 +960,65 @@
 
     check-cast p1, Landroid/net/Uri;
 
-    .line 591
+    .line 573
     new-instance v1, Landroid/content/Intent;
 
     const-string v2, "android.intent.action.VIEW"
 
     invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 592
+    .line 574
     const-string v2, "application/vnd.android.package-archive"
 
     invoke-virtual {v1, p1, v2}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 593
+    .line 575
     invoke-virtual {v1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 594
+    .line 576
     const/high16 p1, 0x10000000
 
     invoke-virtual {v1, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 595
+    .line 577
     invoke-virtual {p0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 597
+    .line 579
     invoke-virtual {p3, v0}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 598
-    const-string p0, "Install again"
+    .line 580
+    const-string p0, "INSTALL AGAIN"
 
     invoke-virtual {p3, p0}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 599
+    .line 581
     const-string p0, "Complete the install in the system dialog to continue."
 
     invoke-virtual {p2, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     :try_end_5d
     .catchall {:try_start_1 .. :try_end_5d} :catchall_5e
 
-    .line 606
+    .line 588
     goto :goto_a0
 
-    .line 600
+    .line 582
     :catchall_5e
     move-exception p0
 
-    .line 601
+    .line 583
     invoke-virtual {p3, v0}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 602
-    const-string p1, "Retry install"
+    .line 584
+    const-string p1, "RETRY INSTALL"
 
     invoke-virtual {p3, p1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 603
+    .line 585
     invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 604
+    .line 586
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1044,7 +1029,7 @@
 
     move-result-object p1
 
-    .line 605
+    .line 587
     if-eqz p0, :cond_93
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -1089,10 +1074,10 @@
 
     move-result-object p0
 
-    .line 604
+    .line 586
     invoke-virtual {p2, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 607
+    .line 589
     :goto_a0
     return-void
 .end method
@@ -1100,13 +1085,13 @@
 .method private static installedVersionCode(Landroid/content/Context;)J
     .registers 3
 
-    .line 615
+    .line 597
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
 
-    .line 616
+    .line 598
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p0
@@ -1117,7 +1102,7 @@
 
     move-result-object p0
 
-    .line 617
+    .line 599
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1c
@@ -1140,11 +1125,11 @@
     :goto_1b
     return-wide v0
 
-    .line 618
+    .line 600
     :catchall_1c
     move-exception p0
 
-    .line 619
+    .line 601
     const-wide/16 v0, 0x0
 
     return-wide v0
@@ -1153,13 +1138,13 @@
 .method private static installedVersionName(Landroid/content/Context;)Ljava/lang/String;
     .registers 3
 
-    .line 625
+    .line 607
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
 
-    .line 626
+    .line 608
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p0
@@ -1170,7 +1155,7 @@
 
     move-result-object p0
 
-    .line 627
+    .line 609
     iget-object v0, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
 
     if-eqz v0, :cond_1c
@@ -1183,22 +1168,22 @@
 
     if-lez v0, :cond_1c
 
-    .line 628
+    .line 610
     iget-object p0, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
     :try_end_1b
     .catchall {:try_start_0 .. :try_end_1b} :catchall_1d
 
     return-object p0
 
-    .line 632
+    .line 614
     :cond_1c
     goto :goto_1e
 
-    .line 630
+    .line 612
     :catchall_1d
     move-exception p0
 
-    .line 633
+    .line 615
     :goto_1e
     const-string p0, "the current build"
 
@@ -1208,7 +1193,7 @@
 .method static synthetic lambda$showDialog$0(Landroid/content/DialogInterface;)V
     .registers 2
 
-    .line 348
+    .line 331
     new-instance p0, Ljava/lang/ref/WeakReference;
 
     const/4 v0, 0x0
@@ -1223,12 +1208,12 @@
 .method static synthetic lambda$showDialog$1(Landroid/content/DialogInterface;ILandroid/view/KeyEvent;)Z
     .registers 3
 
-    .line 359
+    .line 341
     const/4 p0, 0x4
 
     if-ne p1, p0, :cond_b
 
-    .line 360
+    .line 342
     invoke-virtual {p2}, Landroid/view/KeyEvent;->getAction()I
 
     move-result p0
@@ -1242,7 +1227,7 @@
     :cond_b
     const/4 p0, 0x0
 
-    .line 359
+    .line 341
     :goto_c
     return p0
 .end method
@@ -1250,7 +1235,7 @@
 .method static synthetic lambda$showDialog$2(Ljava/io/File;Landroid/app/Activity;Landroid/widget/TextView;Landroid/widget/Button;Landroid/app/AlertDialog;Lcom/example/update/UpdateGate$Release;Landroid/widget/ProgressBar;Landroid/view/View;)V
     .registers 14
 
-    .line 369
+    .line 351
     invoke-virtual {p0}, Ljava/io/File;->exists()Z
 
     move-result p7
@@ -1267,42 +1252,42 @@
 
     if-lez p7, :cond_2a
 
-    .line 370
+    .line 352
     invoke-static {p1, p0}, Lcom/example/update/UpdateGate;->validate(Landroid/app/Activity;Ljava/io/File;)Ljava/lang/String;
 
     move-result-object p7
 
-    .line 371
+    .line 353
     if-nez p7, :cond_27
 
-    .line 372
+    .line 354
     invoke-static {p1}, Lcom/example/update/UpdateGate;->canInstall(Landroid/app/Activity;)Z
 
     move-result p5
 
     if-eqz p5, :cond_20
 
-    .line 373
+    .line 355
     invoke-static {p1, p0, p2, p3}, Lcom/example/update/UpdateGate;->install(Landroid/app/Activity;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
 
     goto :goto_26
 
-    .line 375
+    .line 357
     :cond_20
     invoke-static {p1}, Lcom/example/update/UpdateGate;->openInstallPermission(Landroid/app/Activity;)V
 
-    .line 376
+    .line 358
     invoke-static {p1, p4, p0, p2, p3}, Lcom/example/update/UpdateGate;->watchInstallPermission(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
 
-    .line 378
+    .line 360
     :goto_26
     return-void
 
-    .line 381
+    .line 363
     :cond_27
     invoke-virtual {p0}, Ljava/io/File;->delete()Z
 
-    .line 383
+    .line 365
     :cond_2a
     iget-object v1, p5, Lcom/example/update/UpdateGate$Release;->apkUrl:Ljava/lang/String;
 
@@ -1318,32 +1303,32 @@
 
     invoke-static/range {v0 .. v5}, Lcom/example/update/UpdateGate;->startDownload(Landroid/app/Activity;Ljava/lang/String;Ljava/io/File;Landroid/widget/ProgressBar;Landroid/widget/TextView;Landroid/widget/Button;)V
 
-    .line 384
+    .line 366
     return-void
 .end method
 
 .method private static makeText(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
     .registers 6
 
-    .line 638
+    .line 620
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 639
+    .line 621
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 640
+    .line 622
     const/4 p0, 0x2
 
     int-to-float p1, p2
 
     invoke-virtual {v0, p0, p1}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 641
+    .line 623
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 642
+    .line 624
     const-string p0, "sans-serif"
 
     invoke-static {p0, p4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -1352,14 +1337,14 @@
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 643
+    .line 625
     return-object v0
 .end method
 
 .method private static openInstallPermission(Landroid/app/Activity;)V
     .registers 4
 
-    .line 563
+    .line 545
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -1367,7 +1352,7 @@
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 564
+    .line 546
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1396,19 +1381,19 @@
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
 
-    .line 565
+    .line 547
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end_28
     .catchall {:try_start_0 .. :try_end_28} :catchall_29
 
-    .line 569
+    .line 551
     goto :goto_2a
 
-    .line 566
+    .line 548
     :catchall_29
     move-exception p0
 
-    .line 570
+    .line 552
     :goto_2a
     return-void
 .end method
@@ -1416,10 +1401,10 @@
 .method private static parseVersionCode(Ljava/lang/String;Ljava/lang/String;)J
     .registers 8
 
-    .line 181
+    .line 174
     nop
 
-    .line 182
+    .line 175
     const-string v0, "versionCode\\s*[:=]\\s*(\\d+)"
 
     const/4 v1, 0x2
@@ -1428,7 +1413,7 @@
 
     move-result-object v0
 
-    .line 183
+    .line 176
     const-string v1, ""
 
     if-nez p0, :cond_d
@@ -1440,14 +1425,14 @@
 
     move-result-object p0
 
-    .line 184
+    .line 177
     invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
 
     move-result v0
 
     if-eqz v0, :cond_29
 
-    .line 186
+    .line 179
     const/4 v0, 0x1
 
     :try_start_18
@@ -1461,25 +1446,25 @@
     :try_end_20
     .catch Ljava/lang/NumberFormatException; {:try_start_18 .. :try_end_20} :catch_28
 
-    .line 187
+    .line 180
     const-wide/16 v4, 0x0
 
     cmp-long p0, v2, v4
 
     if-lez p0, :cond_27
 
-    .line 188
+    .line 181
     return-wide v2
 
-    .line 192
+    .line 185
     :cond_27
     goto :goto_29
 
-    .line 190
+    .line 183
     :catch_28
     move-exception p0
 
-    .line 194
+    .line 187
     :cond_29
     :goto_29
     const-string p0, "[^0-9]"
@@ -1488,7 +1473,7 @@
 
     move-result-object p0
 
-    .line 195
+    .line 188
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result p1
@@ -1507,7 +1492,7 @@
 
     goto :goto_47
 
-    .line 199
+    .line 192
     :cond_40
     :try_start_40
     invoke-static {p0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
@@ -1518,14 +1503,14 @@
 
     return-wide p0
 
-    .line 200
+    .line 193
     :catch_45
     move-exception p0
 
-    .line 201
+    .line 194
     return-wide v0
 
-    .line 196
+    .line 189
     :cond_47
     :goto_47
     return-wide v0
@@ -1534,19 +1519,19 @@
 .method private static pickApkUrl(Lorg/json/JSONArray;)Ljava/lang/String;
     .registers 7
 
-    .line 206
+    .line 199
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
-    .line 207
+    .line 200
     return-object v0
 
-    .line 209
+    .line 202
     :cond_4
     nop
 
-    .line 210
+    .line 203
     const/4 v1, 0x0
 
     :goto_6
@@ -1556,18 +1541,18 @@
 
     if-ge v1, v2, :cond_63
 
-    .line 211
+    .line 204
     invoke-virtual {p0, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v2
 
-    .line 212
+    .line 205
     if-nez v2, :cond_13
 
-    .line 213
+    .line 206
     goto :goto_60
 
-    .line 215
+    .line 208
     :cond_13
     const-string v3, "name"
 
@@ -1577,14 +1562,14 @@
 
     move-result-object v3
 
-    .line 216
+    .line 209
     const-string v5, "browser_download_url"
 
     invoke-virtual {v2, v5, v4}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 217
+    .line 210
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
     move-result v4
@@ -1597,16 +1582,16 @@
 
     if-nez v4, :cond_2e
 
-    .line 218
+    .line 211
     goto :goto_60
 
-    .line 220
+    .line 213
     :cond_2e
     invoke-virtual {v3}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 221
+    .line 214
     const-string v4, ".apk"
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
@@ -1623,10 +1608,10 @@
 
     if-nez v4, :cond_43
 
-    .line 222
+    .line 215
     goto :goto_60
 
-    .line 224
+    .line 217
     :cond_43
     const-string v4, "unsigned"
 
@@ -1644,10 +1629,10 @@
 
     if-eqz v4, :cond_54
 
-    .line 225
+    .line 218
     goto :goto_60
 
-    .line 227
+    .line 220
     :cond_54
     const-string v4, "signed"
 
@@ -1657,24 +1642,24 @@
 
     if-eqz v3, :cond_5d
 
-    .line 228
+    .line 221
     return-object v2
 
-    .line 230
+    .line 223
     :cond_5d
     if-nez v0, :cond_60
 
-    .line 231
+    .line 224
     move-object v0, v2
 
-    .line 210
+    .line 203
     :cond_60
     :goto_60
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_6
 
-    .line 234
+    .line 227
     :cond_63
     return-object v0
 .end method
@@ -1687,18 +1672,18 @@
         }
     .end annotation
 
-    .line 239
+    .line 232
     :try_start_0
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 240
+    .line 233
     const/16 v1, 0x2000
 
     new-array v1, v1, [B
 
-    .line 242
+    .line 235
     :goto_9
     invoke-virtual {p0, v1}, Ljava/io/InputStream;->read([B)I
 
@@ -1708,14 +1693,14 @@
 
     if-eq v2, v3, :cond_15
 
-    .line 243
+    .line 236
     const/4 v3, 0x0
 
     invoke-virtual {v0, v1, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
     goto :goto_9
 
-    .line 245
+    .line 238
     :cond_15
     const-string v1, "UTF-8"
 
@@ -1725,41 +1710,41 @@
     :try_end_1b
     .catchall {:try_start_0 .. :try_end_1b} :catchall_21
 
-    .line 248
+    .line 241
     :try_start_1b
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
     :try_end_1e
     .catch Ljava/io/IOException; {:try_start_1b .. :try_end_1e} :catch_1f
 
-    .line 251
+    .line 244
     goto :goto_20
 
-    .line 249
+    .line 242
     :catch_1f
     move-exception p0
 
-    .line 245
+    .line 238
     :goto_20
     return-object v0
 
-    .line 247
+    .line 240
     :catchall_21
     move-exception v0
 
-    .line 248
+    .line 241
     :try_start_22
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
     :try_end_25
     .catch Ljava/io/IOException; {:try_start_22 .. :try_end_25} :catch_26
 
-    .line 251
+    .line 244
     goto :goto_27
 
-    .line 249
+    .line 242
     :catch_26
     move-exception p0
 
-    .line 252
+    .line 245
     :goto_27
     throw v0
 .end method
@@ -1767,7 +1752,7 @@
 .method private static showDialog(Landroid/app/Activity;Lcom/example/update/UpdateGate$Release;)V
     .registers 18
 
-    .line 260
+    .line 253
     move-object/from16 v2, p0
 
     invoke-virtual {v2}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -1786,670 +1771,563 @@
 
     const/4 v3, 0x1
 
-    if-ne v0, v1, :cond_15
+    const/4 v4, 0x0
+
+    if-ne v0, v1, :cond_16
 
     move v0, v3
 
-    goto :goto_16
+    goto :goto_17
 
-    :cond_15
-    const/4 v0, 0x0
+    :cond_16
+    move v0, v4
 
-    .line 262
-    :goto_16
+    .line 255
+    :goto_17
     const/4 v1, -0x1
 
-    if-eqz v0, :cond_1d
+    if-eqz v0, :cond_1e
 
-    const v5, -0xdedac6
+    const v5, -0xeee5d5
 
-    goto :goto_1e
+    goto :goto_1f
 
-    :cond_1d
+    :cond_1e
     move v5, v1
 
-    .line 263
-    :goto_1e
-    if-eqz v0, :cond_24
+    .line 256
+    :goto_1f
+    if-eqz v0, :cond_25
 
-    const v6, -0x121006
+    const v6, -0x150f08
 
-    goto :goto_27
+    goto :goto_28
 
-    :cond_24
-    const v6, -0xdfdbc3
+    :cond_25
+    const v6, -0xf4ede0
 
-    .line 264
-    :goto_27
-    if-eqz v0, :cond_2d
+    .line 257
+    :goto_28
+    if-eqz v0, :cond_2e
 
-    const v7, -0x635c40
+    const v0, -0x604f38
 
-    goto :goto_30
+    goto :goto_31
 
-    :cond_2d
-    const v7, -0x756f5a
+    :cond_2e
+    const v0, -0xa5947e
 
-    .line 265
-    :goto_30
-    if-eqz v0, :cond_36
-
-    const v8, -0x706c01
-
-    goto :goto_39
-
-    :cond_36
-    const v8, -0xa4a011
-
-    .line 267
-    :goto_39
-    new-instance v9, Ljava/io/File;
+    .line 260
+    :goto_31
+    new-instance v7, Ljava/io/File;
 
     invoke-virtual {v2}, Landroid/app/Activity;->getCacheDir()Ljava/io/File;
 
-    move-result-object v10
+    move-result-object v8
 
-    const-string v11, "updates"
+    const-string v9, "updates"
 
-    invoke-direct {v9, v10, v11}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+    invoke-direct {v7, v8, v9}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 261
+    invoke-virtual {v7}, Ljava/io/File;->exists()Z
+
+    move-result v8
+
+    if-nez v8, :cond_45
+
+    .line 262
+    invoke-virtual {v7}, Ljava/io/File;->mkdirs()Z
+
+    .line 264
+    :cond_45
+    new-instance v8, Ljava/io/File;
+
+    const-string v9, "update.apk"
+
+    invoke-direct {v8, v7, v9}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 266
+    new-instance v7, Landroid/widget/LinearLayout;
+
+    invoke-direct {v7, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 267
+    invoke-virtual {v7, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 268
-    invoke-virtual {v9}, Ljava/io/File;->exists()Z
+    const/16 v9, 0x18
+
+    invoke-static {v2, v9}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
 
     move-result v10
 
-    if-nez v10, :cond_4d
-
-    .line 269
-    invoke-virtual {v9}, Ljava/io/File;->mkdirs()Z
-
-    .line 271
-    :cond_4d
-    new-instance v10, Ljava/io/File;
-
-    const-string v11, "update.apk"
-
-    invoke-direct {v10, v9, v11}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
-
-    .line 273
-    new-instance v9, Landroid/widget/FrameLayout;
-
-    invoke-direct {v9, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
-
-    .line 274
-    const/16 v11, 0x12
+    const/16 v11, 0x16
 
     invoke-static {v2, v11}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
 
-    move-result v12
+    move-result v11
+
+    invoke-static {v2, v9}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+
+    move-result v9
+
+    const/16 v12, 0x12
+
+    invoke-static {v2, v12}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+
+    move-result v13
+
+    invoke-virtual {v7, v10, v11, v9, v13}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 269
+    new-instance v9, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v9}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 270
+    invoke-virtual {v9, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 271
+    const/4 v10, 0x0
+
+    invoke-virtual {v9, v10}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 272
+    invoke-virtual {v7, v9}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 274
+    const-string v9, "APP UPDATE"
+
+    const/16 v11, 0xb
+
+    const v13, -0xbfa571
+
+    invoke-static {v2, v9, v11, v13, v3}, Lcom/example/update/UpdateGate;->makeText(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
+
+    move-result-object v9
+
+    .line 275
+    const v11, 0x3e4ccccd    # 0.2f
+
+    invoke-virtual {v9, v11}, Landroid/widget/TextView;->setLetterSpacing(F)V
+
+    .line 276
+    invoke-static {}, Lcom/example/update/UpdateGate;->wrap()Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v11
+
+    invoke-virtual {v7, v9, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 278
+    const-string v9, "Update required"
+
+    const/16 v11, 0x1a
+
+    invoke-static {v2, v9, v11, v6, v3}, Lcom/example/update/UpdateGate;->makeText(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
+
+    move-result-object v6
+
+    .line 279
+    const/16 v9, 0x8
+
+    invoke-static {v2, v9}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+
+    move-result v11
+
+    const/16 v14, 0xa
+
+    invoke-static {v2, v14}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+
+    move-result v15
+
+    invoke-virtual {v6, v4, v11, v4, v15}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 280
+    invoke-static {}, Lcom/example/update/UpdateGate;->wrap()Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v11
+
+    invoke-virtual {v7, v6, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 282
+    invoke-static {v2}, Lcom/example/update/UpdateGate;->installedVersionName(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 283
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v15, "Version "
+
+    invoke-virtual {v11, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    move-object/from16 v15, p1
+
+    iget-object v10, v15, Lcom/example/update/UpdateGate$Release;->versionName:Ljava/lang/String;
+
+    invoke-virtual {v11, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    const-string v11, " is ready. You are on "
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    const-string v10, ". Install it now to keep using the app."
+
+    invoke-virtual {v6, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    const/16 v10, 0xe
+
+    invoke-static {v2, v6, v10, v0, v4}, Lcom/example/update/UpdateGate;->makeText(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
+
+    move-result-object v6
+
+    .line 287
+    const/4 v11, 0x3
 
     invoke-static {v2, v11}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
 
     move-result v13
 
-    invoke-static {v2, v11}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+    int-to-float v13, v13
 
-    move-result v14
+    const/high16 v11, 0x3f800000    # 1.0f
 
-    invoke-static {v2, v11}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v15
-
-    invoke-virtual {v9, v12, v13, v14, v15}, Landroid/widget/FrameLayout;->setPadding(IIII)V
-
-    .line 276
-    new-instance v12, Landroid/widget/LinearLayout;
-
-    invoke-direct {v12, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 277
-    invoke-virtual {v12, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 278
-    const/16 v13, 0x16
-
-    invoke-static {v2, v13}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v14
-
-    invoke-static {v2, v13}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v15
-
-    invoke-static {v2, v13}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v11
-
-    const/16 v4, 0x14
-
-    invoke-static {v2, v4}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v4
-
-    invoke-virtual {v12, v14, v15, v11, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 279
-    new-instance v4, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
-    .line 280
-    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-
-    .line 281
-    const/16 v5, 0x18
-
-    invoke-static {v2, v5}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v5
-
-    int-to-float v5, v5
-
-    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-
-    .line 282
-    invoke-virtual {v12, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 283
-    new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
-
-    const/4 v5, -0x2
-
-    invoke-direct {v4, v1, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v9, v12, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 286
-    const-string v4, "UPDATE AVAILABLE"
-
-    const/16 v11, 0xa
-
-    invoke-static {v2, v4, v11, v8, v3}, Lcom/example/update/UpdateGate;->makeText(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
-
-    move-result-object v4
-
-    .line 287
-    const v14, 0x3e3851ec    # 0.18f
-
-    invoke-virtual {v4, v14}, Landroid/widget/TextView;->setLetterSpacing(F)V
+    invoke-virtual {v6, v13, v11}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
     .line 288
     invoke-static {}, Lcom/example/update/UpdateGate;->wrap()Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v14
-
-    invoke-virtual {v12, v4, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 290
-    const-string v4, "Update required"
-
-    invoke-static {v2, v4, v13, v6, v3}, Lcom/example/update/UpdateGate;->makeText(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    .line 291
-    const/16 v4, 0x9
-
-    invoke-static {v2, v4}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v6
-
-    invoke-static {v2, v4}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v4
-
-    const/4 v13, 0x0
-
-    invoke-virtual {v3, v13, v6, v13, v4}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 292
-    invoke-static {}, Lcom/example/update/UpdateGate;->wrap()Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v4
-
-    invoke-virtual {v12, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 294
-    invoke-static {v2}, Lcom/example/update/UpdateGate;->installedVersionName(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v3
-
-    .line 295
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v6, "Version "
-
-    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    move-object/from16 v6, p1
-
-    iget-object v13, v6, Lcom/example/update/UpdateGate$Release;->versionName:Ljava/lang/String;
-
-    invoke-virtual {v4, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v13, " is ready. You are on "
-
-    invoke-virtual {v4, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const-string v4, ". Install it now to keep using the app."
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    const/16 v4, 0xd
-
-    const/4 v13, 0x0
-
-    invoke-static {v2, v3, v4, v7, v13}, Lcom/example/update/UpdateGate;->makeText(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    .line 299
-    const/4 v4, 0x3
-
-    invoke-static {v2, v4}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v13
-
-    int-to-float v13, v13
-
-    const/high16 v14, 0x3f800000    # 1.0f
-
-    invoke-virtual {v3, v13, v14}, Landroid/widget/TextView;->setLineSpacing(FF)V
-
-    .line 300
-    invoke-static {}, Lcom/example/update/UpdateGate;->wrap()Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v13
-
-    invoke-virtual {v12, v3, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 302
-    new-instance v3, Landroid/widget/ProgressBar;
-
-    const/4 v13, 0x0
-
-    const v14, 0x1010078
-
-    invoke-direct {v3, v2, v13, v14}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-
-    .line 304
-    const/16 v13, 0x64
-
-    invoke-virtual {v3, v13}, Landroid/widget/ProgressBar;->setMax(I)V
-
-    .line 305
-    const/4 v13, 0x0
-
-    invoke-virtual {v3, v13}, Landroid/widget/ProgressBar;->setProgress(I)V
-
-    .line 306
-    const/16 v13, 0x8
-
-    invoke-virtual {v3, v13}, Landroid/widget/ProgressBar;->setVisibility(I)V
-
-    .line 308
-    :try_start_136
-    invoke-static {v8}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v14
-
-    invoke-virtual {v3, v14}, Landroid/widget/ProgressBar;->setProgressTintList(Landroid/content/res/ColorStateList;)V
-
-    .line 309
-    nop
-
-    .line 310
-    if-eqz v0, :cond_144
-
-    const v0, -0xd1ccb0
-
-    goto :goto_147
-
-    :cond_144
-    const v0, -0x19180e
-
-    :goto_147
-    invoke-static {v0}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v0
-
-    .line 309
-    invoke-virtual {v3, v0}, Landroid/widget/ProgressBar;->setProgressBackgroundTintList(Landroid/content/res/ColorStateList;)V
-    :try_end_14e
-    .catchall {:try_start_136 .. :try_end_14e} :catchall_14f
-
-    goto :goto_150
-
-    .line 311
-    :catchall_14f
-    move-exception v0
-
-    :goto_150
-    nop
-
-    .line 312
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
-
-    .line 313
-    const/4 v14, 0x4
-
-    invoke-static {v2, v14}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v14
-
-    invoke-direct {v0, v1, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 314
-    const/16 v14, 0x12
-
-    invoke-static {v2, v14}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v15
-
-    iput v15, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 315
-    invoke-virtual {v12, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 317
-    const-string v0, ""
-
-    const/16 v14, 0xc
-
-    const/4 v15, 0x0
-
-    invoke-static {v2, v0, v14, v7, v15}, Lcom/example/update/UpdateGate;->makeText(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    .line 318
-    invoke-virtual {v0, v13}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 319
-    invoke-static {}, Lcom/example/update/UpdateGate;->wrap()Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v7
-
-    .line 320
-    invoke-static {v2, v11}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
-
-    move-result v11
-
-    iput v11, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 321
-    invoke-virtual {v12, v0, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 323
-    new-instance v7, Landroid/widget/Button;
-
-    invoke-direct {v7, v2}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
-
-    .line 324
-    const-string v11, "Update now"
-
-    invoke-virtual {v7, v11}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
-
-    .line 325
-    invoke-virtual {v7, v1}, Landroid/widget/Button;->setTextColor(I)V
-
-    .line 326
-    const/4 v11, 0x2
-
-    const/high16 v13, 0x41600000    # 14.0f
-
-    invoke-virtual {v7, v11, v13}, Landroid/widget/Button;->setTextSize(IF)V
-
-    .line 327
-    const-string v11, "sans-serif-medium"
-
-    const/4 v13, 0x0
-
-    invoke-static {v11, v13}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
     move-result-object v11
 
-    invoke-virtual {v7, v11}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v7, v6, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 328
-    invoke-virtual {v7, v13}, Landroid/widget/Button;->setAllCaps(Z)V
+    .line 290
+    new-instance v6, Landroid/widget/ProgressBar;
 
-    .line 329
-    const v11, 0x3c23d70a    # 0.01f
+    const/4 v11, 0x0
 
-    invoke-virtual {v7, v11}, Landroid/widget/Button;->setLetterSpacing(F)V
+    const v13, 0x1010078
 
-    .line 330
-    invoke-virtual {v7, v13}, Landroid/widget/Button;->setMinHeight(I)V
+    invoke-direct {v6, v2, v11, v13}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    .line 331
-    invoke-virtual {v7, v13}, Landroid/widget/Button;->setMinimumHeight(I)V
+    .line 292
+    const/16 v11, 0x64
 
-    .line 332
-    const/16 v14, 0x12
+    invoke-virtual {v6, v11}, Landroid/widget/ProgressBar;->setMax(I)V
 
+    .line 293
+    invoke-virtual {v6, v4}, Landroid/widget/ProgressBar;->setProgress(I)V
+
+    .line 294
+    invoke-virtual {v6, v9}, Landroid/widget/ProgressBar;->setVisibility(I)V
+
+    .line 295
+    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+
+    .line 296
+    const/4 v13, 0x4
+
+    invoke-static {v2, v13}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+
+    move-result v13
+
+    invoke-direct {v11, v1, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 297
+    invoke-static {v2, v12}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+
+    move-result v13
+
+    iput v13, v11, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 298
+    invoke-virtual {v7, v6, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 300
+    const-string v11, ""
+
+    const/16 v13, 0xc
+
+    invoke-static {v2, v11, v13, v0, v4}, Lcom/example/update/UpdateGate;->makeText(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    .line 301
+    invoke-virtual {v0, v9}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 302
+    invoke-static {}, Lcom/example/update/UpdateGate;->wrap()Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v9
+
+    .line 303
     invoke-static {v2, v14}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
 
     move-result v11
 
-    const/16 v13, 0xf
+    iput v11, v9, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    invoke-static {v2, v13}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+    .line 304
+    invoke-virtual {v7, v0, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    move-result v15
+    .line 306
+    new-instance v9, Landroid/widget/Button;
 
-    invoke-static {v2, v14}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+    invoke-direct {v9, v2}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
-    move-result v14
+    .line 307
+    const-string v11, "UPDATE NOW"
 
-    invoke-static {v2, v13}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+    invoke-virtual {v9, v11}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    .line 308
+    invoke-virtual {v9, v1}, Landroid/widget/Button;->setTextColor(I)V
+
+    .line 309
+    const/4 v11, 0x2
+
+    const/high16 v13, 0x41500000    # 13.0f
+
+    invoke-virtual {v9, v11, v13}, Landroid/widget/Button;->setTextSize(IF)V
+
+    .line 310
+    const-string v11, "sans-serif"
+
+    invoke-static {v11, v3}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v3
+
+    invoke-virtual {v9, v3}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 311
+    invoke-virtual {v9, v4}, Landroid/widget/Button;->setAllCaps(Z)V
+
+    .line 312
+    const v3, 0x3da3d70a    # 0.08f
+
+    invoke-virtual {v9, v3}, Landroid/widget/Button;->setLetterSpacing(F)V
+
+    .line 313
+    invoke-virtual {v9, v4}, Landroid/widget/Button;->setMinHeight(I)V
+
+    .line 314
+    invoke-virtual {v9, v4}, Landroid/widget/Button;->setMinimumHeight(I)V
+
+    .line 315
+    invoke-static {v2, v12}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+
+    move-result v3
+
+    invoke-static {v2, v10}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+
+    move-result v11
+
+    invoke-static {v2, v12}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
 
     move-result v13
 
-    invoke-virtual {v7, v11, v15, v14, v13}, Landroid/widget/Button;->setPadding(IIII)V
+    invoke-static {v2, v10}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
 
-    .line 333
-    new-instance v11, Landroid/graphics/drawable/GradientDrawable;
+    move-result v10
 
-    invoke-direct {v11}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    invoke-virtual {v9, v3, v11, v13, v10}, Landroid/widget/Button;->setPadding(IIII)V
 
-    .line 334
-    invoke-virtual {v11, v8}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    .line 316
+    new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
-    .line 335
-    const/16 v8, 0x10
+    invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    invoke-static {v2, v8}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+    .line 317
+    const v10, -0xbfa571
 
-    move-result v13
+    invoke-virtual {v3, v10}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    int-to-float v13, v13
+    .line 318
+    const/4 v10, 0x0
 
-    invoke-virtual {v11, v13}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    invoke-virtual {v3, v10}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 336
-    invoke-virtual {v7, v11}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    .line 319
+    invoke-virtual {v9, v3}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 337
-    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+    .line 320
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v11, v1, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v10, -0x2
 
-    .line 340
-    invoke-static {v2, v8}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
+    invoke-direct {v3, v1, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    move-result v8
+    .line 323
+    invoke-static {v2, v12}, Lcom/example/update/UpdateGate;->dp(Landroid/content/Context;I)I
 
-    iput v8, v11, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    move-result v1
 
-    .line 341
-    invoke-virtual {v12, v7, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    iput v1, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 343
-    new-instance v8, Landroid/app/AlertDialog$Builder;
+    .line 324
+    invoke-virtual {v7, v9, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-direct {v8, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+    .line 326
+    new-instance v1, Landroid/app/AlertDialog$Builder;
 
-    .line 344
-    invoke-virtual {v8, v9}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
+    invoke-direct {v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    move-result-object v8
-
-    .line 345
-    const/4 v13, 0x0
-
-    invoke-virtual {v8, v13}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v8
-
-    .line 346
-    invoke-virtual {v8}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
-
-    move-result-object v8
-
-    .line 347
-    invoke-virtual {v8, v13}, Landroid/app/AlertDialog;->setCanceledOnTouchOutside(Z)V
-
-    .line 348
-    new-instance v9, Lcom/example/update/UpdateGate$$ExternalSyntheticLambda0;
-
-    invoke-direct {v9}, Lcom/example/update/UpdateGate$$ExternalSyntheticLambda0;-><init>()V
-
-    invoke-virtual {v8, v9}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
-
-    .line 349
-    invoke-virtual {v8}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
-
-    move-result-object v9
-
-    if-eqz v9, :cond_22b
-
-    .line 350
-    invoke-virtual {v8}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
-
-    move-result-object v9
-
-    new-instance v11, Landroid/graphics/drawable/ColorDrawable;
-
-    invoke-direct {v11, v13}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
-
-    invoke-virtual {v9, v11}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 351
-    invoke-virtual {v8}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
-
-    move-result-object v9
-
-    const/high16 v11, 0x3f000000    # 0.5f
-
-    invoke-virtual {v9, v11}, Landroid/view/Window;->setDimAmount(F)V
-
-    .line 352
-    invoke-virtual {v8}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
-
-    move-result-object v9
-
-    invoke-virtual {v9, v1, v5}, Landroid/view/Window;->setLayout(II)V
-
-    .line 354
-    invoke-virtual {v8}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+    .line 327
+    invoke-virtual {v1, v7}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    invoke-virtual {v1, v4}, Landroid/view/Window;->setSoftInputMode(I)V
+    .line 328
+    invoke-virtual {v1, v4}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
 
-    .line 358
-    :cond_22b
-    new-instance v1, Lcom/example/update/UpdateGate$$ExternalSyntheticLambda1;
+    move-result-object v1
 
-    invoke-direct {v1}, Lcom/example/update/UpdateGate$$ExternalSyntheticLambda1;-><init>()V
+    .line 329
+    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
-    invoke-virtual {v8, v1}, Landroid/app/AlertDialog;->setOnKeyListener(Landroid/content/DialogInterface$OnKeyListener;)V
+    move-result-object v1
 
-    .line 362
-    new-instance v1, Ljava/lang/ref/WeakReference;
+    .line 330
+    invoke-virtual {v1, v4}, Landroid/app/AlertDialog;->setCanceledOnTouchOutside(Z)V
 
-    invoke-direct {v1, v8}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    .line 331
+    new-instance v3, Lcom/example/update/UpdateGate$$ExternalSyntheticLambda0;
 
-    sput-object v1, Lcom/example/update/UpdateGate;->activeDialog:Ljava/lang/ref/WeakReference;
+    invoke-direct {v3}, Lcom/example/update/UpdateGate$$ExternalSyntheticLambda0;-><init>()V
 
-    .line 365
-    const-wide/16 v4, 0x0
+    invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    sput-wide v4, Lcom/example/update/UpdateGate;->lastCheckAt:J
+    .line 332
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
-    .line 366
-    invoke-virtual {v8}, Landroid/app/AlertDialog;->show()V
+    move-result-object v3
 
-    .line 368
-    move-object v4, v7
+    if-eqz v3, :cond_1d3
 
-    move-object v7, v3
+    .line 334
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
+    move-result-object v3
+
+    new-instance v4, Landroid/graphics/drawable/ColorDrawable;
+
+    invoke-direct {v4, v5}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 335
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v3
+
+    const v4, 0x3f266666    # 0.65f
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->setDimAmount(F)V
+
+    .line 336
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v3
+
+    const/4 v4, 0x3
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->setSoftInputMode(I)V
+
+    .line 340
+    :cond_1d3
+    new-instance v3, Lcom/example/update/UpdateGate$$ExternalSyntheticLambda1;
+
+    invoke-direct {v3}, Lcom/example/update/UpdateGate$$ExternalSyntheticLambda1;-><init>()V
+
+    invoke-virtual {v1, v3}, Landroid/app/AlertDialog;->setOnKeyListener(Landroid/content/DialogInterface$OnKeyListener;)V
+
+    .line 344
+    new-instance v3, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v3, v1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v3, Lcom/example/update/UpdateGate;->activeDialog:Ljava/lang/ref/WeakReference;
+
+    .line 347
+    const-wide/16 v3, 0x0
+
+    sput-wide v3, Lcom/example/update/UpdateGate;->lastCheckAt:J
+
+    .line 348
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
+
+    .line 350
     move-object v3, v0
 
     new-instance v0, Lcom/example/update/UpdateGate$$ExternalSyntheticLambda2;
 
-    move-object v5, v8
+    move-object v5, v1
 
-    move-object v1, v10
+    move-object v7, v6
+
+    move-object v1, v8
+
+    move-object v4, v9
+
+    move-object v6, v15
 
     invoke-direct/range {v0 .. v7}, Lcom/example/update/UpdateGate$$ExternalSyntheticLambda2;-><init>(Ljava/io/File;Landroid/app/Activity;Landroid/widget/TextView;Landroid/widget/Button;Landroid/app/AlertDialog;Lcom/example/update/UpdateGate$Release;Landroid/widget/ProgressBar;)V
 
     invoke-virtual {v4, v0}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 385
+    .line 367
     return-void
 .end method
 
 .method private static startDownload(Landroid/app/Activity;Ljava/lang/String;Ljava/io/File;Landroid/widget/ProgressBar;Landroid/widget/TextView;Landroid/widget/Button;)V
     .registers 16
 
-    .line 390
+    .line 372
     const/4 v0, 0x0
 
     invoke-virtual {p5, v0}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 391
-    const-string v1, "Downloading..."
+    .line 373
+    const-string v1, "DOWNLOADING"
 
     invoke-virtual {p5, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 392
+    .line 374
     invoke-virtual {p3, v0}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 393
+    .line 375
     const/4 v1, 0x1
 
     invoke-virtual {p3, v1}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
 
-    .line 394
+    .line 376
     invoke-virtual {p4, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 395
+    .line 377
     const-string v0, "Starting download..."
 
     invoke-virtual {p4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 397
+    .line 379
     new-instance v4, Ljava/io/File;
 
     invoke-virtual {p2}, Ljava/io/File;->getParentFile()Ljava/io/File;
@@ -2460,7 +2338,7 @@
 
     invoke-direct {v4, v0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 398
+    .line 380
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v2, Lcom/example/update/UpdateGate$2;
@@ -2483,20 +2361,20 @@
 
     invoke-direct {v0, v2, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 455
+    .line 437
     invoke-virtual {v0, v1}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 456
+    .line 438
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 457
+    .line 439
     return-void
 .end method
 
 .method private static validate(Landroid/app/Activity;Ljava/io/File;)Ljava/lang/String;
     .registers 6
 
-    .line 514
+    .line 496
     invoke-virtual {p1}, Ljava/io/File;->exists()Z
 
     move-result v0
@@ -2515,13 +2393,13 @@
 
     goto :goto_4d
 
-    .line 517
+    .line 499
     :cond_11
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
 
-    .line 518
+    .line 500
     invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object p1
@@ -2532,15 +2410,15 @@
 
     move-result-object p1
 
-    .line 519
+    .line 501
     if-nez p1, :cond_23
 
-    .line 520
+    .line 502
     const-string p0, "The downloaded update file is not a valid APK."
 
     return-object p0
 
-    .line 522
+    .line 504
     :cond_23
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
@@ -2554,12 +2432,12 @@
 
     if-nez v0, :cond_32
 
-    .line 523
+    .line 505
     const-string p0, "The downloaded update belongs to a different app."
 
     return-object p0
 
-    .line 525
+    .line 507
     :cond_32
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -2567,20 +2445,20 @@
 
     if-lt v0, v1, :cond_3d
 
-    .line 526
+    .line 508
     invoke-virtual {p1}, Landroid/content/pm/PackageInfo;->getLongVersionCode()J
 
     move-result-wide v0
 
     goto :goto_40
 
-    .line 527
+    .line 509
     :cond_3d
     iget p1, p1, Landroid/content/pm/PackageInfo;->versionCode:I
 
     int-to-long v0, p1
 
-    .line 528
+    .line 510
     :goto_40
     invoke-static {p0}, Lcom/example/update/UpdateGate;->installedVersionCode(Landroid/content/Context;)J
 
@@ -2590,18 +2468,18 @@
 
     if-gtz p0, :cond_4b
 
-    .line 529
+    .line 511
     const-string p0, "The downloaded build is not newer than the installed app."
 
     return-object p0
 
-    .line 531
+    .line 513
     :cond_4b
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 515
+    .line 497
     :cond_4d
     :goto_4d
     const-string p0, "The downloaded update file is empty."
@@ -2612,7 +2490,7 @@
 .method private static watchInstallPermission(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
     .registers 13
 
-    .line 537
+    .line 519
     new-instance v7, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -2621,14 +2499,14 @@
 
     invoke-direct {v7, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 538
+    .line 520
     const/4 v0, 0x0
 
     filled-new-array {v0}, [I
 
     move-result-object v6
 
-    .line 539
+    .line 521
     new-instance v0, Lcom/example/update/UpdateGate$4;
 
     move-object v2, p0
@@ -2643,19 +2521,19 @@
 
     invoke-direct/range {v0 .. v7}, Lcom/example/update/UpdateGate$4;-><init>(Landroid/app/AlertDialog;Landroid/app/Activity;Landroid/widget/Button;Landroid/widget/TextView;Ljava/io/File;[ILandroid/os/Handler;)V
 
-    .line 558
+    .line 540
     const-wide/16 p0, 0x320
 
     invoke-virtual {v7, v0, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 559
+    .line 541
     return-void
 .end method
 
 .method private static wrap()Landroid/widget/LinearLayout$LayoutParams;
     .registers 3
 
-    .line 647
+    .line 629
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
