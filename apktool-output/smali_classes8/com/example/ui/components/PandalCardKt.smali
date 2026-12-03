@@ -7783,12 +7783,12 @@
 
     if-eqz v1, :cond_76
 
-    const-wide v167, 0xff405a8fL
+    const-wide v167, 0xff5e7281L
 
     goto :goto_5f
 
     :cond_76
-    const-wide v167, 0xff405a8fL
+    const-wide v167, 0xff5e7281L
 
     :goto_5f
     invoke-static/range {v167 .. v168}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
@@ -7907,12 +7907,12 @@
 
     if-eqz v1, :cond_77
 
-    const-wide v166, 0xff405a8fL
+    const-wide v166, 0xff5e7281L
 
     goto :goto_60
 
     :cond_77
-    const-wide v166, 0xff405a8fL
+    const-wide v166, 0xff5e7281L
 
     :goto_60
     invoke-static/range {v166 .. v167}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J

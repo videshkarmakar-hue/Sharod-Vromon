@@ -10135,7 +10135,7 @@
 
     new-array v0, v8, [Landroidx/compose/ui/graphics/Color;
 
-    const-wide v158, 0xff405a8fL
+    const-wide v158, 0xff5e7281L
 
     invoke-static/range {v158 .. v159}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
@@ -10988,7 +10988,7 @@
     move-result-object v156
 
     .line 470
-    const-wide v0, 0xff405a8fL
+    const-wide v0, 0xff5e7281L
 
     invoke-static {v0, v1}, Landroidx/compose/ui/graphics/ColorKt;->Color(J)J
 
