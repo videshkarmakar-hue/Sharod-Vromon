@@ -1,18 +1,19 @@
 package com.example.ui.m3;
 
 import android.app.Activity;
-import android.content.SharedPreferences;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.example.ui.settings.AppPrefs;
 
-/** Root of the Material 3 shell: four destinations and a floating nav bar. */
+/**
+ * Root of the Material 3 shell. The browse screen is the app: there are no
+ * top-level tabs. Settings opens over it and returns with Back.
+ */
 final class Shell {
 
     interface Host {
@@ -38,32 +39,18 @@ final class Shell {
     final Tokens t;
     private final FrameLayout root;
     private final FrameLayout content;
-    private final FrameLayout navHost;
-    private final LinearLayout navBar;
-    private final View[] tabs = new View[4];
-    private final View[] indicators = new View[4];
-    private final ImageView[] icons = new ImageView[4];
-    private final TextView[] labels = new TextView[4];
-    private int current = HOME;
 
-    private HomeScreen home;
+    private int current = EXPLORE;
     private ExploreScreen explore;
-    private TripsScreen trips;
     private SettingsScreen settings;
-
-    private static final String[] NAV_ICONS = {"rf_home", "rf_compass", "rf_check", "rf_settings"};
-    private static final String[] NAV_LABELS = {"Home", "Explore", "Trips", "Settings"};
+    private View exploreView;
+    private View settingsView;
 
     Shell(Activity activity) {
         this.activity = activity;
         this.t = Tokens.of(activity);
-        // The guide opens on the browse screen every time; remembering the last
-        // tab is not useful when the primary task is picking a pandal to visit.
-        this.current = EXPLORE;
         this.root = new FrameLayout(activity);
         this.content = new FrameLayout(activity);
-        this.navHost = new FrameLayout(activity);
-        this.navBar = new LinearLayout(activity);
     }
 
     View build() {
@@ -74,124 +61,63 @@ final class Shell {
         root.addView(content, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        navHost.setClipChildren(false);
-        FrameLayout.LayoutParams nh = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        nh.gravity = Gravity.BOTTOM;
-        nh.leftMargin = M3.dp(activity, Tokens.SPACE_LG);
-        nh.rightMargin = M3.dp(activity, Tokens.SPACE_LG);
-        nh.bottomMargin = M3.dp(activity, Tokens.SPACE_MD);
-        root.addView(navHost, nh);
-
-        navBar.setOrientation(LinearLayout.HORIZONTAL);
-        navBar.setGravity(Gravity.CENTER);
-        navBar.setBackground(M3.round(t.surfaceContainerHigh, activity, Tokens.SHAPE_XL));
-        navBar.setElevation(M3.dp(activity, t.dark ? 3f : 6f));
-        navBar.setPadding(M3.dp(activity, 6), M3.dp(activity, 6),
-                M3.dp(activity, 6), M3.dp(activity, 6));
-        navHost.addView(navBar, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, M3.dp(activity, 72)));
-
-        for (int i = 0; i < 4; i++) {
-            final int index = i;
-            FrameLayout item = new FrameLayout(activity);
-            item.setClickable(true);
-            item.setContentDescription(NAV_LABELS[i]);
-
-            View indicator = new View(activity);
-            indicator.setBackground(M3.round(t.secondaryContainer, activity, Tokens.SHAPE_PILL));
-            FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams(
-                    M3.dp(activity, 62), M3.dp(activity, 40));
-            ip.gravity = Gravity.CENTER;
-            item.addView(indicator, ip);
-
-            LinearLayout stack = M3.column(activity);
-            stack.setGravity(Gravity.CENTER);
-            ImageView iv = M3.icon(activity, NAV_ICONS[i], 22f, t.onSurfaceVariant);
-            stack.addView(iv, new LinearLayout.LayoutParams(
-                    M3.dp(activity, 22), M3.dp(activity, 22)));
-            TextView tv = M3.type(activity, NAV_LABELS[i], Tokens.LABEL_SMALL,
-                    t.onSurfaceVariant, 0, 0.01f);
-            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            tp.topMargin = M3.dp(activity, 3);
-            stack.addView(tv, tp);
-            FrameLayout.LayoutParams sp = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            sp.gravity = Gravity.CENTER;
-            item.addView(stack, sp);
-
-            indicators[i] = indicator;
-            icons[i] = iv;
-            labels[i] = tv;
-            item.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    if (AppPrefs.haptics()) {
-                        v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
-                    }
-                    go(index);
-                }
-            });
-            navBar.addView(item, new LinearLayout.LayoutParams(0,
-                    ViewGroup.LayoutParams.MATCH_PARENT, 1f));
-        }
-
         root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             @Override
-            public android.view.WindowInsets onApplyWindowInsets(View v, android.view.WindowInsets insets) {
+            public android.view.WindowInsets onApplyWindowInsets(View v,
+                                                                android.view.WindowInsets insets) {
                 int top = insets.getSystemWindowInsetTop();
                 int bottom = insets.getSystemWindowInsetBottom();
                 v.setPadding(0, top, 0, 0);
-                FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) navHost.getLayoutParams();
-                params.bottomMargin = M3.dp(activity, Tokens.SPACE_MD) + bottom;
-                navHost.setLayoutParams(params);
-                content.setPadding(0, 0, 0, M3.dp(activity, 96) + bottom);
+                content.setPadding(0, 0, 0, bottom);
                 return insets;
             }
         });
 
-        go(current);
+        showExplore(false);
         return root;
     }
 
-    void go(int index) {
-        if (index == current && tabs[index] != null) return;
-        View previous = tabs[current];
-        if (previous != null) content.removeView(previous);
-        View next = tabs[index];
-        if (next == null) {
-            next = create(index);
-            tabs[index] = next;
+    private void showExplore(boolean animate) {
+        if (exploreView == null) {
+            try {
+                explore = new ExploreScreen(activity, t, host);
+                exploreView = explore.build();
+            } catch (Throwable error) {
+                exploreView = errorView(EXPLORE, error);
+            }
         }
-        content.addView(next, new FrameLayout.LayoutParams(
+        View previous = content.getChildCount() > 0 ? content.getChildAt(0) : null;
+        if (previous == exploreView) {
+            current = EXPLORE;
+            return;
+        }
+        content.removeAllViews();
+        content.addView(exploreView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        current = index;
-        activity.getSharedPreferences("pandal_prefs", 0).edit()
-                .putInt("m3_tab", index).apply();
-        paintNav();
-        if (previous != null) transition(next);
+        current = EXPLORE;
+        if (animate && previous != null) transition(exploreView);
     }
 
-    private View create(int index) {
-        try {
-            switch (index) {
-                case EXPLORE:
-                    explore = new ExploreScreen(activity, t, host);
-                    return explore.build();
-                case TRIPS:
-                    trips = new TripsScreen(activity, t, host);
-                    return trips.build();
-                case SETTINGS:
-                    settings = new SettingsScreen(activity, t, host);
-                    return settings.build();
-                default:
-                    home = new HomeScreen(activity, t, host);
-                    return home.build();
+    private void showSettings() {
+        if (settingsView == null) {
+            try {
+                settings = new SettingsScreen(activity, t, host);
+                settingsView = settings.build();
+            } catch (Throwable error) {
+                settingsView = errorView(SETTINGS, error);
             }
-        } catch (Throwable error) {
-            return errorView(index, error);
         }
+        View previous = content.getChildCount() > 0 ? content.getChildAt(0) : null;
+        content.removeAllViews();
+        content.addView(settingsView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        current = SETTINGS;
+        if (previous != null) transition(settingsView);
+    }
+
+    void go(int index) {
+        if (index == SETTINGS) showSettings();
+        else showExplore(true);
     }
 
     private View errorView(final int index, Throwable error) {
@@ -202,24 +128,24 @@ final class Shell {
         box.addView(M3.icon(activity, "rf_info", 32f, t.error),
                 new LinearLayout.LayoutParams(M3.dp(activity, 32), M3.dp(activity, 32)));
         box.addView(M3.type(activity, "This screen could not load",
-                Tokens.TITLE_MEDIUM, t.onSurface, android.graphics.Typeface.BOLD, 0f),
+                        Tokens.TITLE_MEDIUM, t.onSurface, android.graphics.Typeface.BOLD, 0f),
                 M3.lp(activity, LinearLayout.LayoutParams.WRAP_CONTENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT, 0, Tokens.SPACE_MD, 0, 0));
         String detail = error == null ? "" : error.getMessage();
         box.addView(M3.type(activity,
-                detail == null || detail.length() == 0 ? "Please try again."
-                        : detail, Tokens.BODY_SMALL, t.onSurfaceVariant,
-                android.graphics.Typeface.NORMAL, 0f),
+                        detail == null || detail.length() == 0 ? "Please try again." : detail,
+                        Tokens.BODY_SMALL, t.onSurfaceVariant,
+                        android.graphics.Typeface.NORMAL, 0f),
                 M3.lp(activity, LinearLayout.LayoutParams.WRAP_CONTENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT, 0, Tokens.SPACE_SM, 0, 0));
         box.addView(M3.button(activity, t, "Retry", "rf_back", M3.FILLED,
-                new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        invalidate(index);
-                    }
-                }), M3.lp(activity, LinearLayout.LayoutParams.WRAP_CONTENT,
-                M3.dp(activity, 48), 0, Tokens.SPACE_XL, 0, 0));
+                        new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+                                invalidate(index);
+                            }
+                        }), M3.lp(activity, LinearLayout.LayoutParams.WRAP_CONTENT,
+                        M3.dp(activity, 48), 0, Tokens.SPACE_XL, 0, 0));
         return box;
     }
 
@@ -234,29 +160,29 @@ final class Shell {
                 .setDuration(AppPrefs.scaledDuration(240)).start();
     }
 
-    private void paintNav() {
-        for (int i = 0; i < 4; i++) {
-            boolean active = i == current;
-            indicators[i].setVisibility(active ? View.VISIBLE : View.INVISIBLE);
-            icons[i].setColorFilter(active ? t.onSecondaryContainer : t.onSurfaceVariant);
-            labels[i].setTextColor(active ? t.onSecondaryContainer : t.onSurfaceVariant);
-        }
-    }
-
     void invalidate(int index) {
-        View old = tabs[index];
-        if (old != null && old.getParent() == content) content.removeView(old);
-        tabs[index] = null;
-        if (current == index) go(index);
+        if (index == SETTINGS) {
+            settingsView = null;
+            if (current == SETTINGS) {
+                content.removeAllViews();
+                showSettings();
+            }
+        } else {
+            exploreView = null;
+            explore = null;
+            if (current == EXPLORE) {
+                content.removeAllViews();
+                showExplore(false);
+            }
+        }
     }
 
     boolean onBack() {
-        if (current == EXPLORE && explore != null && explore.onBack()) return true;
-        if (current != HOME) {
-            go(HOME);
+        if (current == SETTINGS) {
+            showExplore(true);
             return true;
         }
-        return false;
+        return current == EXPLORE && explore != null && explore.onBack();
     }
 
     private final Host host = new Host() {
@@ -267,32 +193,31 @@ final class Shell {
 
         @Override
         public void openSearch() {
-            go(EXPLORE);
+            showExplore(true);
             if (explore != null) explore.showSearch();
         }
 
         @Override
         public void openTrail(String trail) {
-            go(EXPLORE);
+            showExplore(true);
             if (explore != null) explore.showTrail(trail);
         }
 
         @Override
         public void openPandal(Data.Pandal pandal) {
-            go(EXPLORE);
+            showExplore(true);
             if (explore != null) explore.showDetail(pandal, false);
         }
 
         @Override
         public void openRandom() {
-            go(EXPLORE);
+            showExplore(true);
             if (explore != null) explore.showRandom();
         }
 
         @Override
         public void refreshTrips() {
-            trips = null;
-            invalidate(TRIPS);
+            // Visited state is read live by the Visited filter; nothing to refresh.
         }
     };
 }

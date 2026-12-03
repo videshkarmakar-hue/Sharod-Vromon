@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 199
+    .line 198
     iput-object p1, p0, Lcom/example/ui/m3/SettingsScreen$7;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,11 +46,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 202
+    .line 201
     iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$7;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     # invokes: Lcom/example/ui/m3/SettingsScreen;->prefs()Landroid/content/SharedPreferences;
-    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$200(Lcom/example/ui/m3/SettingsScreen;)Landroid/content/SharedPreferences;
+    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$300(Lcom/example/ui/m3/SettingsScreen;)Landroid/content/SharedPreferences;
 
     move-result-object p1
 
@@ -58,33 +58,23 @@
 
     move-result-object p1
 
-    .line 203
-    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->showImages()Z
+    .line 202
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->haptics()Z
 
     move-result v0
 
-    .line 202
+    .line 201
     xor-int/lit8 v0, v0, 0x1
 
-    const-string v1, "show_images"
+    const-string v1, "haptics"
 
     invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
 
-    .line 203
+    .line 202
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 204
-    iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$7;->this$0:Lcom/example/ui/m3/SettingsScreen;
-
-    # getter for: Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
-    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$000(Lcom/example/ui/m3/SettingsScreen;)Landroid/app/Activity;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/app/Activity;->recreate()V
-
-    .line 205
+    .line 203
     return-void
 .end method

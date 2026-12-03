@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/example/ui/m3/SettingsScreen;->feedback()Landroid/view/View;
+    value = Lcom/example/ui/m3/SettingsScreen;->appearance()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 189
+    .line 183
     iput-object p1, p0, Lcom/example/ui/m3/SettingsScreen$6;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,11 +46,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 192
+    .line 186
     iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$6;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     # invokes: Lcom/example/ui/m3/SettingsScreen;->prefs()Landroid/content/SharedPreferences;
-    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$200(Lcom/example/ui/m3/SettingsScreen;)Landroid/content/SharedPreferences;
+    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$300(Lcom/example/ui/m3/SettingsScreen;)Landroid/content/SharedPreferences;
 
     move-result-object p1
 
@@ -58,23 +58,33 @@
 
     move-result-object p1
 
-    .line 193
-    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->haptics()Z
+    .line 187
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->reduceMotion()Z
 
     move-result v0
 
-    .line 192
+    .line 186
     xor-int/lit8 v0, v0, 0x1
 
-    const-string v1, "haptics"
+    const-string v1, "reduce_motion"
 
     invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
 
-    .line 193
+    .line 187
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 194
+    .line 188
+    iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$6;->this$0:Lcom/example/ui/m3/SettingsScreen;
+
+    # getter for: Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
+    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$100(Lcom/example/ui/m3/SettingsScreen;)Landroid/app/Activity;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/app/Activity;->recreate()V
+
+    .line 189
     return-void
 .end method

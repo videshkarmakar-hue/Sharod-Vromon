@@ -3,12 +3,12 @@
 .source "ExploreScreen.java"
 
 # interfaces
-.implements Landroid/text/TextWatcher;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/example/ui/m3/ExploreScreen;->showSearch()V
+    value = Lcom/example/ui/m3/ExploreScreen;->buildFilters()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,11 +20,11 @@
 # instance fields
 .field final synthetic this$0:Lcom/example/ui/m3/ExploreScreen;
 
-.field final synthetic val$results:Landroid/widget/LinearLayout;
+.field final synthetic val$key:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Lcom/example/ui/m3/ExploreScreen;Landroid/widget/LinearLayout;)V
+.method constructor <init>(Lcom/example/ui/m3/ExploreScreen;Ljava/lang/String;)V
     .registers 3
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -43,8 +43,8 @@
         }
     .end annotation
 
-    .line 255
-    iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$4;->val$results:Landroid/widget/LinearLayout;
+    .line 196
+    iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$4;->val$key:Ljava/lang/String;
 
     iput-object p1, p0, Lcom/example/ui/m3/ExploreScreen$4;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
@@ -55,68 +55,43 @@
 
 
 # virtual methods
-.method public afterTextChanged(Landroid/text/Editable;)V
-    .registers 5
+.method public onClick(Landroid/view/View;)V
+    .registers 3
 
-    .line 264
-    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$4;->val$results:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
-
-    .line 265
-    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-static {p1}, Lcom/example/ui/m3/Data;->search(Ljava/lang/String;)Ljava/util/List;
-
-    move-result-object p1
-
-    .line 266
-    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
+    .line 199
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->haptics()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1d
+    if-eqz v0, :cond_a
 
-    .line 267
+    .line 200
+    const/4 v0, 0x1
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->performHapticFeedback(I)Z
+
+    .line 203
+    :cond_a
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$4;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
-    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$4;->val$results:Landroid/widget/LinearLayout;
+    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$4;->val$key:Ljava/lang/String;
 
-    const-string v1, "No matches. Try another name or zone."
+    # setter for: Lcom/example/ui/m3/ExploreScreen;->trail:Ljava/lang/String;
+    invoke-static {p1, v0}, Lcom/example/ui/m3/ExploreScreen;->access$102(Lcom/example/ui/m3/ExploreScreen;Ljava/lang/String;)Ljava/lang/String;
 
-    # invokes: Lcom/example/ui/m3/ExploreScreen;->empty(Landroid/widget/LinearLayout;Ljava/lang/String;)V
-    invoke-static {p1, v0, v1}, Lcom/example/ui/m3/ExploreScreen;->access$200(Lcom/example/ui/m3/ExploreScreen;Landroid/widget/LinearLayout;Ljava/lang/String;)V
+    .line 204
+    iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$4;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
-    goto :goto_26
+    # invokes: Lcom/example/ui/m3/ExploreScreen;->paintFilters()V
+    invoke-static {p1}, Lcom/example/ui/m3/ExploreScreen;->access$200(Lcom/example/ui/m3/ExploreScreen;)V
 
-    .line 269
-    :cond_1d
-    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$4;->this$0:Lcom/example/ui/m3/ExploreScreen;
+    .line 205
+    iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$4;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
-    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen$4;->val$results:Landroid/widget/LinearLayout;
+    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$4;->val$key:Ljava/lang/String;
 
-    const/16 v2, 0x28
+    invoke-virtual {p1, v0}, Lcom/example/ui/m3/ExploreScreen;->showList(Ljava/lang/String;)V
 
-    # invokes: Lcom/example/ui/m3/ExploreScreen;->render(Landroid/widget/LinearLayout;Ljava/util/List;I)V
-    invoke-static {v0, v1, p1, v2}, Lcom/example/ui/m3/ExploreScreen;->access$300(Lcom/example/ui/m3/ExploreScreen;Landroid/widget/LinearLayout;Ljava/util/List;I)V
-
-    .line 271
-    :goto_26
-    return-void
-.end method
-
-.method public beforeTextChanged(Ljava/lang/CharSequence;III)V
-    .registers 5
-
-    .line 257
-    return-void
-.end method
-
-.method public onTextChanged(Ljava/lang/CharSequence;III)V
-    .registers 5
-
-    .line 260
+    .line 206
     return-void
 .end method

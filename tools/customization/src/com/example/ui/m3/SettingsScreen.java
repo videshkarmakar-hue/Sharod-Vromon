@@ -39,6 +39,15 @@ final class SettingsScreen {
         scroll.addView(page, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        page.addView(M3.button(activity, t, "Back to pandals", "rf_back", M3.TEXT,
+                        new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+                                host.go(Shell.EXPLORE);
+                            }
+                        }), M3.lp(activity, LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT, 0, 0, 0, Tokens.SPACE_SM));
+
         page.addView(M3.type(activity, "SETTINGS", Tokens.LABEL_SMALL,
                 t.primary, android.graphics.Typeface.BOLD, 0.14f));
         page.addView(M3.display(activity, "Make it yours.", t),

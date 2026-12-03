@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/example/ui/m3/ExploreScreen;->buildFilters()V
+    value = Lcom/example/ui/m3/ExploreScreen;->build()Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,32 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lcom/example/ui/m3/ExploreScreen;
 
-.field final synthetic val$key:Ljava/lang/String;
-
 
 # direct methods
-.method constructor <init>(Lcom/example/ui/m3/ExploreScreen;Ljava/lang/String;)V
-    .registers 3
+.method constructor <init>(Lcom/example/ui/m3/ExploreScreen;)V
+    .registers 2
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x1010
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    .line 175
-    iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$3;->val$key:Ljava/lang/String;
-
+    .line 112
     iput-object p1, p0, Lcom/example/ui/m3/ExploreScreen$3;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -58,40 +46,18 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 178
-    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->haptics()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_a
-
-    .line 179
-    const/4 v0, 0x1
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->performHapticFeedback(I)Z
-
-    .line 182
-    :cond_a
+    .line 115
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$3;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
-    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$3;->val$key:Ljava/lang/String;
+    # getter for: Lcom/example/ui/m3/ExploreScreen;->host:Lcom/example/ui/m3/Shell$Host;
+    invoke-static {p1}, Lcom/example/ui/m3/ExploreScreen;->access$000(Lcom/example/ui/m3/ExploreScreen;)Lcom/example/ui/m3/Shell$Host;
 
-    # setter for: Lcom/example/ui/m3/ExploreScreen;->trail:Ljava/lang/String;
-    invoke-static {p1, v0}, Lcom/example/ui/m3/ExploreScreen;->access$002(Lcom/example/ui/m3/ExploreScreen;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object p1
 
-    .line 183
-    iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$3;->this$0:Lcom/example/ui/m3/ExploreScreen;
+    const/4 v0, 0x3
 
-    # invokes: Lcom/example/ui/m3/ExploreScreen;->paintFilters()V
-    invoke-static {p1}, Lcom/example/ui/m3/ExploreScreen;->access$100(Lcom/example/ui/m3/ExploreScreen;)V
+    invoke-interface {p1, v0}, Lcom/example/ui/m3/Shell$Host;->go(I)V
 
-    .line 184
-    iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$3;->this$0:Lcom/example/ui/m3/ExploreScreen;
-
-    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$3;->val$key:Ljava/lang/String;
-
-    invoke-virtual {p1, v0}, Lcom/example/ui/m3/ExploreScreen;->showList(Ljava/lang/String;)V
-
-    .line 185
+    .line 116
     return-void
 .end method

@@ -3,7 +3,7 @@
 .source "ExploreScreen.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/text/TextWatcher;
 
 
 # annotations
@@ -20,11 +20,11 @@
 # instance fields
 .field final synthetic this$0:Lcom/example/ui/m3/ExploreScreen;
 
-.field final synthetic val$input:Landroid/widget/EditText;
+.field final synthetic val$results:Landroid/widget/LinearLayout;
 
 
 # direct methods
-.method constructor <init>(Lcom/example/ui/m3/ExploreScreen;Landroid/widget/EditText;)V
+.method constructor <init>(Lcom/example/ui/m3/ExploreScreen;Landroid/widget/LinearLayout;)V
     .registers 3
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -44,7 +44,7 @@
     .end annotation
 
     .line 276
-    iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$5;->val$input:Landroid/widget/EditText;
+    iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$5;->val$results:Landroid/widget/LinearLayout;
 
     iput-object p1, p0, Lcom/example/ui/m3/ExploreScreen$5;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
@@ -55,48 +55,68 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 4
+.method public afterTextChanged(Landroid/text/Editable;)V
+    .registers 5
 
-    .line 280
-    :try_start_0
+    .line 285
+    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$5;->val$results:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
+
+    .line 286
+    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p1}, Lcom/example/ui/m3/Data;->search(Ljava/lang/String;)Ljava/util/List;
+
+    move-result-object p1
+
+    .line 287
+    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1d
+
+    .line 288
+    iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$5;->this$0:Lcom/example/ui/m3/ExploreScreen;
+
+    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$5;->val$results:Landroid/widget/LinearLayout;
+
+    const-string v1, "No matches. Try another name or zone."
+
+    # invokes: Lcom/example/ui/m3/ExploreScreen;->empty(Landroid/widget/LinearLayout;Ljava/lang/String;)V
+    invoke-static {p1, v0, v1}, Lcom/example/ui/m3/ExploreScreen;->access$300(Lcom/example/ui/m3/ExploreScreen;Landroid/widget/LinearLayout;Ljava/lang/String;)V
+
+    goto :goto_26
+
+    .line 290
+    :cond_1d
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$5;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
-    # getter for: Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-    invoke-static {v0}, Lcom/example/ui/m3/ExploreScreen;->access$400(Lcom/example/ui/m3/ExploreScreen;)Landroid/app/Activity;
+    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen$5;->val$results:Landroid/widget/LinearLayout;
 
-    move-result-object v0
+    const/16 v2, 0x28
 
-    const-string v1, "input_method"
+    # invokes: Lcom/example/ui/m3/ExploreScreen;->render(Landroid/widget/LinearLayout;Ljava/util/List;I)V
+    invoke-static {v0, v1, p1, v2}, Lcom/example/ui/m3/ExploreScreen;->access$400(Lcom/example/ui/m3/ExploreScreen;Landroid/widget/LinearLayout;Ljava/util/List;I)V
+
+    .line 292
+    :goto_26
+    return-void
+.end method
+
+.method public beforeTextChanged(Ljava/lang/CharSequence;III)V
+    .registers 5
+
+    .line 278
+    return-void
+.end method
+
+.method public onTextChanged(Ljava/lang/CharSequence;III)V
+    .registers 5
 
     .line 281
-    invoke-virtual {v0, v1}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/inputmethod/InputMethodManager;
-
-    .line 282
-    if-eqz v0, :cond_18
-
-    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen$5;->val$input:Landroid/widget/EditText;
-
-    const/4 v2, 0x1
-
-    invoke-virtual {v0, v1, v2}, Landroid/view/inputmethod/InputMethodManager;->showSoftInput(Landroid/view/View;I)Z
-    :try_end_16
-    .catchall {:try_start_0 .. :try_end_16} :catchall_17
-
-    goto :goto_18
-
-    .line 283
-    :catchall_17
-    move-exception v0
-
-    :cond_18
-    :goto_18
-    nop
-
-    .line 284
     return-void
 .end method

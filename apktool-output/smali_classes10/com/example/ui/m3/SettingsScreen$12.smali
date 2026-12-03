@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 261
+    .line 259
     iput-object p1, p0, Lcom/example/ui/m3/SettingsScreen$12;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -44,18 +44,18 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 2
+    .registers 4
 
-    .line 264
+    .line 262
     iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$12;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
-    # getter for: Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
-    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$000(Lcom/example/ui/m3/SettingsScreen;)Landroid/app/Activity;
+    const-string v0, "About Sharod Vromon"
 
-    move-result-object p1
+    const-string v1, "An independent field guide to the Durga Puja pandals of Kolkata, with curated trails, metro and local-train notes, and must-visit picks for the season."
 
-    invoke-static {p1}, Lcom/example/ui/m3/CreditsSheet;->show(Landroid/app/Activity;)V
+    # invokes: Lcom/example/ui/m3/SettingsScreen;->message(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {p1, v0, v1}, Lcom/example/ui/m3/SettingsScreen;->access$400(Lcom/example/ui/m3/SettingsScreen;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 265
+    .line 266
     return-void
 .end method

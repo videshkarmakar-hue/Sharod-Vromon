@@ -3,7 +3,7 @@
 .source "SettingsScreen.java"
 
 # interfaces
-.implements Landroid/widget/SeekBar$OnSeekBarChangeListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -20,20 +20,32 @@
 # instance fields
 .field final synthetic this$0:Lcom/example/ui/m3/SettingsScreen;
 
+.field final synthetic val$value:I
+
 
 # direct methods
-.method constructor <init>(Lcom/example/ui/m3/SettingsScreen;)V
-    .registers 2
+.method constructor <init>(Lcom/example/ui/m3/SettingsScreen;I)V
+    .registers 3
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010
+            0x8010,
+            0x1010
         }
         names = {
+            null,
             null
         }
     .end annotation
 
-    .line 157
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 151
+    iput p2, p0, Lcom/example/ui/m3/SettingsScreen$4;->val$value:I
+
     iput-object p1, p0, Lcom/example/ui/m3/SettingsScreen$4;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,59 +55,41 @@
 
 
 # virtual methods
-.method public onProgressChanged(Landroid/widget/SeekBar;IZ)V
+.method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 159
-    return-void
-.end method
-
-.method public onStartTrackingTouch(Landroid/widget/SeekBar;)V
-    .registers 2
-
-    .line 162
-    return-void
-.end method
-
-.method public onStopTrackingTouch(Landroid/widget/SeekBar;)V
-    .registers 4
-
-    .line 166
-    iget-object v0, p0, Lcom/example/ui/m3/SettingsScreen$4;->this$0:Lcom/example/ui/m3/SettingsScreen;
+    .line 154
+    iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$4;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     # invokes: Lcom/example/ui/m3/SettingsScreen;->prefs()Landroid/content/SharedPreferences;
-    invoke-static {v0}, Lcom/example/ui/m3/SettingsScreen;->access$200(Lcom/example/ui/m3/SettingsScreen;)Landroid/content/SharedPreferences;
+    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$300(Lcom/example/ui/m3/SettingsScreen;)Landroid/content/SharedPreferences;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-virtual {p1}, Landroid/widget/SeekBar;->getProgress()I
+    const-string v0, "corner_radius"
 
-    move-result p1
+    iget v1, p0, Lcom/example/ui/m3/SettingsScreen$4;->val$value:I
 
-    add-int/lit8 p1, p1, 0x50
-
-    const-string v1, "font_scale"
-
-    invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 167
+    .line 155
     iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$4;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     # getter for: Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
-    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$000(Lcom/example/ui/m3/SettingsScreen;)Landroid/app/Activity;
+    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$100(Lcom/example/ui/m3/SettingsScreen;)Landroid/app/Activity;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/app/Activity;->recreate()V
 
-    .line 168
+    .line 156
     return-void
 .end method

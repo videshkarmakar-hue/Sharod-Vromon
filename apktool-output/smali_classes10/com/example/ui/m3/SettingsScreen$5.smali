@@ -3,7 +3,7 @@
 .source "SettingsScreen.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/widget/SeekBar$OnSeekBarChangeListener;
 
 
 # annotations
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 174
+    .line 166
     iput-object p1, p0, Lcom/example/ui/m3/SettingsScreen$5;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,48 +43,59 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public onProgressChanged(Landroid/widget/SeekBar;IZ)V
     .registers 4
 
-    .line 177
-    iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$5;->this$0:Lcom/example/ui/m3/SettingsScreen;
+    .line 168
+    return-void
+.end method
+
+.method public onStartTrackingTouch(Landroid/widget/SeekBar;)V
+    .registers 2
+
+    .line 171
+    return-void
+.end method
+
+.method public onStopTrackingTouch(Landroid/widget/SeekBar;)V
+    .registers 4
+
+    .line 175
+    iget-object v0, p0, Lcom/example/ui/m3/SettingsScreen$5;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     # invokes: Lcom/example/ui/m3/SettingsScreen;->prefs()Landroid/content/SharedPreferences;
-    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$200(Lcom/example/ui/m3/SettingsScreen;)Landroid/content/SharedPreferences;
+    invoke-static {v0}, Lcom/example/ui/m3/SettingsScreen;->access$300(Lcom/example/ui/m3/SettingsScreen;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-virtual {p1}, Landroid/widget/SeekBar;->getProgress()I
+
+    move-result p1
+
+    add-int/lit8 p1, p1, 0x50
+
+    const-string v1, "font_scale"
+
+    invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
 
-    invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object p1
-
-    .line 178
-    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->reduceMotion()Z
-
-    move-result v0
-
-    .line 177
-    xor-int/lit8 v0, v0, 0x1
-
-    const-string v1, "reduce_motion"
-
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object p1
-
-    .line 178
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 179
+    .line 176
     iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$5;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     # getter for: Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
-    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$000(Lcom/example/ui/m3/SettingsScreen;)Landroid/app/Activity;
+    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$100(Lcom/example/ui/m3/SettingsScreen;)Landroid/app/Activity;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/app/Activity;->recreate()V
 
-    .line 180
+    .line 177
     return-void
 .end method

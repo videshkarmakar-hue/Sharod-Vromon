@@ -20,32 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lcom/example/ui/m3/SettingsScreen;
 
-.field final synthetic val$value:I
-
 
 # direct methods
-.method constructor <init>(Lcom/example/ui/m3/SettingsScreen;I)V
-    .registers 3
+.method constructor <init>(Lcom/example/ui/m3/SettingsScreen;)V
+    .registers 2
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x1010
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    .line 142
-    iput p2, p0, Lcom/example/ui/m3/SettingsScreen$3;->val$value:I
-
+    .line 126
     iput-object p1, p0, Lcom/example/ui/m3/SettingsScreen$3;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -58,11 +46,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 145
+    .line 129
     iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$3;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     # invokes: Lcom/example/ui/m3/SettingsScreen;->prefs()Landroid/content/SharedPreferences;
-    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$200(Lcom/example/ui/m3/SettingsScreen;)Landroid/content/SharedPreferences;
+    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$300(Lcom/example/ui/m3/SettingsScreen;)Landroid/content/SharedPreferences;
 
     move-result-object p1
 
@@ -70,26 +58,35 @@
 
     move-result-object p1
 
-    const-string v0, "corner_radius"
+    iget-object v0, p0, Lcom/example/ui/m3/SettingsScreen$3;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
-    iget v1, p0, Lcom/example/ui/m3/SettingsScreen$3;->val$value:I
+    # getter for: Lcom/example/ui/m3/SettingsScreen;->t:Lcom/example/ui/m3/Tokens;
+    invoke-static {v0}, Lcom/example/ui/m3/SettingsScreen;->access$200(Lcom/example/ui/m3/SettingsScreen;)Lcom/example/ui/m3/Tokens;
 
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+
+    iget-boolean v0, v0, Lcom/example/ui/m3/Tokens;->dark:Z
+
+    xor-int/lit8 v0, v0, 0x1
+
+    const-string v1, "dark_mode"
+
+    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 146
+    .line 130
     iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$3;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     # getter for: Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
-    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$000(Lcom/example/ui/m3/SettingsScreen;)Landroid/app/Activity;
+    invoke-static {p1}, Lcom/example/ui/m3/SettingsScreen;->access$100(Lcom/example/ui/m3/SettingsScreen;)Landroid/app/Activity;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/app/Activity;->recreate()V
 
-    .line 147
+    .line 131
     return-void
 .end method

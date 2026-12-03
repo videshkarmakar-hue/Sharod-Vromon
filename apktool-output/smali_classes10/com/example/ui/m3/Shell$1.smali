@@ -3,7 +3,7 @@
 .source "Shell.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/view/View$OnApplyWindowInsetsListener;
 
 
 # annotations
@@ -20,32 +20,20 @@
 # instance fields
 .field final synthetic this$0:Lcom/example/ui/m3/Shell;
 
-.field final synthetic val$index:I
-
 
 # direct methods
-.method constructor <init>(Lcom/example/ui/m3/Shell;I)V
-    .registers 3
+.method constructor <init>(Lcom/example/ui/m3/Shell;)V
+    .registers 2
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x1010
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    .line 127
-    iput p2, p0, Lcom/example/ui/m3/Shell$1;->val$index:I
-
+    .line 64
     iput-object p1, p0, Lcom/example/ui/m3/Shell$1;->this$0:Lcom/example/ui/m3/Shell;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -55,29 +43,34 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 3
+.method public onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
+    .registers 6
 
-    .line 130
-    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->haptics()Z
+    .line 68
+    invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetTop()I
 
     move-result v0
 
-    if-eqz v0, :cond_a
+    .line 69
+    invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetBottom()I
 
-    .line 131
-    const/4 v0, 0x1
+    move-result v1
 
-    invoke-virtual {p1, v0}, Landroid/view/View;->performHapticFeedback(I)Z
+    .line 70
+    const/4 v2, 0x0
 
-    .line 133
-    :cond_a
+    invoke-virtual {p1, v2, v0, v2, v2}, Landroid/view/View;->setPadding(IIII)V
+
+    .line 71
     iget-object p1, p0, Lcom/example/ui/m3/Shell$1;->this$0:Lcom/example/ui/m3/Shell;
 
-    iget v0, p0, Lcom/example/ui/m3/Shell$1;->val$index:I
+    # getter for: Lcom/example/ui/m3/Shell;->content:Landroid/widget/FrameLayout;
+    invoke-static {p1}, Lcom/example/ui/m3/Shell;->access$000(Lcom/example/ui/m3/Shell;)Landroid/widget/FrameLayout;
 
-    invoke-virtual {p1, v0}, Lcom/example/ui/m3/Shell;->go(I)V
+    move-result-object p1
 
-    .line 134
-    return-void
+    invoke-virtual {p1, v2, v2, v2, v1}, Landroid/widget/FrameLayout;->setPadding(IIII)V
+
+    .line 72
+    return-object p2
 .end method

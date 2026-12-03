@@ -3,12 +3,12 @@
 .source "ExploreScreen.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/example/ui/m3/ExploreScreen;->showDetail(Lcom/example/ui/m3/Data$Pandal;Z)V
+    value = Lcom/example/ui/m3/ExploreScreen;->showSearch()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,11 +20,11 @@
 # instance fields
 .field final synthetic this$0:Lcom/example/ui/m3/ExploreScreen;
 
-.field final synthetic val$pandal:Lcom/example/ui/m3/Data$Pandal;
+.field final synthetic val$input:Landroid/widget/EditText;
 
 
 # direct methods
-.method constructor <init>(Lcom/example/ui/m3/ExploreScreen;Lcom/example/ui/m3/Data$Pandal;)V
+.method constructor <init>(Lcom/example/ui/m3/ExploreScreen;Landroid/widget/EditText;)V
     .registers 3
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -43,8 +43,8 @@
         }
     .end annotation
 
-    .line 379
-    iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$6;->val$pandal:Lcom/example/ui/m3/Data$Pandal;
+    .line 297
+    iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$6;->val$input:Landroid/widget/EditText;
 
     iput-object p1, p0, Lcom/example/ui/m3/ExploreScreen$6;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
@@ -55,19 +55,48 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 3
+.method public run()V
+    .registers 4
 
-    .line 382
-    iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$6;->this$0:Lcom/example/ui/m3/ExploreScreen;
+    .line 301
+    :try_start_0
+    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$6;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
-    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$6;->val$pandal:Lcom/example/ui/m3/Data$Pandal;
+    # getter for: Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    invoke-static {v0}, Lcom/example/ui/m3/ExploreScreen;->access$500(Lcom/example/ui/m3/ExploreScreen;)Landroid/app/Activity;
 
-    iget-object v0, v0, Lcom/example/ui/m3/Data$Pandal;->mapQuery:Ljava/lang/String;
+    move-result-object v0
 
-    # invokes: Lcom/example/ui/m3/ExploreScreen;->openMaps(Ljava/lang/String;)V
-    invoke-static {p1, v0}, Lcom/example/ui/m3/ExploreScreen;->access$500(Lcom/example/ui/m3/ExploreScreen;Ljava/lang/String;)V
+    const-string v1, "input_method"
 
-    .line 383
+    .line 302
+    invoke-virtual {v0, v1}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/inputmethod/InputMethodManager;
+
+    .line 303
+    if-eqz v0, :cond_18
+
+    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen$6;->val$input:Landroid/widget/EditText;
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, v1, v2}, Landroid/view/inputmethod/InputMethodManager;->showSoftInput(Landroid/view/View;I)Z
+    :try_end_16
+    .catchall {:try_start_0 .. :try_end_16} :catchall_17
+
+    goto :goto_18
+
+    .line 304
+    :catchall_17
+    move-exception v0
+
+    :cond_18
+    :goto_18
+    nop
+
+    .line 305
     return-void
 .end method

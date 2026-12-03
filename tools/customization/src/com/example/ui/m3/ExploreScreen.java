@@ -41,6 +41,7 @@ final class ExploreScreen {
             {"Bonedi Bari", "BONEDI_BARI", "rf_layers"},
             {"Metro", "METRO_ROUTES", "rf_train"},
             {"Train", "TRAIN_ROUTES", "rf_train"},
+            {"Visited", "VISITED", "rf_check"},
             {"Toilets", "TOILETS", "m3_toilet"}
     };
 
@@ -99,6 +100,26 @@ final class ExploreScreen {
         M3.press(search);
         top.addView(search, new LinearLayout.LayoutParams(
                 M3.dp(activity, 44), M3.dp(activity, 44)));
+
+        FrameLayout gear = new FrameLayout(activity);
+        gear.setBackground(M3.round(t.surfaceContainerHigh, activity, Tokens.SHAPE_PILL));
+        gear.setContentDescription("Settings");
+        ImageView gearIcon = M3.icon(activity, "rf_settings", 20f, t.onSurfaceVariant);
+        FrameLayout.LayoutParams gip = new FrameLayout.LayoutParams(
+                M3.dp(activity, 20), M3.dp(activity, 20));
+        gip.gravity = Gravity.CENTER;
+        gear.addView(gearIcon, gip);
+        gear.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                host.go(Shell.SETTINGS);
+            }
+        });
+        M3.press(gear);
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(
+                M3.dp(activity, 44), M3.dp(activity, 44));
+        gp.leftMargin = M3.dp(activity, Tokens.SPACE_SM);
+        top.addView(gear, gp);
         page.addView(top);
 
         LinearLayout labelRow = M3.row(activity);
@@ -129,7 +150,7 @@ final class ExploreScreen {
                 M3.dp(activity, 56), M3.dp(activity, 56));
         fp.gravity = Gravity.BOTTOM | Gravity.RIGHT;
         fp.rightMargin = M3.dp(activity, 4);
-        fp.bottomMargin = M3.dp(activity, 116);
+        fp.bottomMargin = M3.dp(activity, Tokens.SPACE_XL);
         root.addView(fab, fp);
 
         showList(null);
@@ -440,6 +461,9 @@ final class ExploreScreen {
         } else if ("TOILETS".equals(key)) {
             list = new ArrayList<Data.Pandal>();
             for (Data.Pandal p : allPandals()) if (p.toilet.length() > 0) list.add(p);
+        } else if ("VISITED".equals(key)) {
+            list = new ArrayList<Data.Pandal>();
+            for (Data.Pandal p : allPandals()) if (Visits.is(activity, p.id)) list.add(p);
         } else if ("ROUTES".equals(key)) {
             showRoutes(false, false);
             return;
@@ -465,7 +489,9 @@ final class ExploreScreen {
                         LinearLayout.LayoutParams.WRAP_CONTENT, 2, 0, 0, Tokens.SPACE_MD));
 
         if (list.isEmpty()) {
-            empty(col, "No pandals in this trail yet. Try another filter.");
+            empty(col, "VISITED".equals(key)
+                    ? "No visits yet. Open a pandal and tap Mark as visited."
+                    : "No pandals in this trail yet. Try another filter.");
         } else {
             Map<String, List<Data.Pandal>> groups = new LinkedHashMap<String, List<Data.Pandal>>();
             for (Data.Pandal p : list) {

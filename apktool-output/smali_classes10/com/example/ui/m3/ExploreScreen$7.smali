@@ -20,26 +20,18 @@
 # instance fields
 .field final synthetic this$0:Lcom/example/ui/m3/ExploreScreen;
 
-.field final synthetic val$fromList:Z
-
 .field final synthetic val$pandal:Lcom/example/ui/m3/Data$Pandal;
-
-.field final synthetic val$visited:Z
 
 
 # direct methods
-.method constructor <init>(Lcom/example/ui/m3/ExploreScreen;Lcom/example/ui/m3/Data$Pandal;ZZ)V
-    .registers 5
+.method constructor <init>(Lcom/example/ui/m3/ExploreScreen;Lcom/example/ui/m3/Data$Pandal;)V
+    .registers 3
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
-            0x1010,
-            0x1010,
             0x1010
         }
         names = {
-            null,
-            null,
             null,
             null
         }
@@ -51,12 +43,8 @@
         }
     .end annotation
 
-    .line 392
+    .line 400
     iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$pandal:Lcom/example/ui/m3/Data$Pandal;
-
-    iput-boolean p3, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$visited:Z
-
-    iput-boolean p4, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$fromList:Z
 
     iput-object p1, p0, Lcom/example/ui/m3/ExploreScreen$7;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
@@ -68,76 +56,18 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 4
+    .registers 3
 
-    .line 395
-    iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$7;->this$0:Lcom/example/ui/m3/ExploreScreen;
-
-    # getter for: Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-    invoke-static {p1}, Lcom/example/ui/m3/ExploreScreen;->access$400(Lcom/example/ui/m3/ExploreScreen;)Landroid/app/Activity;
-
-    move-result-object p1
-
-    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$pandal:Lcom/example/ui/m3/Data$Pandal;
-
-    iget-object v0, v0, Lcom/example/ui/m3/Data$Pandal;->id:Ljava/lang/String;
-
-    iget-boolean v1, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$visited:Z
-
-    xor-int/lit8 v1, v1, 0x1
-
-    invoke-static {p1, v0, v1}, Lcom/example/ui/m3/Visits;->set(Landroid/content/Context;Ljava/lang/String;Z)V
-
-    .line 396
-    iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$7;->this$0:Lcom/example/ui/m3/ExploreScreen;
-
-    # getter for: Lcom/example/ui/m3/ExploreScreen;->host:Lcom/example/ui/m3/Shell$Host;
-    invoke-static {p1}, Lcom/example/ui/m3/ExploreScreen;->access$600(Lcom/example/ui/m3/ExploreScreen;)Lcom/example/ui/m3/Shell$Host;
-
-    move-result-object p1
-
-    invoke-interface {p1}, Lcom/example/ui/m3/Shell$Host;->refreshTrips()V
-
-    .line 397
+    .line 403
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$7;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$pandal:Lcom/example/ui/m3/Data$Pandal;
 
-    iget-boolean v1, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$fromList:Z
+    iget-object v0, v0, Lcom/example/ui/m3/Data$Pandal;->mapQuery:Ljava/lang/String;
 
-    invoke-virtual {p1, v0, v1}, Lcom/example/ui/m3/ExploreScreen;->showDetail(Lcom/example/ui/m3/Data$Pandal;Z)V
+    # invokes: Lcom/example/ui/m3/ExploreScreen;->openMaps(Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lcom/example/ui/m3/ExploreScreen;->access$600(Lcom/example/ui/m3/ExploreScreen;Ljava/lang/String;)V
 
-    .line 398
-    iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$7;->this$0:Lcom/example/ui/m3/ExploreScreen;
-
-    # getter for: Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-    invoke-static {p1}, Lcom/example/ui/m3/ExploreScreen;->access$400(Lcom/example/ui/m3/ExploreScreen;)Landroid/app/Activity;
-
-    move-result-object p1
-
-    .line 399
-    iget-boolean v0, p0, Lcom/example/ui/m3/ExploreScreen$7;->val$visited:Z
-
-    if-eqz v0, :cond_30
-
-    const-string v0, "Removed from visited"
-
-    goto :goto_32
-
-    :cond_30
-    const-string v0, "Marked as visited"
-
-    .line 398
-    :goto_32
-    const/4 v1, 0x0
-
-    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    .line 400
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 401
+    .line 404
     return-void
 .end method
