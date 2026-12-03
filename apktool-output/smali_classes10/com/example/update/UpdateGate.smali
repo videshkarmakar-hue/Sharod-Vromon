@@ -202,7 +202,7 @@
 .method private static canInstall(Landroid/app/Activity;)Z
     .registers 4
 
-    .line 550
+    .line 555
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
@@ -211,10 +211,10 @@
 
     if-ge v0, v1, :cond_8
 
-    .line 551
+    .line 556
     return v2
 
-    .line 554
+    .line 559
     :cond_8
     :try_start_8
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
@@ -229,11 +229,11 @@
 
     return p0
 
-    .line 555
+    .line 560
     :catchall_11
     move-exception p0
 
-    .line 556
+    .line 561
     return v2
 .end method
 
@@ -385,7 +385,7 @@
         }
     .end annotation
 
-    .line 438
+    .line 443
     new-instance v0, Ljava/net/URL;
 
     invoke-direct {v0, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
@@ -396,68 +396,68 @@
 
     check-cast p0, Ljava/net/HttpURLConnection;
 
-    .line 439
+    .line 444
     const/16 v0, 0x3a98
 
     invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 440
+    .line 445
     const v0, 0xea60
 
     invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 441
+    .line 446
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 
-    .line 442
+    .line 447
     const-string v0, "User-Agent"
 
     const-string v1, "Sharod-Vromon-Updater"
 
     invoke-virtual {p0, v0, v1}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 444
+    .line 449
     :try_start_21
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v0
 
-    .line 445
+    .line 450
     const/16 v1, 0xc8
 
     if-ne v0, v1, :cond_84
 
-    .line 448
+    .line 453
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getContentLengthLong()J
 
     move-result-wide v0
 
-    .line 449
+    .line 454
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v2
 
-    .line 450
+    .line 455
     new-instance v3, Ljava/io/FileOutputStream;
 
     invoke-direct {v3, p1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
     :try_end_36
     .catchall {:try_start_21 .. :try_end_36} :catchall_a3
 
-    .line 452
+    .line 457
     const/16 p1, 0x4000
 
     :try_start_38
     new-array p1, p1, [B
 
-    .line 453
+    .line 458
     const-wide/16 v4, 0x0
 
     move-wide v6, v4
 
-    .line 455
+    .line 460
     :goto_3d
     invoke-virtual {v2, p1}, Ljava/io/InputStream;->read([B)I
 
@@ -467,22 +467,22 @@
 
     if-eq v8, v9, :cond_65
 
-    .line 456
+    .line 461
     const/4 v10, 0x0
 
     invoke-virtual {v3, p1, v10, v8}, Ljava/io/FileOutputStream;->write([BII)V
 
-    .line 457
+    .line 462
     int-to-long v10, v8
 
     add-long/2addr v6, v10
 
-    .line 458
+    .line 463
     cmp-long v8, v0, v4
 
     if-lez v8, :cond_59
 
-    .line 459
+    .line 464
     const-wide/16 v8, 0x64
 
     mul-long v10, v6, v8
@@ -497,11 +497,11 @@
 
     goto :goto_5a
 
-    .line 460
+    .line 465
     :cond_59
     nop
 
-    .line 461
+    .line 466
     :goto_5a
     sget-object v8, Lcom/example/update/UpdateGate;->MAIN:Landroid/os/Handler;
 
@@ -511,30 +511,30 @@
 
     invoke-virtual {v8, v10}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 471
+    .line 476
     goto :goto_3d
 
-    .line 472
+    .line 477
     :cond_65
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->flush()V
     :try_end_68
     .catchall {:try_start_38 .. :try_end_68} :catchall_78
 
-    .line 475
+    .line 480
     :try_start_68
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
     :try_end_6b
     .catch Ljava/io/IOException; {:try_start_68 .. :try_end_6b} :catch_6c
     .catchall {:try_start_68 .. :try_end_6b} :catchall_a3
 
-    .line 478
+    .line 483
     goto :goto_6d
 
-    .line 476
+    .line 481
     :catch_6c
     move-exception p1
 
-    .line 480
+    .line 485
     :goto_6d
     :try_start_6d
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
@@ -542,45 +542,45 @@
     .catch Ljava/io/IOException; {:try_start_6d .. :try_end_70} :catch_71
     .catchall {:try_start_6d .. :try_end_70} :catchall_a3
 
-    .line 483
+    .line 488
     goto :goto_73
 
-    .line 481
+    .line 486
     :catch_71
     move-exception p1
 
-    .line 484
+    .line 489
     nop
 
-    .line 486
+    .line 491
     :goto_73
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 487
+    .line 492
     nop
 
-    .line 488
+    .line 493
     return-void
 
-    .line 474
+    .line 479
     :catchall_78
     move-exception p1
 
-    .line 475
+    .line 480
     :try_start_79
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
     :try_end_7c
     .catch Ljava/io/IOException; {:try_start_79 .. :try_end_7c} :catch_7d
     .catchall {:try_start_79 .. :try_end_7c} :catchall_a3
 
-    .line 478
+    .line 483
     goto :goto_7e
 
-    .line 476
+    .line 481
     :catch_7d
     move-exception p2
 
-    .line 480
+    .line 485
     :goto_7e
     :try_start_7e
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
@@ -588,19 +588,19 @@
     .catch Ljava/io/IOException; {:try_start_7e .. :try_end_81} :catch_82
     .catchall {:try_start_7e .. :try_end_81} :catchall_a3
 
-    .line 483
+    .line 488
     goto :goto_83
 
-    .line 481
+    .line 486
     :catch_82
     move-exception p2
 
-    .line 484
+    .line 489
     :goto_83
     :try_start_83
     throw p1
 
-    .line 446
+    .line 451
     :cond_84
     new-instance p1, Ljava/io/IOException;
 
@@ -634,20 +634,20 @@
     :try_end_a3
     .catchall {:try_start_83 .. :try_end_a3} :catchall_a3
 
-    .line 486
+    .line 491
     :catchall_a3
     move-exception p1
 
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 487
+    .line 492
     throw p1
 .end method
 
 .method private static dp(Landroid/content/Context;I)I
     .registers 2
 
-    .line 629
+    .line 634
     int-to-float p1, p1
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -896,7 +896,7 @@
 .method private static install(Landroid/app/Activity;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
     .registers 10
 
-    .line 562
+    .line 567
     const/4 v0, 0x1
 
     :try_start_1
@@ -906,7 +906,7 @@
 
     move-result-object v1
 
-    .line 563
+    .line 568
     const-string v2, "getUriForFile"
 
     const-class v3, Landroid/content/Context;
@@ -923,12 +923,12 @@
 
     move-result-object v1
 
-    .line 565
+    .line 570
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 566
+    .line 571
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
     move-result-object v3
@@ -951,7 +951,7 @@
 
     move-result-object p1
 
-    .line 565
+    .line 570
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
@@ -960,65 +960,65 @@
 
     check-cast p1, Landroid/net/Uri;
 
-    .line 568
+    .line 573
     new-instance v1, Landroid/content/Intent;
 
     const-string v2, "android.intent.action.VIEW"
 
     invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 569
+    .line 574
     const-string v2, "application/vnd.android.package-archive"
 
     invoke-virtual {v1, p1, v2}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 570
+    .line 575
     invoke-virtual {v1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 571
+    .line 576
     const/high16 p1, 0x10000000
 
     invoke-virtual {v1, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 572
+    .line 577
     invoke-virtual {p0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 574
+    .line 579
     invoke-virtual {p3, v0}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 575
+    .line 580
     const-string p0, "INSTALL AGAIN"
 
     invoke-virtual {p3, p0}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 576
+    .line 581
     const-string p0, "Complete the install in the system dialog to continue."
 
     invoke-virtual {p2, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     :try_end_5d
     .catchall {:try_start_1 .. :try_end_5d} :catchall_5e
 
-    .line 583
+    .line 588
     goto :goto_a0
 
-    .line 577
+    .line 582
     :catchall_5e
     move-exception p0
 
-    .line 578
+    .line 583
     invoke-virtual {p3, v0}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 579
+    .line 584
     const-string p1, "RETRY INSTALL"
 
     invoke-virtual {p3, p1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 580
+    .line 585
     invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 581
+    .line 586
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1029,7 +1029,7 @@
 
     move-result-object p1
 
-    .line 582
+    .line 587
     if-eqz p0, :cond_93
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -1074,10 +1074,10 @@
 
     move-result-object p0
 
-    .line 581
+    .line 586
     invoke-virtual {p2, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 584
+    .line 589
     :goto_a0
     return-void
 .end method
@@ -1085,13 +1085,13 @@
 .method private static installedVersionCode(Landroid/content/Context;)J
     .registers 3
 
-    .line 592
+    .line 597
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
 
-    .line 593
+    .line 598
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p0
@@ -1102,7 +1102,7 @@
 
     move-result-object p0
 
-    .line 594
+    .line 599
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1c
@@ -1125,11 +1125,11 @@
     :goto_1b
     return-wide v0
 
-    .line 595
+    .line 600
     :catchall_1c
     move-exception p0
 
-    .line 596
+    .line 601
     const-wide/16 v0, 0x0
 
     return-wide v0
@@ -1138,13 +1138,13 @@
 .method private static installedVersionName(Landroid/content/Context;)Ljava/lang/String;
     .registers 3
 
-    .line 602
+    .line 607
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
 
-    .line 603
+    .line 608
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p0
@@ -1155,7 +1155,7 @@
 
     move-result-object p0
 
-    .line 604
+    .line 609
     iget-object v0, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
 
     if-eqz v0, :cond_1c
@@ -1168,22 +1168,22 @@
 
     if-lez v0, :cond_1c
 
-    .line 605
+    .line 610
     iget-object p0, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
     :try_end_1b
     .catchall {:try_start_0 .. :try_end_1b} :catchall_1d
 
     return-object p0
 
-    .line 609
+    .line 614
     :cond_1c
     goto :goto_1e
 
-    .line 607
+    .line 612
     :catchall_1d
     move-exception p0
 
-    .line 610
+    .line 615
     :goto_1e
     const-string p0, "the current build"
 
@@ -1240,7 +1240,7 @@
 
     move-result p7
 
-    if-eqz p7, :cond_21
+    if-eqz p7, :cond_2a
 
     invoke-virtual {p0}, Ljava/io/File;->length()J
 
@@ -1250,31 +1250,45 @@
 
     cmp-long p7, v0, v2
 
-    if-lez p7, :cond_21
+    if-lez p7, :cond_2a
 
     .line 352
+    invoke-static {p1, p0}, Lcom/example/update/UpdateGate;->validate(Landroid/app/Activity;Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object p7
+
+    .line 353
+    if-nez p7, :cond_27
+
+    .line 354
     invoke-static {p1}, Lcom/example/update/UpdateGate;->canInstall(Landroid/app/Activity;)Z
 
     move-result p5
 
-    if-eqz p5, :cond_1a
-
-    .line 353
-    invoke-static {p1, p0, p2, p3}, Lcom/example/update/UpdateGate;->install(Landroid/app/Activity;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
-
-    goto :goto_2b
+    if-eqz p5, :cond_20
 
     .line 355
-    :cond_1a
+    invoke-static {p1, p0, p2, p3}, Lcom/example/update/UpdateGate;->install(Landroid/app/Activity;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
+
+    goto :goto_26
+
+    .line 357
+    :cond_20
     invoke-static {p1}, Lcom/example/update/UpdateGate;->openInstallPermission(Landroid/app/Activity;)V
 
-    .line 356
+    .line 358
     invoke-static {p1, p4, p0, p2, p3}, Lcom/example/update/UpdateGate;->watchInstallPermission(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
 
-    goto :goto_2b
+    .line 360
+    :goto_26
+    return-void
 
-    .line 359
-    :cond_21
+    .line 363
+    :cond_27
+    invoke-virtual {p0}, Ljava/io/File;->delete()Z
+
+    .line 365
+    :cond_2a
     iget-object v1, p5, Lcom/example/update/UpdateGate$Release;->apkUrl:Ljava/lang/String;
 
     move-object v2, p0
@@ -1289,33 +1303,32 @@
 
     invoke-static/range {v0 .. v5}, Lcom/example/update/UpdateGate;->startDownload(Landroid/app/Activity;Ljava/lang/String;Ljava/io/File;Landroid/widget/ProgressBar;Landroid/widget/TextView;Landroid/widget/Button;)V
 
-    .line 361
-    :goto_2b
+    .line 366
     return-void
 .end method
 
 .method private static makeText(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
     .registers 6
 
-    .line 615
+    .line 620
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 616
+    .line 621
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 617
+    .line 622
     const/4 p0, 0x2
 
     int-to-float p1, p2
 
     invoke-virtual {v0, p0, p1}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 618
+    .line 623
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 619
+    .line 624
     const-string p0, "sans-serif"
 
     invoke-static {p0, p4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -1324,14 +1337,14 @@
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 620
+    .line 625
     return-object v0
 .end method
 
 .method private static openInstallPermission(Landroid/app/Activity;)V
     .registers 4
 
-    .line 540
+    .line 545
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -1339,7 +1352,7 @@
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 541
+    .line 546
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1368,19 +1381,19 @@
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
 
-    .line 542
+    .line 547
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end_28
     .catchall {:try_start_0 .. :try_end_28} :catchall_29
 
-    .line 546
+    .line 551
     goto :goto_2a
 
-    .line 543
+    .line 548
     :catchall_29
     move-exception p0
 
-    .line 547
+    .line 552
     :goto_2a
     return-void
 .end method
@@ -2281,41 +2294,40 @@
 
     invoke-virtual {v4, v0}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-
-    .line 362
+    .line 367
     return-void
 .end method
 
 .method private static startDownload(Landroid/app/Activity;Ljava/lang/String;Ljava/io/File;Landroid/widget/ProgressBar;Landroid/widget/TextView;Landroid/widget/Button;)V
     .registers 16
 
-    .line 367
+    .line 372
     const/4 v0, 0x0
 
     invoke-virtual {p5, v0}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 368
+    .line 373
     const-string v1, "DOWNLOADING"
 
     invoke-virtual {p5, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 369
+    .line 374
     invoke-virtual {p3, v0}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 370
+    .line 375
     const/4 v1, 0x1
 
     invoke-virtual {p3, v1}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
 
-    .line 371
+    .line 376
     invoke-virtual {p4, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 372
+    .line 377
     const-string v0, "Starting download..."
 
     invoke-virtual {p4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 374
+    .line 379
     new-instance v4, Ljava/io/File;
 
     invoke-virtual {p2}, Ljava/io/File;->getParentFile()Ljava/io/File;
@@ -2326,7 +2338,7 @@
 
     invoke-direct {v4, v0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 375
+    .line 380
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v2, Lcom/example/update/UpdateGate$2;
@@ -2349,20 +2361,20 @@
 
     invoke-direct {v0, v2, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 432
+    .line 437
     invoke-virtual {v0, v1}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 433
+    .line 438
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 434
+    .line 439
     return-void
 .end method
 
 .method private static validate(Landroid/app/Activity;Ljava/io/File;)Ljava/lang/String;
     .registers 6
 
-    .line 491
+    .line 496
     invoke-virtual {p1}, Ljava/io/File;->exists()Z
 
     move-result v0
@@ -2381,13 +2393,13 @@
 
     goto :goto_4d
 
-    .line 494
+    .line 499
     :cond_11
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
 
-    .line 495
+    .line 500
     invoke-virtual {p1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object p1
@@ -2398,15 +2410,15 @@
 
     move-result-object p1
 
-    .line 496
+    .line 501
     if-nez p1, :cond_23
 
-    .line 497
+    .line 502
     const-string p0, "The downloaded update file is not a valid APK."
 
     return-object p0
 
-    .line 499
+    .line 504
     :cond_23
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
@@ -2420,12 +2432,12 @@
 
     if-nez v0, :cond_32
 
-    .line 500
+    .line 505
     const-string p0, "The downloaded update belongs to a different app."
 
     return-object p0
 
-    .line 502
+    .line 507
     :cond_32
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -2433,20 +2445,20 @@
 
     if-lt v0, v1, :cond_3d
 
-    .line 503
+    .line 508
     invoke-virtual {p1}, Landroid/content/pm/PackageInfo;->getLongVersionCode()J
 
     move-result-wide v0
 
     goto :goto_40
 
-    .line 504
+    .line 509
     :cond_3d
     iget p1, p1, Landroid/content/pm/PackageInfo;->versionCode:I
 
     int-to-long v0, p1
 
-    .line 505
+    .line 510
     :goto_40
     invoke-static {p0}, Lcom/example/update/UpdateGate;->installedVersionCode(Landroid/content/Context;)J
 
@@ -2456,18 +2468,18 @@
 
     if-gtz p0, :cond_4b
 
-    .line 506
+    .line 511
     const-string p0, "The downloaded build is not newer than the installed app."
 
     return-object p0
 
-    .line 508
+    .line 513
     :cond_4b
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 492
+    .line 497
     :cond_4d
     :goto_4d
     const-string p0, "The downloaded update file is empty."
@@ -2478,7 +2490,7 @@
 .method private static watchInstallPermission(Landroid/app/Activity;Landroid/app/AlertDialog;Ljava/io/File;Landroid/widget/TextView;Landroid/widget/Button;)V
     .registers 13
 
-    .line 514
+    .line 519
     new-instance v7, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -2487,14 +2499,14 @@
 
     invoke-direct {v7, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 515
+    .line 520
     const/4 v0, 0x0
 
     filled-new-array {v0}, [I
 
     move-result-object v6
 
-    .line 516
+    .line 521
     new-instance v0, Lcom/example/update/UpdateGate$4;
 
     move-object v2, p0
@@ -2509,19 +2521,19 @@
 
     invoke-direct/range {v0 .. v7}, Lcom/example/update/UpdateGate$4;-><init>(Landroid/app/AlertDialog;Landroid/app/Activity;Landroid/widget/Button;Landroid/widget/TextView;Ljava/io/File;[ILandroid/os/Handler;)V
 
-    .line 535
+    .line 540
     const-wide/16 p0, 0x320
 
     invoke-virtual {v7, v0, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 536
+    .line 541
     return-void
 .end method
 
 .method private static wrap()Landroid/widget/LinearLayout$LayoutParams;
     .registers 3
 
-    .line 624
+    .line 629
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1

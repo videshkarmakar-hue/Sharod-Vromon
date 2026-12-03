@@ -63,7 +63,7 @@
         }
     .end annotation
 
-    .line 402
+    .line 407
     iput-object p2, p0, Lcom/example/update/UpdateGate$2$1;->val$progress:Landroid/widget/ProgressBar;
 
     iput-object p3, p0, Lcom/example/update/UpdateGate$2$1;->val$failure:Ljava/lang/String;
@@ -88,7 +88,7 @@
 .method public run()V
     .registers 5
 
-    .line 406
+    .line 411
     :try_start_0
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$progress:Landroid/widget/ProgressBar;
 
@@ -96,28 +96,28 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
 
-    .line 407
+    .line 412
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$failure:Ljava/lang/String;
 
     const/4 v1, 0x1
 
     if-nez v0, :cond_41
 
-    .line 408
+    .line 413
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$progress:Landroid/widget/ProgressBar;
 
     const/16 v2, 0x64
 
     invoke-virtual {v0, v2}, Landroid/widget/ProgressBar;->setProgress(I)V
 
-    .line 409
+    .line 414
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$status:Landroid/widget/TextView;
 
     const-string v2, "Download complete."
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 410
+    .line 415
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$activity:Landroid/app/Activity;
 
     # invokes: Lcom/example/update/UpdateGate;->canInstall(Landroid/app/Activity;)Z
@@ -127,7 +127,7 @@
 
     if-eqz v0, :cond_2d
 
-    .line 411
+    .line 416
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$activity:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/example/update/UpdateGate$2$1;->val$target:Ljava/io/File;
@@ -141,20 +141,20 @@
 
     goto :goto_6e
 
-    .line 413
+    .line 418
     :cond_2d
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$action:Landroid/widget/Button;
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 414
+    .line 419
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$action:Landroid/widget/Button;
 
     const-string v1, "ALLOW INSTALLS"
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 415
+    .line 420
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$status:Landroid/widget/TextView;
 
     const-string v1, "Allow installs from this app to finish the update."
@@ -163,7 +163,7 @@
 
     goto :goto_6e
 
-    .line 419
+    .line 424
     :cond_41
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$progress:Landroid/widget/ProgressBar;
 
@@ -171,19 +171,19 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 420
+    .line 425
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$action:Landroid/widget/Button;
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 421
+    .line 426
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$action:Landroid/widget/Button;
 
     const-string v1, "RETRY"
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 422
+    .line 427
     iget-object v0, p0, Lcom/example/update/UpdateGate$2$1;->val$status:Landroid/widget/TextView;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -210,15 +210,15 @@
     :try_end_6e
     .catchall {:try_start_0 .. :try_end_6e} :catchall_6f
 
-    .line 427
+    .line 432
     :goto_6e
     goto :goto_70
 
-    .line 425
+    .line 430
     :catchall_6f
     move-exception v0
 
-    .line 428
+    .line 433
     :goto_70
     return-void
 .end method

@@ -349,15 +349,20 @@ public final class UpdateGate {
 
         action.setOnClickListener(v -> {
             if (apkFile.exists() && apkFile.length() > 0) {
-                if (canInstall(activity)) {
-                    install(activity, apkFile, status, action);
-                } else {
-                    openInstallPermission(activity);
-                    watchInstallPermission(activity, dialog, apkFile, status, action);
+                String cachedError = validate(activity, apkFile);
+                if (cachedError == null) {
+                    if (canInstall(activity)) {
+                        install(activity, apkFile, status, action);
+                    } else {
+                        openInstallPermission(activity);
+                        watchInstallPermission(activity, dialog, apkFile, status, action);
+                    }
+                    return;
                 }
-            } else {
-                startDownload(activity, release.apkUrl, apkFile, progress, status, action);
+                // Stale or invalid cached APK (e.g. older build from previous loop).
+                apkFile.delete();
             }
+            startDownload(activity, release.apkUrl, apkFile, progress, status, action);
         });
     }
 

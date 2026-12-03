@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 461
+    .line 466
     iput p1, p0, Lcom/example/update/UpdateGate$3;->val$percent:I
 
     iput-object p2, p0, Lcom/example/update/UpdateGate$3;->val$progress:Landroid/widget/ProgressBar;
@@ -51,26 +51,26 @@
 .method public run()V
     .registers 4
 
-    .line 464
+    .line 469
     iget v0, p0, Lcom/example/update/UpdateGate$3;->val$percent:I
 
     if-ltz v0, :cond_2b
 
-    .line 465
+    .line 470
     iget-object v0, p0, Lcom/example/update/UpdateGate$3;->val$progress:Landroid/widget/ProgressBar;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
 
-    .line 466
+    .line 471
     iget-object v0, p0, Lcom/example/update/UpdateGate$3;->val$progress:Landroid/widget/ProgressBar;
 
     iget v1, p0, Lcom/example/update/UpdateGate$3;->val$percent:I
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setProgress(I)V
 
-    .line 467
+    .line 472
     iget-object v0, p0, Lcom/example/update/UpdateGate$3;->val$status:Landroid/widget/TextView;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -95,7 +95,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 469
+    .line 474
     :cond_2b
     return-void
 .end method

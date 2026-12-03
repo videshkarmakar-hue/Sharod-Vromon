@@ -42,7 +42,7 @@
         }
     .end annotation
 
-    .line 375
+    .line 380
     iput-object p1, p0, Lcom/example/update/UpdateGate$2;->val$url:Ljava/lang/String;
 
     iput-object p2, p0, Lcom/example/update/UpdateGate$2;->val$temp:Ljava/io/File;
@@ -67,10 +67,10 @@
 .method public run()V
     .registers 10
 
-    .line 378
+    .line 383
     nop
 
-    .line 380
+    .line 385
     :try_start_1
     iget-object v0, p0, Lcom/example/update/UpdateGate$2;->val$url:Ljava/lang/String;
 
@@ -83,7 +83,7 @@
     # invokes: Lcom/example/update/UpdateGate;->download(Ljava/lang/String;Ljava/io/File;Landroid/widget/ProgressBar;Landroid/widget/TextView;)V
     invoke-static {v0, v1, v2, v3}, Lcom/example/update/UpdateGate;->access$600(Ljava/lang/String;Ljava/io/File;Landroid/widget/ProgressBar;Landroid/widget/TextView;)V
 
-    .line 381
+    .line 386
     iget-object v0, p0, Lcom/example/update/UpdateGate$2;->val$target:Ljava/io/File;
 
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
@@ -92,12 +92,12 @@
 
     if-eqz v0, :cond_19
 
-    .line 382
+    .line 387
     iget-object v0, p0, Lcom/example/update/UpdateGate$2;->val$target:Ljava/io/File;
 
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 384
+    .line 389
     :cond_19
     iget-object v0, p0, Lcom/example/update/UpdateGate$2;->val$temp:Ljava/io/File;
 
@@ -109,7 +109,7 @@
 
     if-eqz v0, :cond_3b
 
-    .line 387
+    .line 392
     iget-object v0, p0, Lcom/example/update/UpdateGate$2;->val$activity:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/example/update/UpdateGate$2;->val$target:Ljava/io/File;
@@ -119,30 +119,30 @@
 
     move-result-object v0
 
-    .line 388
+    .line 393
     if-nez v0, :cond_30
 
-    .line 400
+    .line 405
     const/4 v0, 0x0
 
     move-object v4, v0
 
     goto :goto_63
 
-    .line 389
+    .line 394
     :cond_30
     iget-object v1, p0, Lcom/example/update/UpdateGate$2;->val$target:Ljava/io/File;
 
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
 
-    .line 390
+    .line 395
     new-instance v1, Ljava/io/IOException;
 
     invoke-direct {v1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v1
 
-    .line 385
+    .line 390
     :cond_3b
     new-instance v0, Ljava/io/IOException;
 
@@ -154,11 +154,11 @@
     :try_end_43
     .catchall {:try_start_1 .. :try_end_43} :catchall_43
 
-    .line 392
+    .line 397
     :catchall_43
     move-exception v0
 
-    .line 393
+    .line 398
     iget-object v1, p0, Lcom/example/update/UpdateGate$2;->val$temp:Ljava/io/File;
 
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
@@ -167,18 +167,18 @@
 
     if-eqz v1, :cond_51
 
-    .line 394
+    .line 399
     iget-object v1, p0, Lcom/example/update/UpdateGate$2;->val$temp:Ljava/io/File;
 
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
 
-    .line 396
+    .line 401
     :cond_51
     invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 397
+    .line 402
     if-eqz v0, :cond_60
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -194,18 +194,18 @@
 
     goto :goto_63
 
-    .line 398
+    .line 403
     :cond_60
     :goto_60
     const-string v0, "Download failed."
 
     move-object v4, v0
 
-    .line 401
+    .line 406
     :goto_63
     nop
 
-    .line 402
+    .line 407
     # getter for: Lcom/example/update/UpdateGate;->MAIN:Landroid/os/Handler;
     invoke-static {}, Lcom/example/update/UpdateGate;->access$500()Landroid/os/Handler;
 
@@ -229,6 +229,6 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 430
+    .line 435
     return-void
 .end method
