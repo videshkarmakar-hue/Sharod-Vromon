@@ -2,6 +2,7 @@
 $Root = (Resolve-Path ".").Path
 $JavaHome = "C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot"
 $Javac = Join-Path $JavaHome "bin\javac.exe"
+$JarTool = Join-Path $JavaHome "bin\jar.exe"
 $Sdk = Join-Path $env:LOCALAPPDATA "Android\Sdk"
 $AndroidJar = Join-Path $Sdk "platforms\android-36\android.jar"
 $D8 = Join-Path $Sdk "build-tools\36.0.0\d8.bat"
@@ -20,16 +21,27 @@ $Sources = Get-ChildItem (Join-Path $Root "tools\customization\src") -Recurse -F
 & $Javac --release 8 -Xlint:-options -cp $AndroidJar -d $Classes $Sources
 if ($LASTEXITCODE -ne 0) { throw "javac failed" }
 Write-Host "[2/4] Dexing..."
-$ClassFiles = Get-ChildItem $Classes -Recurse -Filter *.class | ForEach-Object { $_.FullName }
-& $D8 --min-api 24 --lib $AndroidJar --output $DexOut $ClassFiles
+$Jar = Join-Path $Work "classes.jar"
+Push-Location $Classes
+& $JarTool --create --file $Jar .
+$jarExit = $LASTEXITCODE
+Pop-Location
+if ($jarExit -ne 0) { throw "jar failed" }
+& $D8 --min-api 24 --lib $AndroidJar --output $DexOut $Jar
 if ($LASTEXITCODE -ne 0) { throw "d8 failed" }
 Write-Host "[3/4] Baksmali..."
 & java -cp $BaksmaliCp org.jf.baksmali.Main d (Join-Path $DexOut "classes.dex") -o $SmaliOut
 if ($LASTEXITCODE -ne 0) { throw "baksmali failed" }
 Write-Host "[4/4] Installing..."
-$Target = Join-Path $SmaliRoot "com\example\ui\settings"
-if (Test-Path $Target) { Remove-Item $Target -Recurse -Force }
-New-Item -ItemType Directory -Path (Split-Path $Target -Parent) -Force | Out-Null
-Copy-Item (Join-Path $SmaliOut "com\example\ui\settings") $Target -Recurse -Force
-$count = (Get-ChildItem $Target -Recurse -Filter *.smali).Count
+$count = 0
+foreach ($pkg in @("settings", "m3")) {
+    $src = Join-Path $SmaliOut "com\example\ui\$pkg"
+    if (!(Test-Path $src)) { continue }
+    $Target = Join-Path $SmaliRoot "com\example\ui\$pkg"
+    if (Test-Path $Target) { Remove-Item $Target -Recurse -Force }
+    New-Item -ItemType Directory -Path (Split-Path $Target -Parent) -Force | Out-Null
+    Copy-Item $src $Target -Recurse -Force
+    $count += (Get-ChildItem $Target -Recurse -Filter *.smali).Count
+    Write-Host "  installed $pkg"
+}
 Write-Host "Done. $count smali file(s)"
