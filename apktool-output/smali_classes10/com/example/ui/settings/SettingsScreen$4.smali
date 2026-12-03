@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 136
+    .line 129
     iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$4;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -41,18 +41,12 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 4
+    .registers 2
 
-    .line 138
+    .line 130
     iget-object p1, p0, Lcom/example/ui/settings/SettingsScreen$4;->val$activity:Landroid/app/Activity;
 
-    const-string v0, "About App"
+    invoke-static {p1}, Lcom/example/ui/settings/CustomizationDialog;->show(Landroid/content/Context;)V
 
-    const-string v1, "Sharod Vromon \u2014 a guide to the Durga Puja pandals of Kolkata. Discover, plan and explore with a bold, slate-themed interface."
-
-    # invokes: Lcom/example/ui/settings/SettingsScreen;->showInfo(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
-    invoke-static {p1, v0, v1}, Lcom/example/ui/settings/SettingsScreen;->access$000(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 139
     return-void
 .end method

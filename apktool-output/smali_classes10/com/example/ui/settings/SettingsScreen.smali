@@ -43,7 +43,16 @@
     return-void
 .end method
 
-.method static synthetic access$000(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+.method static synthetic access$000(Landroid/content/Context;)V
+    .registers 1
+
+    .line 32
+    invoke-static {p0}, Lcom/example/ui/settings/SettingsScreen;->clearCache(Landroid/content/Context;)V
+
+    return-void
+.end method
+
+.method static synthetic access$100(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
     .registers 3
 
     .line 32
@@ -52,7 +61,7 @@
     return-void
 .end method
 
-.method static synthetic access$100(Landroid/content/Context;I)I
+.method static synthetic access$200(Landroid/content/Context;I)I
     .registers 2
 
     .line 32
@@ -63,10 +72,89 @@
     return p0
 .end method
 
+.method private static clearCache(Landroid/content/Context;)V
+    .registers 6
+
+    .line 459
+    :try_start_0
+    new-instance v0, Ljava/io/File;
+
+    invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
+
+    move-result-object v1
+
+    const-string v2, "updates"
+
+    invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-static {v0}, Lcom/example/ui/settings/SettingsScreen;->deleteDir(Ljava/io/File;)V
+
+    .line 460
+    invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
+
+    move-result-object p0
+
+    .line 461
+    if-eqz p0, :cond_37
+
+    .line 462
+    array-length v0, p0
+
+    const/4 v1, 0x0
+
+    :goto_1a
+    if-ge v1, v0, :cond_37
+
+    aget-object v2, p0, v1
+
+    .line 463
+    invoke-virtual {v2}, Ljava/io/File;->isFile()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_33
+
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v4, ".apk"
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_33
+
+    invoke-virtual {v2}, Ljava/io/File;->delete()Z
+    :try_end_33
+    .catchall {:try_start_0 .. :try_end_33} :catchall_36
+
+    .line 462
+    :cond_33
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_1a
+
+    .line 466
+    :catchall_36
+    move-exception p0
+
+    :cond_37
+    nop
+
+    .line 467
+    return-void
+.end method
+
 .method private static crazyRow(Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/content/Context;)V
     .registers 11
 
-    .line 329
+    .line 355
     invoke-static {}, Lcom/example/ui/settings/AppPrefs;->reduceMotion()Z
 
     move-result p3
@@ -75,13 +163,13 @@
 
     return-void
 
-    .line 330
+    .line 356
     :cond_7
     invoke-static {}, Lcom/example/ui/settings/AppPrefs;->animScale()F
 
     move-result p3
 
-    .line 331
+    .line 357
     invoke-static {}, Lcom/example/ui/settings/AppPrefs;->crazyAnim()Z
 
     move-result v0
@@ -94,7 +182,7 @@
 
     move-result p3
 
-    .line 332
+    .line 358
     :cond_17
     const/high16 v0, 0x43d20000    # 420.0f
 
@@ -112,7 +200,7 @@
 
     move-result-wide v2
 
-    .line 334
+    .line 360
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
     move-result p3
@@ -125,7 +213,7 @@
 
     invoke-virtual {p1, p3}, Landroid/view/View;->setPivotX(F)V
 
-    .line 335
+    .line 361
     invoke-virtual {p1}, Landroid/view/View;->getHeight()I
 
     move-result p3
@@ -136,7 +224,7 @@
 
     invoke-virtual {p1, p3}, Landroid/view/View;->setPivotY(F)V
 
-    .line 336
+    .line 362
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -171,23 +259,23 @@
 
     invoke-direct {p3, v6}, Landroid/view/animation/DecelerateInterpolator;-><init>(F)V
 
-    .line 337
+    .line 363
     invoke-virtual {p1, p3}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 339
+    .line 365
     if-eqz p2, :cond_8a
 
-    .line 340
+    .line 366
     invoke-virtual {p2, v0}, Landroid/view/View;->setScaleX(F)V
 
-    .line 341
+    .line 367
     invoke-virtual {p2, v0}, Landroid/view/View;->setScaleY(F)V
 
-    .line 342
+    .line 368
     invoke-virtual {p2}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -204,7 +292,7 @@
 
     move-result-object p1
 
-    .line 343
+    .line 369
     invoke-virtual {p1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -221,22 +309,89 @@
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 346
+    .line 372
     :cond_8a
-    new-instance p1, Lcom/example/ui/settings/SettingsScreen$8;
+    new-instance p1, Lcom/example/ui/settings/SettingsScreen$14;
 
-    invoke-direct {p1}, Lcom/example/ui/settings/SettingsScreen$8;-><init>()V
+    invoke-direct {p1}, Lcom/example/ui/settings/SettingsScreen$14;-><init>()V
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    .line 358
+    .line 384
+    return-void
+.end method
+
+.method private static deleteDir(Ljava/io/File;)V
+    .registers 6
+
+    .line 470
+    if-eqz p0, :cond_29
+
+    invoke-virtual {p0}, Ljava/io/File;->exists()Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    goto :goto_29
+
+    .line 471
+    :cond_9
+    invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
+
+    move-result-object v0
+
+    .line 472
+    if-eqz v0, :cond_25
+
+    .line 473
+    array-length v1, v0
+
+    const/4 v2, 0x0
+
+    :goto_11
+    if-ge v2, v1, :cond_25
+
+    aget-object v3, v0, v2
+
+    .line 474
+    invoke-virtual {v3}, Ljava/io/File;->isDirectory()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_1f
+
+    invoke-static {v3}, Lcom/example/ui/settings/SettingsScreen;->deleteDir(Ljava/io/File;)V
+
+    goto :goto_22
+
+    .line 475
+    :cond_1f
+    invoke-virtual {v3}, Ljava/io/File;->delete()Z
+
+    .line 473
+    :goto_22
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_11
+
+    .line 478
+    :cond_25
+    invoke-virtual {p0}, Ljava/io/File;->delete()Z
+
+    .line 479
+    return-void
+
+    .line 470
+    :cond_29
+    :goto_29
     return-void
 .end method
 
 .method private static dp(Landroid/content/Context;I)I
     .registers 2
 
-    .line 431
+    .line 492
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -261,7 +416,7 @@
 .method private static expandParams(Landroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
     .registers 4
 
-    .line 388
+    .line 424
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -270,7 +425,7 @@
 
     invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 390
+    .line 426
     const/16 v1, 0xc
 
     invoke-static {p0, v1}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
@@ -279,24 +434,24 @@
 
     iput p0, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 391
+    .line 427
     return-object v0
 .end method
 
 .method private static expandable(Landroid/content/Context;ZLjava/lang/String;Landroid/widget/LinearLayout;Z)Landroid/view/View;
     .registers 13
 
-    .line 244
+    .line 270
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 245
+    .line 271
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 246
+    .line 272
     if-eqz p1, :cond_f
 
     const v2, -0xdcd5be
@@ -311,22 +466,22 @@
 
     invoke-static {v0, v2, v3, p0}, Lcom/example/ui/settings/SettingsScreen;->rounded(Landroid/view/View;IILandroid/content/Context;)V
 
-    .line 248
+    .line 274
     new-instance v2, Landroid/widget/LinearLayout;
 
     invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 249
+    .line 275
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 250
+    .line 276
     const/16 v4, 0x10
 
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 251
+    .line 277
     invoke-static {p0, v4}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
     move-result v5
@@ -347,7 +502,7 @@
 
     invoke-virtual {v2, v5, v7, v4, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 253
+    .line 279
     if-eqz p1, :cond_40
 
     const p1, -0x161209
@@ -364,7 +519,7 @@
 
     move-result-object p1
 
-    .line 254
+    .line 280
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v5, -0x2
@@ -373,15 +528,15 @@
 
     invoke-direct {p2, v3, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 255
+    .line 281
     invoke-virtual {v2, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 257
+    .line 283
     new-instance p1, Landroid/widget/ImageView;
 
     invoke-direct {p1, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 258
+    .line 284
     if-eqz p4, :cond_5f
 
     const p2, 0x1080003
@@ -394,7 +549,7 @@
     :goto_62
     invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 259
+    .line 285
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-static {p0, v4}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
@@ -409,21 +564,21 @@
 
     invoke-virtual {v2, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 261
+    .line 287
     invoke-static {}, Lcom/example/ui/settings/SettingsScreen;->wrapMatch()Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object p2
 
     invoke-virtual {v0, v2, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 262
+    .line 288
     invoke-static {}, Lcom/example/ui/settings/SettingsScreen;->wrapMatch()Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object p2
 
     invoke-virtual {v0, p3, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 263
+    .line 289
     if-eqz p4, :cond_87
 
     move p2, v3
@@ -436,41 +591,41 @@
     :goto_89
     invoke-virtual {p3, p2}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 265
+    .line 291
     new-array p2, v1, [Z
 
     aput-boolean p4, p2, v3
 
-    .line 266
-    new-instance p4, Lcom/example/ui/settings/SettingsScreen$7;
+    .line 292
+    new-instance p4, Lcom/example/ui/settings/SettingsScreen$13;
 
-    invoke-direct {p4, p2, p3, p0, p1}, Lcom/example/ui/settings/SettingsScreen$7;-><init>([ZLandroid/widget/LinearLayout;Landroid/content/Context;Landroid/widget/ImageView;)V
+    invoke-direct {p4, p2, p3, p0, p1}, Lcom/example/ui/settings/SettingsScreen$13;-><init>([ZLandroid/widget/LinearLayout;Landroid/content/Context;Landroid/widget/ImageView;)V
 
     invoke-virtual {v2, p4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 293
+    .line 319
     return-object v0
 .end method
 
 .method private static header(Landroid/content/Context;Z)Landroid/view/View;
     .registers 12
 
-    .line 198
+    .line 217
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 199
+    .line 218
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 200
+    .line 219
     const/16 v2, 0x10
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 201
+    .line 220
     if-eqz p1, :cond_14
 
     const v3, -0xdcd5be
@@ -485,7 +640,7 @@
 
     invoke-static {v0, v3, v4, p0}, Lcom/example/ui/settings/SettingsScreen;->rounded(Landroid/view/View;IILandroid/content/Context;)V
 
-    .line 202
+    .line 221
     const/16 v3, 0xc
 
     invoke-static {p0, v3}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
@@ -508,7 +663,7 @@
 
     invoke-virtual {v0, v4, v6, v3, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 205
+    .line 224
     const-string v3, "J"
 
     const/4 v4, -0x1
@@ -519,28 +674,28 @@
 
     move-result-object v3
 
-    .line 206
+    .line 225
     const/16 v4, 0x11
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 207
+    .line 226
     new-instance v4, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 208
+    .line 227
     invoke-virtual {v4, v6}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 209
+    .line 228
     const v7, -0x74623d
 
     invoke-virtual {v4, v7}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 210
+    .line 229
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 211
+    .line 230
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/16 v7, 0x2a
@@ -555,18 +710,18 @@
 
     invoke-direct {v4, v8, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 212
+    .line 231
     invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 214
+    .line 233
     new-instance v3, Landroid/widget/LinearLayout;
 
     invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 215
+    .line 234
     invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 216
+    .line 235
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x2
@@ -575,14 +730,14 @@
 
     invoke-direct {v4, v1, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 217
+    .line 236
     invoke-static {p0, v5}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
     move-result v7
 
     iput v7, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 218
+    .line 237
     if-eqz p1, :cond_7f
 
     const v7, -0x161209
@@ -601,7 +756,7 @@
 
     move-result-object v6
 
-    .line 219
+    .line 238
     if-eqz p1, :cond_90
 
     const p1, -0x726953
@@ -620,26 +775,26 @@
 
     move-result-object p1
 
-    .line 220
+    .line 239
     invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 221
+    .line 240
     invoke-virtual {v3, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 222
+    .line 241
     invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 224
+    .line 243
     new-instance p1, Landroid/widget/ImageView;
 
     invoke-direct {p1, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 225
+    .line 244
     const v1, 0x1080002
 
     invoke-virtual {p1, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 226
+    .line 245
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-static {p0, v2}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
@@ -654,17 +809,17 @@
 
     invoke-virtual {v0, p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 228
+    .line 247
     new-instance p1, Landroid/widget/ImageView;
 
     invoke-direct {p1, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 229
+    .line 248
     const v1, 0x108004f
 
     invoke-virtual {p1, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 230
+    .line 249
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/16 v2, 0x16
@@ -679,24 +834,24 @@
 
     invoke-direct {v1, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 231
+    .line 250
     invoke-static {p0, v5}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
     move-result p0
 
     iput p0, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 232
+    .line 251
     invoke-virtual {v0, p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 234
+    .line 253
     return-object v0
 .end method
 
 .method private static labelParams(Landroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
     .registers 4
 
-    .line 379
+    .line 415
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -705,7 +860,7 @@
 
     invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 381
+    .line 417
     const/16 v1, 0x8
 
     invoke-static {p0, v1}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
@@ -714,7 +869,7 @@
 
     iput v2, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 382
+    .line 418
     const/16 v2, 0xe
 
     invoke-static {p0, v2}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
@@ -723,21 +878,21 @@
 
     iput v2, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 383
+    .line 419
     invoke-static {p0, v1}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
     move-result p0
 
     iput p0, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 384
+    .line 420
     return-object v0
 .end method
 
 .method private static ripple(I)Landroid/graphics/drawable/RippleDrawable;
     .registers 3
 
-    .line 407
+    .line 443
     new-instance v0, Landroid/graphics/drawable/RippleDrawable;
 
     invoke-static {p0}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -754,15 +909,15 @@
 .method private static rounded(Landroid/view/View;IILandroid/content/Context;)V
     .registers 5
 
-    .line 400
+    .line 436
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 401
+    .line 437
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 402
+    .line 438
     invoke-static {p3, p2}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
     move-result p1
@@ -771,32 +926,32 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 403
+    .line 439
     invoke-virtual {p0, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 404
+    .line 440
     return-void
 .end method
 
 .method private static row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
     .registers 13
 
-    .line 298
+    .line 324
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 299
+    .line 325
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 300
+    .line 326
     const/16 v2, 0x10
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 301
+    .line 327
     invoke-static {p0, v2}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
     move-result v3
@@ -817,7 +972,7 @@
 
     invoke-virtual {v0, v3, v5, v2, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 302
+    .line 328
     if-eqz p1, :cond_29
 
     const v2, 0x33ffffff
@@ -834,18 +989,18 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 304
+    .line 330
     new-instance v2, Landroid/widget/ImageView;
 
     invoke-direct {v2, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 305
+    .line 331
     invoke-virtual {v2, p2}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 306
+    .line 332
     invoke-virtual {v2, p5}, Landroid/widget/ImageView;->setColorFilter(I)V
 
-    .line 307
+    .line 333
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/16 p5, 0x14
@@ -862,7 +1017,7 @@
 
     invoke-virtual {v0, v2, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 309
+    .line 335
     if-eqz p1, :cond_55
 
     const p2, -0x161209
@@ -881,7 +1036,7 @@
 
     move-result-object p2
 
-    .line 310
+    .line 336
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, -0x2
@@ -890,17 +1045,17 @@
 
     invoke-direct {p3, v1, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 311
+    .line 337
     invoke-static {p0, p5}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
     move-result p5
 
     iput p5, p3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 312
+    .line 338
     invoke-virtual {v0, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 314
+    .line 340
     const p2, 0x1020015
 
     if-eqz p4, :cond_90
@@ -911,7 +1066,7 @@
 
     if-lez p3, :cond_90
 
-    .line 315
+    .line 341
     if-eqz p1, :cond_81
 
     const p1, -0x726953
@@ -928,20 +1083,20 @@
 
     move-result-object p1
 
-    .line 316
+    .line 342
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setId(I)V
 
-    .line 317
+    .line 343
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 320
+    .line 346
     :cond_90
     if-eqz p6, :cond_95
 
-    .line 321
+    .line 347
     invoke-virtual {v0, p6}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 323
+    .line 349
     :cond_95
     invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->findViewById(I)Landroid/view/View;
 
@@ -949,14 +1104,14 @@
 
     invoke-static {v0, v2, p1, p0}, Lcom/example/ui/settings/SettingsScreen;->crazyRow(Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/content/Context;)V
 
-    .line 324
+    .line 350
     return-object v0
 .end method
 
 .method private static rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
     .registers 3
 
-    .line 373
+    .line 399
     new-instance p0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 p1, -0x1
@@ -965,14 +1120,14 @@
 
     invoke-direct {p0, p1, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 375
+    .line 401
     return-object p0
 .end method
 
 .method private static sectionLabel(Landroid/content/Context;ZLjava/lang/String;Z)Landroid/view/View;
     .registers 5
 
-    .line 238
+    .line 264
     if-eqz p1, :cond_6
 
     const p1, -0x726953
@@ -991,12 +1146,12 @@
 
     move-result-object p0
 
-    .line 239
+    .line 265
     return-object p0
 .end method
 
 .method public static show(Landroid/content/Context;)V
-    .registers 18
+    .registers 19
 
     .line 55
     move-object/from16 v0, p0
@@ -1102,17 +1257,17 @@
 
     invoke-static {v2, v5}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
+    move-result v5
+
+    invoke-static {v2, v12}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
+
     move-result v6
 
     invoke-static {v2, v12}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
     move-result v7
 
-    invoke-static {v2, v12}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
-
-    move-result v8
-
-    invoke-virtual {v1, v4, v6, v7, v8}, Landroid/widget/FrameLayout;->setPadding(IIII)V
+    invoke-virtual {v1, v4, v5, v6, v7}, Landroid/widget/FrameLayout;->setPadding(IIII)V
 
     .line 71
     new-instance v4, Landroid/widget/ScrollView;
@@ -1134,22 +1289,22 @@
     invoke-virtual {v13, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 76
-    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
+    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
 
-    const/4 v7, -0x2
+    const/4 v6, -0x2
 
     const/4 v14, -0x1
 
-    invoke-direct {v6, v14, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v5, v14, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v4, v13, v6}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v13, v5}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 78
-    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
+    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-direct {v6, v14, v14}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v5, v14, v14}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v1, v4, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v4, v5}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 82
     new-instance v15, Landroid/widget/LinearLayout;
@@ -1167,32 +1322,36 @@
     .line 85
     if-eqz v3, :cond_9b
 
-    const v6, -0xe3ddc8
+    const v5, -0xe3ddc8
 
     goto :goto_9c
 
     :cond_9b
-    move v6, v14
+    move v5, v14
 
     :goto_9c
-    invoke-virtual {v4, v6}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     .line 86
-    const/16 v6, 0x1e
+    const/16 v5, 0x1e
 
-    invoke-static {v2, v6}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
+    invoke-static {v2, v5}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
-    move-result v6
+    move-result v5
 
-    int-to-float v6, v6
+    int-to-float v5, v5
 
-    invoke-virtual {v4, v6}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
     .line 87
     invoke-virtual {v15, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 88
     const/16 v4, 0xe
+
+    invoke-static {v2, v4}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
+
+    move-result v5
 
     invoke-static {v2, v4}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
@@ -1204,13 +1363,9 @@
 
     invoke-static {v2, v4}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
-    move-result v8
-
-    invoke-static {v2, v4}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
-
     move-result v4
 
-    invoke-virtual {v15, v6, v7, v8, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v15, v5, v6, v7, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 91
     invoke-static {v2, v3}, Lcom/example/ui/settings/SettingsScreen;->header(Landroid/content/Context;Z)Landroid/view/View;
@@ -1219,175 +1374,42 @@
 
     invoke-static {}, Lcom/example/ui/settings/SettingsScreen;->wrapMatch()Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v6
+    move-result-object v5
 
-    invoke-virtual {v15, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v15, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 94
-    const-string v4, "My Day"
-
-    invoke-static {v2, v3, v4, v9}, Lcom/example/ui/settings/SettingsScreen;->sectionLabel(Landroid/content/Context;ZLjava/lang/String;Z)Landroid/view/View;
-
-    move-result-object v4
-
-    invoke-static {v2}, Lcom/example/ui/settings/SettingsScreen;->labelParams(Landroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v6
-
-    invoke-virtual {v15, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 95
     new-instance v4, Landroid/widget/LinearLayout;
 
     invoke-direct {v4, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 96
+    .line 95
     invoke-virtual {v4, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 97
-    if-eqz v3, :cond_e7
+    .line 96
+    const/16 v5, 0x8
 
-    const v6, -0xdcd5be
-
-    goto :goto_ea
-
-    :cond_e7
-    const v6, -0x80704
-
-    :goto_ea
-    invoke-static {v4, v6, v5, v2}, Lcom/example/ui/settings/SettingsScreen;->rounded(Landroid/view/View;IILandroid/content/Context;)V
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     .line 98
-    const-string v5, "My Day"
+    const-string v6, "APPLICATION"
 
-    const-string v6, "5"
+    invoke-static {v2, v3, v6}, Lcom/example/ui/settings/SettingsScreen;->subLabel(Landroid/content/Context;ZLjava/lang/String;)Landroid/view/View;
 
-    const v7, -0xf4da4
+    move-result-object v6
 
-    const/4 v8, 0x0
+    invoke-static {v2}, Lcom/example/ui/settings/SettingsScreen;->subLabelParams(Landroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-object/from16 v16, v4
+    move-result-object v7
 
-    const v4, 0x1080054
-
-    move-object/from16 v11, v16
-
-    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
-
-    move-result-object v4
-
-    invoke-static {v2, v10}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 99
-    const-string v5, "Important"
+    move v6, v5
 
-    const-string v6, "45"
-
-    const v7, -0xa3695
-
-    const/4 v8, 0x0
-
-    const v4, 0x1080074
-
-    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
-
-    move-result-object v4
-
-    invoke-static {v2, v10}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 100
-    const-string v5, "Planned"
-
-    const-string v6, "23"
-
-    const v7, -0x87490b
-
-    const/4 v8, 0x0
-
-    const v4, 0x1080046
-
-    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
-
-    move-result-object v4
-
-    invoke-static {v2, v10}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 101
-    const-string v5, "Shared tasks"
-
-    const-string v6, "2"
-
-    const v7, -0x705f41
-
-    const/4 v8, 0x0
-
-    const v4, 0x1080052
-
-    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
-
-    move-result-object v4
-
-    invoke-static {v2, v10}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 102
-    const-string v5, "Tasks"
-
-    const-string v6, "8"
-
-    const v7, -0x705f41
-
-    const/4 v8, 0x0
-
-    const v4, 0x108009d
-
-    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
-
-    move-result-object v4
-
-    invoke-static {v2, v9}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 103
-    invoke-static {}, Lcom/example/ui/settings/SettingsScreen;->wrapMatch()Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v4
-
-    invoke-virtual {v15, v11, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 106
-    new-instance v11, Landroid/widget/LinearLayout;
-
-    invoke-direct {v11, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 107
-    invoke-virtual {v11, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 108
-    const/16 v4, 0x8
-
-    invoke-virtual {v11, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
-
-    .line 109
     const-string v5, "Application Info"
+
+    move v7, v6
 
     const-string v6, ""
 
@@ -1395,15 +1417,42 @@
 
     invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$1;-><init>(Landroid/app/Activity;)V
 
-    move v7, v4
+    move-object/from16 v16, v4
 
     const v4, 0x1080034
 
-    move/from16 v16, v7
+    move/from16 v17, v7
 
     const v7, -0x168f90
 
-    move/from16 v14, v16
+    move-object/from16 v11, v16
+
+    move/from16 v14, v17
+
+    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
+
+    move-result-object v4
+
+    .line 108
+    invoke-static {v2, v10}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v5
+
+    .line 99
+    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 109
+    const-string v5, "Check for Updates"
+
+    const-string v6, "NEW"
+
+    new-instance v8, Lcom/example/ui/settings/SettingsScreen$2;
+
+    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$2;-><init>(Landroid/app/Activity;)V
+
+    const v4, 0x1080081
+
+    const v7, -0x804d0b
 
     invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
 
@@ -1418,38 +1467,51 @@
     invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 119
-    const-string v5, "Check for Updates"
-
-    const-string v6, ""
-
-    new-instance v8, Lcom/example/ui/settings/SettingsScreen$2;
-
-    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$2;-><init>(Landroid/app/Activity;)V
-
-    const v4, 0x1080081
-
-    const v7, -0x804d0b
-
-    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
-
-    move-result-object v4
-
-    .line 128
-    invoke-static {v2, v10}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    .line 119
-    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 129
-    const-string v5, "Customize App"
+    const-string v5, "Storage & Cache"
 
     const-string v6, ""
 
     new-instance v8, Lcom/example/ui/settings/SettingsScreen$3;
 
     invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$3;-><init>(Landroid/app/Activity;)V
+
+    const v4, 0x108004e
+
+    const v7, -0x743658
+
+    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
+
+    move-result-object v4
+
+    .line 125
+    invoke-static {v2, v9}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v5
+
+    .line 119
+    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 127
+    const-string v4, "PERSONALIZATION"
+
+    invoke-static {v2, v3, v4}, Lcom/example/ui/settings/SettingsScreen;->subLabel(Landroid/content/Context;ZLjava/lang/String;)Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-static {v2}, Lcom/example/ui/settings/SettingsScreen;->subLabelParams(Landroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v5
+
+    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 128
+    const-string v5, "Customize App"
+
+    const-string v6, "18"
+
+    new-instance v8, Lcom/example/ui/settings/SettingsScreen$4;
+
+    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$4;-><init>(Landroid/app/Activity;)V
 
     const v4, 0x1080042
 
@@ -1459,22 +1521,160 @@
 
     move-result-object v4
 
-    .line 134
+    .line 131
     invoke-static {v2, v10}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v5
 
-    .line 129
+    .line 128
     invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    .line 132
+    const-string v5, "Theme & Colors"
+
+    const-string v6, ""
+
+    new-instance v8, Lcom/example/ui/settings/SettingsScreen$5;
+
+    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$5;-><init>(Landroid/app/Activity;)V
+
+    const v4, 0x108003f
+
+    const v7, -0xf594c
+
+    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
+
+    move-result-object v4
+
     .line 135
+    invoke-static {v2, v10}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v5
+
+    .line 132
+    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 136
+    const-string v5, "Typography & Fonts"
+
+    const-string v6, ""
+
+    new-instance v8, Lcom/example/ui/settings/SettingsScreen$6;
+
+    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$6;-><init>(Landroid/app/Activity;)V
+
+    const v4, 0x108003e
+
+    const v7, -0x164da4
+
+    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
+
+    move-result-object v4
+
+    .line 139
+    invoke-static {v2, v10}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v5
+
+    .line 136
+    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 140
+    const-string v5, "Motion & Animation"
+
+    const-string v6, ""
+
+    new-instance v8, Lcom/example/ui/settings/SettingsScreen$7;
+
+    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$7;-><init>(Landroid/app/Activity;)V
+
+    const v4, 0x1080024
+
+    const v7, -0x804d0b
+
+    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
+
+    move-result-object v4
+
+    .line 143
+    invoke-static {v2, v10}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v5
+
+    .line 140
+    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 144
+    const-string v5, "Layout & Cards"
+
+    const-string v6, ""
+
+    new-instance v8, Lcom/example/ui/settings/SettingsScreen$8;
+
+    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$8;-><init>(Landroid/app/Activity;)V
+
+    const v4, 0x1080057
+
+    const v7, -0x802c50
+
+    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
+
+    move-result-object v4
+
+    .line 147
+    invoke-static {v2, v10}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v5
+
+    .line 144
+    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 148
+    const-string v5, "Content Display"
+
+    const-string v6, ""
+
+    new-instance v8, Lcom/example/ui/settings/SettingsScreen$9;
+
+    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$9;-><init>(Landroid/app/Activity;)V
+
+    const v4, 0x1080053
+
+    const v7, -0xa3695
+
+    invoke-static/range {v2 .. v8}, Lcom/example/ui/settings/SettingsScreen;->row(Landroid/content/Context;ZILjava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
+
+    move-result-object v4
+
+    .line 151
+    invoke-static {v2, v9}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v5
+
+    .line 148
+    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 153
+    const-string v4, "INFORMATION"
+
+    invoke-static {v2, v3, v4}, Lcom/example/ui/settings/SettingsScreen;->subLabel(Landroid/content/Context;ZLjava/lang/String;)Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-static {v2}, Lcom/example/ui/settings/SettingsScreen;->subLabelParams(Landroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v5
+
+    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 154
     const-string v5, "About App"
 
     const-string v6, ""
 
-    new-instance v8, Lcom/example/ui/settings/SettingsScreen$4;
+    new-instance v8, Lcom/example/ui/settings/SettingsScreen$10;
 
-    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$4;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$10;-><init>(Landroid/app/Activity;)V
 
     const v4, 0x1080041
 
@@ -1484,15 +1684,15 @@
 
     move-result-object v4
 
-    .line 140
+    .line 159
     invoke-static {v2, v9}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v5
 
-    .line 135
+    .line 154
     invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 141
+    .line 160
     const-string v4, "Work"
 
     invoke-static {v2, v3, v4, v11, v10}, Lcom/example/ui/settings/SettingsScreen;->expandable(Landroid/content/Context;ZLjava/lang/String;Landroid/widget/LinearLayout;Z)Landroid/view/View;
@@ -1505,25 +1705,25 @@
 
     invoke-virtual {v15, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 144
+    .line 163
     new-instance v11, Landroid/widget/LinearLayout;
 
     invoke-direct {v11, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 145
+    .line 164
     invoke-virtual {v11, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 146
+    .line 165
     invoke-virtual {v11, v14}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 147
+    .line 166
     const-string v5, "Developer Credits"
 
     const-string v6, ""
 
-    new-instance v8, Lcom/example/ui/settings/SettingsScreen$5;
+    new-instance v8, Lcom/example/ui/settings/SettingsScreen$11;
 
-    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$5;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v8, v2}, Lcom/example/ui/settings/SettingsScreen$11;-><init>(Landroid/app/Activity;)V
 
     const v4, 0x108003e
 
@@ -1533,15 +1733,15 @@
 
     move-result-object v4
 
-    .line 152
+    .line 171
     invoke-static {v2, v9}, Lcom/example/ui/settings/SettingsScreen;->rowParams(Landroid/content/Context;Z)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v5
 
-    .line 147
+    .line 166
     invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 154
+    .line 173
     const-string v4, "Personal"
 
     invoke-static {v2, v3, v4, v11, v9}, Lcom/example/ui/settings/SettingsScreen;->expandable(Landroid/content/Context;ZLjava/lang/String;Landroid/widget/LinearLayout;Z)Landroid/view/View;
@@ -1554,49 +1754,49 @@
 
     invoke-virtual {v15, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 157
+    .line 176
     const-string v4, "Done"
 
-    if-eqz v3, :cond_227
+    if-eqz v3, :cond_255
 
     const v11, -0xebe4cd
 
-    goto :goto_228
+    goto :goto_256
 
-    :cond_227
+    :cond_255
     const/4 v11, -0x1
 
-    :goto_228
+    :goto_256
     const/16 v5, 0xf
 
     invoke-static {v2, v4, v5, v11, v10}, Lcom/example/ui/settings/SettingsScreen;->text(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
 
     move-result-object v4
 
-    .line 158
+    .line 177
     const/16 v5, 0x11
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 159
+    .line 178
     new-instance v5, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v5}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 160
-    if-eqz v3, :cond_23e
+    .line 179
+    if-eqz v3, :cond_26c
 
     const v3, -0x81695a
 
-    goto :goto_241
+    goto :goto_26f
 
-    :cond_23e
+    :cond_26c
     const v3, -0xe3d2c2
 
-    :goto_241
+    :goto_26f
     invoke-virtual {v5, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 161
+    .line 180
     const/16 v3, 0x12
 
     invoke-static {v2, v3}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
@@ -1607,10 +1807,10 @@
 
     invoke-virtual {v5, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 162
+    .line 181
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 163
+    .line 182
     const/16 v3, 0xd
 
     invoke-static {v2, v3}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
@@ -1623,39 +1823,39 @@
 
     invoke-virtual {v4, v9, v5, v9, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 164
+    .line 183
     invoke-static {}, Lcom/example/ui/settings/SettingsScreen;->wrapMatch()Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
-    .line 165
+    .line 184
     invoke-static {v2, v12}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
 
     move-result v5
 
     iput v5, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 166
+    .line 185
     invoke-virtual {v15, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 167
+    .line 186
     nop
 
-    .line 168
-    new-instance v3, Lcom/example/ui/settings/SettingsScreen$6;
+    .line 187
+    new-instance v3, Lcom/example/ui/settings/SettingsScreen$12;
 
-    invoke-direct {v3, v0}, Lcom/example/ui/settings/SettingsScreen$6;-><init>(Landroid/app/Dialog;)V
+    invoke-direct {v3, v0}, Lcom/example/ui/settings/SettingsScreen$12;-><init>(Landroid/app/Dialog;)V
 
     invoke-virtual {v4, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 172
+    .line 191
     invoke-static {}, Lcom/example/ui/settings/SettingsScreen;->wrapMatch()Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
     invoke-virtual {v13, v15, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 174
+    .line 193
     new-instance v3, Landroid/view/ViewGroup$LayoutParams;
 
     const/4 v4, -0x1
@@ -1664,39 +1864,39 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/app/Dialog;->setContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 176
+    .line 195
     invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v1
 
-    .line 177
-    if-eqz v1, :cond_29a
+    .line 196
+    if-eqz v1, :cond_2c8
 
-    .line 178
+    .line 197
     const v3, 0x106000d
 
     invoke-virtual {v1, v3}, Landroid/view/Window;->setBackgroundDrawableResource(I)V
 
-    .line 179
+    .line 198
     const/4 v4, -0x1
 
     invoke-virtual {v1, v4, v4}, Landroid/view/Window;->setLayout(II)V
 
-    .line 180
+    .line 199
     const v3, 0x3f0ccccd    # 0.55f
 
     invoke-virtual {v1, v3}, Landroid/view/Window;->setDimAmount(F)V
 
-    .line 182
-    :cond_29a
+    .line 201
+    :cond_2c8
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
-    .line 185
+    .line 204
     const/4 v0, 0x0
 
     invoke-virtual {v15, v0}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 186
+    .line 205
     const/16 v1, 0x1c
 
     invoke-static {v2, v1}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
@@ -1707,15 +1907,15 @@
 
     invoke-virtual {v15, v1}, Landroid/widget/LinearLayout;->setTranslationY(F)V
 
-    .line 187
+    .line 206
     const v1, 0x3f70a3d7    # 0.94f
 
     invoke-virtual {v15, v1}, Landroid/widget/LinearLayout;->setScaleX(F)V
 
-    .line 188
+    .line 207
     invoke-virtual {v15, v1}, Landroid/widget/LinearLayout;->setScaleY(F)V
 
-    .line 189
+    .line 208
     invoke-virtual {v15}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
@@ -1738,7 +1938,7 @@
 
     move-result-object v0
 
-    .line 190
+    .line 209
     const-wide/16 v3, 0x1a4
 
     invoke-virtual {v0, v3, v4}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
@@ -1757,73 +1957,73 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 191
+    .line 210
     invoke-static {v13, v2}, Lcom/example/ui/settings/SettingsScreen;->stagger(Landroid/widget/LinearLayout;Landroid/content/Context;)V
-    :try_end_2e2
-    .catchall {:try_start_a .. :try_end_2e2} :catchall_2e3
+    :try_end_310
+    .catchall {:try_start_a .. :try_end_310} :catchall_311
 
-    .line 194
-    goto :goto_2e4
+    .line 213
+    goto :goto_312
 
-    .line 192
-    :catchall_2e3
+    .line 211
+    :catchall_311
     move-exception v0
 
-    .line 195
-    :goto_2e4
+    .line 214
+    :goto_312
     return-void
 .end method
 
 .method private static showInfo(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    .line 422
+    .line 483
     :try_start_0
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 423
+    .line 484
     invoke-virtual {v0, p1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
-    .line 424
+    .line 485
     invoke-virtual {p0, p2}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
     const-string p1, "OK"
 
-    .line 425
+    .line 486
     const/4 p2, 0x0
 
     invoke-virtual {p0, p1, p2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
-    .line 426
+    .line 487
     invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_17
     .catchall {:try_start_0 .. :try_end_17} :catchall_18
 
     goto :goto_19
 
-    .line 427
+    .line 488
     :catchall_18
     move-exception p0
 
     :goto_19
     nop
 
-    .line 428
+    .line 489
     return-void
 .end method
 
 .method private static stagger(Landroid/widget/LinearLayout;Landroid/content/Context;)V
     .registers 9
 
-    .line 361
+    .line 387
     invoke-static {}, Lcom/example/ui/settings/AppPrefs;->reduceMotion()Z
 
     move-result v0
@@ -1832,29 +2032,29 @@
 
     return-void
 
-    .line 362
+    .line 388
     :cond_7
     invoke-virtual {p0}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v0
 
-    .line 363
+    .line 389
     const/4 v1, 0x0
 
     :goto_c
     if-ge v1, v0, :cond_4e
 
-    .line 364
+    .line 390
     invoke-virtual {p0, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 365
+    .line 391
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setAlpha(F)V
 
-    .line 366
+    .line 392
     const/16 v4, 0x18
 
     invoke-static {p1, v4}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
@@ -1865,7 +2065,7 @@
 
     invoke-virtual {v2, v4}, Landroid/view/View;->setTranslationY(F)V
 
-    .line 367
+    .line 393
     invoke-virtual {v2}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v2
@@ -1890,7 +2090,7 @@
 
     move-result-object v2
 
-    .line 368
+    .line 394
     const-wide/16 v3, 0x168
 
     invoke-virtual {v2, v3, v4}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
@@ -1909,36 +2109,110 @@
 
     invoke-virtual {v2}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 363
+    .line 389
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_c
 
-    .line 370
+    .line 396
     :cond_4e
     return-void
+.end method
+
+.method private static subLabel(Landroid/content/Context;ZLjava/lang/String;)Landroid/view/View;
+    .registers 5
+
+    .line 258
+    if-eqz p1, :cond_6
+
+    const p1, -0x726953
+
+    goto :goto_9
+
+    :cond_6
+    const p1, -0x756f60
+
+    :goto_9
+    const/4 v0, 0x1
+
+    const/16 v1, 0xa
+
+    invoke-static {p0, p2, v1, p1, v0}, Lcom/example/ui/settings/SettingsScreen;->text(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
+
+    move-result-object p0
+
+    .line 259
+    const p1, 0x3e23d70a    # 0.16f
+
+    invoke-virtual {p0, p1}, Landroid/widget/TextView;->setLetterSpacing(F)V
+
+    .line 260
+    return-object p0
+.end method
+
+.method private static subLabelParams(Landroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
+    .registers 4
+
+    .line 406
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v1, -0x1
+
+    const/4 v2, -0x2
+
+    invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 408
+    const/16 v1, 0x12
+
+    invoke-static {p0, v1}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
+
+    move-result v1
+
+    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 409
+    const/16 v1, 0xa
+
+    invoke-static {p0, v1}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
+
+    move-result v1
+
+    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 410
+    const/4 v1, 0x4
+
+    invoke-static {p0, v1}, Lcom/example/ui/settings/SettingsScreen;->dp(Landroid/content/Context;I)I
+
+    move-result p0
+
+    iput p0, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    .line 411
+    return-object v0
 .end method
 
 .method private static text(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
     .registers 6
 
-    .line 411
+    .line 447
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 412
+    .line 448
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 413
+    .line 449
     int-to-float p0, p2
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 414
+    .line 450
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 415
+    .line 451
     const-string p0, "sans-serif"
 
     invoke-static {p0, p4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -1947,14 +2221,14 @@
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 416
+    .line 452
     return-object v0
 .end method
 
 .method private static wrapMatch()Landroid/widget/LinearLayout$LayoutParams;
     .registers 3
 
-    .line 395
+    .line 431
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1

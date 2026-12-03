@@ -18,11 +18,11 @@
 
 
 # instance fields
-.field final synthetic val$d:Landroid/app/Dialog;
+.field final synthetic val$activity:Landroid/app/Activity;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Dialog;)V
+.method constructor <init>(Landroid/app/Activity;)V
     .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,8 +30,8 @@
         }
     .end annotation
 
-    .line 168
-    iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$6;->val$d:Landroid/app/Dialog;
+    .line 137
+    iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$6;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,10 +43,10 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 169
-    iget-object p1, p0, Lcom/example/ui/settings/SettingsScreen$6;->val$d:Landroid/app/Dialog;
+    .line 138
+    iget-object p1, p0, Lcom/example/ui/settings/SettingsScreen$6;->val$activity:Landroid/app/Activity;
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
+    invoke-static {p1}, Lcom/example/ui/settings/CustomizationDialog;->show(Landroid/content/Context;)V
 
     return-void
 .end method

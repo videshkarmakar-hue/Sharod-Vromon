@@ -1,4 +1,4 @@
-.class Lcom/example/ui/settings/SettingsScreen$7$1;
+.class Lcom/example/ui/settings/SettingsScreen$13$1;
 .super Ljava/lang/Object;
 .source "SettingsScreen.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/example/ui/settings/SettingsScreen$7;->onClick(Landroid/view/View;)V
+    value = Lcom/example/ui/settings/SettingsScreen$13;->onClick(Landroid/view/View;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,13 +18,13 @@
 
 
 # instance fields
-.field final synthetic this$0:Lcom/example/ui/settings/SettingsScreen$7;
+.field final synthetic this$0:Lcom/example/ui/settings/SettingsScreen$13;
 
 .field final synthetic val$body:Landroid/widget/LinearLayout;
 
 
 # direct methods
-.method constructor <init>(Lcom/example/ui/settings/SettingsScreen$7;Landroid/widget/LinearLayout;)V
+.method constructor <init>(Lcom/example/ui/settings/SettingsScreen$13;Landroid/widget/LinearLayout;)V
     .registers 3
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -43,10 +43,10 @@
         }
     .end annotation
 
-    .line 278
-    iput-object p2, p0, Lcom/example/ui/settings/SettingsScreen$7$1;->val$body:Landroid/widget/LinearLayout;
+    .line 304
+    iput-object p2, p0, Lcom/example/ui/settings/SettingsScreen$13$1;->val$body:Landroid/widget/LinearLayout;
 
-    iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$7$1;->this$0:Lcom/example/ui/settings/SettingsScreen$7;
+    iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$13$1;->this$0:Lcom/example/ui/settings/SettingsScreen$13;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -58,8 +58,8 @@
 .method public run()V
     .registers 3
 
-    .line 279
-    iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$7$1;->val$body:Landroid/widget/LinearLayout;
+    .line 305
+    iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$13$1;->val$body:Landroid/widget/LinearLayout;
 
     const/16 v1, 0x8
 

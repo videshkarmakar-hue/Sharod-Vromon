@@ -90,22 +90,12 @@ public final class SettingsScreen {
             // Header
             card.addView(header(activity, dark), wrapMatch());
 
-            // My Day section
-            card.addView(sectionLabel(activity, dark, "My Day", false), labelParams(activity));
-            LinearLayout myDay = new LinearLayout(activity);
-            myDay.setOrientation(LinearLayout.VERTICAL);
-            rounded(myDay, dark ? D_CARD_2 : L_CARD_2, 22, activity);
-            myDay.addView(row(activity, dark, android.R.drawable.ic_menu_today, "My Day", "5", 0xFFF0B25C, null), rowParams(activity, true));
-            myDay.addView(row(activity, dark, android.R.drawable.star_on, "Important", "45", 0xFFF5C96B, null), rowParams(activity, true));
-            myDay.addView(row(activity, dark, android.R.drawable.ic_menu_my_calendar, "Planned", "23", 0xFF78B6F5, null), rowParams(activity, true));
-            myDay.addView(row(activity, dark, android.R.drawable.ic_menu_share, "Shared tasks", "2", 0xFF8FA0BF, null), rowParams(activity, true));
-            myDay.addView(row(activity, dark, android.R.drawable.ic_menu_sort_by_size, "Tasks", "8", 0xFF8FA0BF, null), rowParams(activity, false));
-            card.addView(myDay, wrapMatch());
-
-            // Work section (expandable)
+            // Work section (expandable, detailed slots)
             final LinearLayout workBody = new LinearLayout(activity);
             workBody.setOrientation(LinearLayout.VERTICAL);
             workBody.setVisibility(View.GONE);
+
+            workBody.addView(subLabel(activity, dark, "APPLICATION"), subLabelParams(activity));
             workBody.addView(row(activity, dark, android.R.drawable.ic_menu_agenda, "Application Info", "", 0xFFE97070,
                     new View.OnClickListener() {
                         public void onClick(View v) {
@@ -116,7 +106,7 @@ public final class SettingsScreen {
                             } catch (Throwable ignored) {}
                         }
                     }), rowParams(activity, true));
-            workBody.addView(row(activity, dark, android.R.drawable.stat_sys_download, "Check for Updates", "", 0xFF7FB2F5,
+            workBody.addView(row(activity, dark, android.R.drawable.stat_sys_download, "Check for Updates", "NEW", 0xFF7FB2F5,
                     new View.OnClickListener() {
                         public void onClick(View v) {
                             try {
@@ -126,12 +116,41 @@ public final class SettingsScreen {
                             } catch (Throwable ignored) {}
                         }
                     }), rowParams(activity, true));
-            workBody.addView(row(activity, dark, android.R.drawable.ic_menu_manage, "Customize App", "", 0xFFB79CF0,
+            workBody.addView(row(activity, dark, android.R.drawable.ic_menu_save, "Storage & Cache", "", 0xFF8BC9A8,
                     new View.OnClickListener() {
                         public void onClick(View v) {
-                            CustomizationDialog.show(activity);
+                            clearCache(activity);
+                            showInfo(activity, "Storage & Cache", "Temporary update files and cache have been cleared.");
                         }
+                    }), rowParams(activity, false));
+
+            workBody.addView(subLabel(activity, dark, "PERSONALIZATION"), subLabelParams(activity));
+            workBody.addView(row(activity, dark, android.R.drawable.ic_menu_manage, "Customize App", "18", 0xFFB79CF0,
+                    new View.OnClickListener() {
+                        public void onClick(View v) { CustomizationDialog.show(activity); }
                     }), rowParams(activity, true));
+            workBody.addView(row(activity, dark, android.R.drawable.ic_menu_gallery, "Theme & Colors", "", 0xFFF0A6B4,
+                    new View.OnClickListener() {
+                        public void onClick(View v) { CustomizationDialog.show(activity); }
+                    }), rowParams(activity, true));
+            workBody.addView(row(activity, dark, android.R.drawable.ic_menu_edit, "Typography & Fonts", "", 0xFFE9B25C,
+                    new View.OnClickListener() {
+                        public void onClick(View v) { CustomizationDialog.show(activity); }
+                    }), rowParams(activity, true));
+            workBody.addView(row(activity, dark, android.R.drawable.ic_media_play, "Motion & Animation", "", 0xFF7FB2F5,
+                    new View.OnClickListener() {
+                        public void onClick(View v) { CustomizationDialog.show(activity); }
+                    }), rowParams(activity, true));
+            workBody.addView(row(activity, dark, android.R.drawable.ic_menu_view, "Layout & Cards", "", 0xFF7FD3B0,
+                    new View.OnClickListener() {
+                        public void onClick(View v) { CustomizationDialog.show(activity); }
+                    }), rowParams(activity, true));
+            workBody.addView(row(activity, dark, android.R.drawable.ic_menu_slideshow, "Content Display", "", 0xFFF5C96B,
+                    new View.OnClickListener() {
+                        public void onClick(View v) { CustomizationDialog.show(activity); }
+                    }), rowParams(activity, false));
+
+            workBody.addView(subLabel(activity, dark, "INFORMATION"), subLabelParams(activity));
             workBody.addView(row(activity, dark, android.R.drawable.ic_menu_info_details, "About App", "", 0xFF7FD3B0,
                     new View.OnClickListener() {
                         public void onClick(View v) {
@@ -232,6 +251,13 @@ public final class SettingsScreen {
         header.addView(search, slp);
 
         return header;
+    }
+
+
+    private static View subLabel(Context ctx, boolean dark, String label) {
+        TextView t = text(ctx, label, 10, dark ? D_MUTED : L_MUTED, Typeface.BOLD);
+        t.setLetterSpacing(0.16f);
+        return t;
     }
 
     private static View sectionLabel(Context ctx, boolean dark, String label, boolean trailing) {
@@ -375,6 +401,16 @@ public final class SettingsScreen {
         return p;
     }
 
+
+    private static LinearLayout.LayoutParams subLabelParams(Context ctx) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        p.leftMargin = dp(ctx, 18);
+        p.topMargin = dp(ctx, 10);
+        p.bottomMargin = dp(ctx, 4);
+        return p;
+    }
+
     private static LinearLayout.LayoutParams labelParams(Context ctx) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -416,6 +452,31 @@ public final class SettingsScreen {
         return t;
     }
 
+
+
+    private static void clearCache(Context ctx) {
+        try {
+            deleteDir(new java.io.File(ctx.getCacheDir(), "updates"));
+            java.io.File[] files = ctx.getCacheDir().listFiles();
+            if (files != null) {
+                for (java.io.File f : files) {
+                    if (f.isFile() && f.getName().endsWith(".apk")) f.delete();
+                }
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    private static void deleteDir(java.io.File dir) {
+        if (dir == null || !dir.exists()) return;
+        java.io.File[] children = dir.listFiles();
+        if (children != null) {
+            for (java.io.File child : children) {
+                if (child.isDirectory()) deleteDir(child);
+                else child.delete();
+            }
+        }
+        dir.delete();
+    }
 
     private static void showInfo(Activity activity, String title, String body) {
         try {

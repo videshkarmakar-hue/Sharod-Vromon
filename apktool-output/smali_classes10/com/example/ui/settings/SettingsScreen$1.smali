@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 110
+    .line 100
     iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$1;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 113
+    .line 103
     :try_start_0
     new-instance p1, Landroid/content/Intent;
 
@@ -51,7 +51,7 @@
 
     invoke-direct {p1, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 114
+    .line 104
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -82,7 +82,7 @@
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
 
-    .line 115
+    .line 105
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$1;->val$activity:Landroid/app/Activity;
 
     invoke-virtual {v0, p1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
@@ -91,13 +91,13 @@
 
     goto :goto_2e
 
-    .line 116
+    .line 106
     :catchall_2d
     move-exception p1
 
     :goto_2e
     nop
 
-    .line 117
+    .line 107
     return-void
 .end method
