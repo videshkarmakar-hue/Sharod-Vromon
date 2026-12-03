@@ -31,6 +31,7 @@ public final class CustomizationDialog {
     public static void show(Context ctx) {
         if (ctx == null) return;
         try {
+            AppPrefs.init(ctx);
             Dialog d = new Dialog(ctx);
             d.requestWindowFeature(Window.FEATURE_NO_TITLE);
             FrameLayout root = new FrameLayout(ctx);
@@ -52,9 +53,16 @@ public final class CustomizationDialog {
             col.addView(title, lp(-1, -2, 0, 0, 0, dp(ctx, 4)));
             TextView sub = boldText(ctx, "Tweak every element to your style", 13, "#A8B5C2");
             sub.setGravity(Gravity.CENTER);
-            col.addView(sub, lp(-1, -2, 0, 0, 0, dp(ctx, 16)));
+            col.addView(sub, lp(-1, -2, 0, 0, 0, dp(ctx, 10)));
 
             SharedPreferences sp = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+
+            LinearLayout presets = new LinearLayout(ctx);
+            presets.setOrientation(LinearLayout.HORIZONTAL);
+            presets.addView(presetButton(ctx, sp, "Dark", "dark_mode", true, "amoled_black", false), linearWeight(ctx));
+            presets.addView(presetButton(ctx, sp, "Light", "dark_mode", false, "amoled_black", false), linearWeight(ctx));
+            presets.addView(presetButton(ctx, sp, "AMOLED", "dark_mode", true, "amoled_black", true), linearWeight(ctx));
+            col.addView(presets, lp(-1, -2, 0, dp(ctx, 6), 0, dp(ctx, 10)));
 
             addSection(col, ctx, "THEME & COLORS");
             addSwitch(col, ctx, sp, "Dark Mode", "Use dark theme across the app", "dark_mode", true);
@@ -83,6 +91,21 @@ public final class CustomizationDialog {
             addSwitch(col, ctx, sp, "Show Distances", "Display distance info on cards", "show_distances", true);
             addSwitch(col, ctx, sp, "Show Badges", "Display status and category badges", "show_badges", true);
             addSwitch(col, ctx, sp, "Compact Cards", "Smaller pandal cards in lists", "compact_cards", false);
+
+            TextView reset = boldText(ctx, "Reset All", 13, "#A8B5C2");
+            reset.setGravity(Gravity.CENTER);
+            GradientDrawable resetBg = new GradientDrawable();
+            resetBg.setColor(Color.parseColor("#3F5568"));
+            resetBg.setCornerRadius(dp(ctx, 14));
+            reset.setBackground(resetBg);
+            reset.setPadding(0, dp(ctx, 10), 0, dp(ctx, 10));
+            col.addView(reset, lp(-1, -2, 0, dp(ctx, 12), 0, dp(ctx, 4)));
+            reset.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    sp.edit().clear().apply();
+                    pulse(v);
+                }
+            });
 
             TextView close = boldText(ctx, "Done", 15, "#111A23");
             close.setGravity(Gravity.CENTER);
@@ -195,6 +218,35 @@ public final class CustomizationDialog {
         });
         box.addView(sb, lp(-1, -2, 0, dp(ctx, 4), 0, 0));
         col.addView(box, lp(-1, -2, 0, 0, 0, dp(ctx, 8)));
+    }
+
+
+    private static LinearLayout.LayoutParams linearWeight(Context ctx) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1f);
+        p.setMargins(dp(ctx, 3), 0, dp(ctx, 3), 0);
+        return p;
+    }
+
+    private static TextView presetButton(final Context ctx, final SharedPreferences sp,
+                                         final String label, final String k1, final boolean v1,
+                                         final String k2, final boolean v2) {
+        TextView b = boldText(ctx, label, 12, "#E8EEF3");
+        b.setGravity(Gravity.CENTER);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(Color.parseColor("#3F5568"));
+        bg.setCornerRadius(dp(ctx, 14));
+        b.setBackground(bg);
+        b.setPadding(0, dp(ctx, 9), 0, dp(ctx, 9));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+        lp.setMargins(dp(ctx, 3), 0, dp(ctx, 3), 0);
+        b.setLayoutParams(lp);
+        b.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                sp.edit().putBoolean(k1, v1).putBoolean(k2, v2).apply();
+                pulse(v);
+            }
+        });
+        return b;
     }
 
     private static void pulse(View v) {

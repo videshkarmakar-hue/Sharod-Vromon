@@ -2372,6 +2372,17 @@
 .method public static final isAppDarkTheme()Z
     .locals 4
 
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->darkMode()Z
+
+    move-result v0
+
+    if-nez v0, :dark_orig
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :dark_orig
     .line 10
     sget-object v0, Lcom/example/ui/theme/ColorKt;->isAppDarkTheme$delegate:Landroidx/compose/runtime/MutableState;
 

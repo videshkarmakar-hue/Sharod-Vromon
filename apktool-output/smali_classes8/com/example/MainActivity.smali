@@ -1580,6 +1580,8 @@
     .line 30
     invoke-super {p0, p1}, Landroidx/activity/ComponentActivity;->onCreate(Landroid/os/Bundle;)V
 
+    invoke-static {p0}, Lcom/example/ui/settings/AppPrefs;->init(Landroid/content/Context;)V
+
     .line 31
     move-object v0, p0
 

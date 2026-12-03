@@ -18,11 +18,11 @@
 
 
 # instance fields
-.field final synthetic val$d:Landroid/app/Dialog;
+.field final synthetic val$sp:Landroid/content/SharedPreferences;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Dialog;)V
+.method constructor <init>(Landroid/content/SharedPreferences;)V
     .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,8 +30,8 @@
         }
     .end annotation
 
-    .line 96
-    iput-object p1, p0, Lcom/example/ui/settings/CustomizationDialog$1;->val$d:Landroid/app/Dialog;
+    .line 103
+    iput-object p1, p0, Lcom/example/ui/settings/CustomizationDialog$1;->val$sp:Landroid/content/SharedPreferences;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -41,12 +41,25 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 2
+    .registers 3
 
-    .line 97
-    iget-object p1, p0, Lcom/example/ui/settings/CustomizationDialog$1;->val$d:Landroid/app/Dialog;
+    .line 105
+    iget-object v0, p0, Lcom/example/ui/settings/CustomizationDialog$1;->val$sp:Landroid/content/SharedPreferences;
 
-    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->clear()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    .line 106
+    # invokes: Lcom/example/ui/settings/CustomizationDialog;->pulse(Landroid/view/View;)V
+    invoke-static {p1}, Lcom/example/ui/settings/CustomizationDialog;->access$000(Landroid/view/View;)V
+
+    .line 107
     return-void
 .end method

@@ -289,6 +289,12 @@
     .locals 1
     .param p0, "size"    # F
 
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->cornerScale()F
+
+    move-result v0
+
+    mul-float p0, p0, v0
+
     .line 129
     invoke-static {p0}, Landroidx/compose/foundation/shape/CornerSizeKt;->CornerSize-0680j_4(F)Landroidx/compose/foundation/shape/CornerSize;
 

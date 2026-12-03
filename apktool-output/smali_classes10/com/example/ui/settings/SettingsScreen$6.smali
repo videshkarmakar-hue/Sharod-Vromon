@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 153
+    .line 154
     iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$6;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 156
+    .line 157
     :try_start_0
     new-instance p1, Landroid/content/Intent;
 
@@ -51,7 +51,7 @@
 
     invoke-direct {p1, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 157
+    .line 158
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -82,21 +82,21 @@
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
 
-    .line 158
+    .line 159
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$6;->val$activity:Landroid/app/Activity;
 
     invoke-virtual {v0, p1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end_2c
     .catchall {:try_start_0 .. :try_end_2c} :catchall_2d
 
-    .line 161
+    .line 162
     goto :goto_37
 
-    .line 159
+    .line 160
     :catchall_2d
     move-exception p1
 
-    .line 160
+    .line 161
     iget-object p1, p0, Lcom/example/ui/settings/SettingsScreen$6;->val$activity:Landroid/app/Activity;
 
     const-string v0, "Rate this App"
@@ -106,7 +106,7 @@
     # invokes: Lcom/example/ui/settings/SettingsScreen;->showInfo(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
     invoke-static {p1, v0, v1}, Lcom/example/ui/settings/SettingsScreen;->access$000(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 162
+    .line 163
     :goto_37
     return-void
 .end method

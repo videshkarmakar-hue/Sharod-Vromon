@@ -11,6 +11,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -323,16 +324,52 @@ public final class SettingsScreen {
 
         if (count != null && count.length() > 0) {
             TextView c = text(ctx, count, 13, dark ? D_MUTED : L_MUTED, Typeface.BOLD);
+            c.setId(android.R.id.text2);
             row.addView(c);
         }
 
         if (onClick != null) {
             row.setOnClickListener(onClick);
         }
+        crazyRow(row, icon, row.findViewById(android.R.id.text2), ctx);
         return row;
     }
 
+
+    private static void crazyRow(final View row, final View icon, final View count, final Context ctx) {
+        if (AppPrefs.reduceMotion()) return;
+        float speed = AppPrefs.animScale();
+        if (!AppPrefs.crazyAnim()) speed = Math.min(speed, 1f);
+        final long dur = Math.max(80L, Math.round(420L / speed));
+
+        icon.setPivotX(icon.getWidth() / 2f);
+        icon.setPivotY(icon.getHeight() / 2f);
+        icon.animate().rotation(AppPrefs.crazyAnim() ? 360f : 0f).setDuration(dur)
+                .setInterpolator(new DecelerateInterpolator(1.6f)).start();
+
+        if (count != null) {
+            count.setScaleX(0f);
+            count.setScaleY(0f);
+            count.animate().scaleX(1f).scaleY(1f).setStartDelay(80L)
+                    .setDuration(dur).setInterpolator(new OvershootInterpolator(2.2f)).start();
+        }
+
+        row.setOnTouchListener(new View.OnTouchListener() {
+            public boolean onTouch(View v, MotionEvent event) {
+                if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                    v.animate().scaleX(0.96f).scaleY(0.96f).setDuration(70).start();
+                } else if (event.getAction() == MotionEvent.ACTION_UP
+                        || event.getAction() == MotionEvent.ACTION_CANCEL) {
+                    v.animate().scaleX(1f).scaleY(1f).setDuration(220)
+                            .setInterpolator(new OvershootInterpolator(2f)).start();
+                }
+                return false;
+            }
+        });
+    }
+
     private static void stagger(LinearLayout shell, Context ctx) {
+        if (AppPrefs.reduceMotion()) return;
         final int count = shell.getChildCount();
         for (int i = 0; i < count; i++) {
             View child = shell.getChildAt(i);

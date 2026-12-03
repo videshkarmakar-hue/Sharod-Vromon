@@ -41,6 +41,10 @@
 
     const/16 v1, 0x8c
 
+    invoke-static {v1}, Lcom/example/ui/settings/AppPrefs;->scaledDuration(I)I
+
+    move-result v1
+
     invoke-static {v1, v2, v0, v2, v2}, Landroidx/compose/animation/core/AnimationSpecKt;->tween$default(IILandroidx/compose/animation/core/Easing;ILjava/lang/Object;)Landroidx/compose/animation/core/TweenSpec;
 
     move-result-object v3
@@ -48,6 +52,10 @@
     sput-object v3, Lcom/example/ui/motion/MotionKt;->Fast:Landroidx/compose/animation/core/TweenSpec;
 
     const/16 v3, 0xdc
+
+    invoke-static {v3}, Lcom/example/ui/settings/AppPrefs;->scaledDuration(I)I
+
+    move-result v3
 
     invoke-static {v3, v2, v0, v2, v2}, Landroidx/compose/animation/core/AnimationSpecKt;->tween$default(IILandroidx/compose/animation/core/Easing;ILjava/lang/Object;)Landroidx/compose/animation/core/TweenSpec;
 
@@ -57,6 +65,10 @@
 
     const/16 v3, 0xb4
 
+    invoke-static {v3}, Lcom/example/ui/settings/AppPrefs;->scaledDuration(I)I
+
+    move-result v3
+
     invoke-static {v3, v2, v0, v2, v2}, Landroidx/compose/animation/core/AnimationSpecKt;->tween$default(IILandroidx/compose/animation/core/Easing;ILjava/lang/Object;)Landroidx/compose/animation/core/TweenSpec;
 
     move-result-object v3
@@ -64,6 +76,10 @@
     sput-object v3, Lcom/example/ui/motion/MotionKt;->Exit:Landroidx/compose/animation/core/TweenSpec;
 
     const/16 v3, 0x104
+
+    invoke-static {v3}, Lcom/example/ui/settings/AppPrefs;->scaledDuration(I)I
+
+    move-result v3
 
     invoke-static {v3, v2, v0, v2, v2}, Landroidx/compose/animation/core/AnimationSpecKt;->tween$default(IILandroidx/compose/animation/core/Easing;ILjava/lang/Object;)Landroidx/compose/animation/core/TweenSpec;
 
@@ -125,6 +141,17 @@
 .method public static final enabled()Z
     .locals 2
 
+    invoke-static {}, Lcom/example/ui/settings/AppPrefs;->reduceMotion()Z
+
+    move-result v0
+
+    if-nez v0, :enabled_orig
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :enabled_orig
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a

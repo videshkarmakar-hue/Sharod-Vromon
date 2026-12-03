@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 147
+    .line 148
     iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$5;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 149
+    .line 150
     iget-object p1, p0, Lcom/example/ui/settings/SettingsScreen$5;->val$activity:Landroid/app/Activity;
 
     const-string v0, "Developer Credits"
@@ -53,6 +53,6 @@
     # invokes: Lcom/example/ui/settings/SettingsScreen;->showInfo(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
     invoke-static {p1, v0, v1}, Lcom/example/ui/settings/SettingsScreen;->access$000(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 150
+    .line 151
     return-void
 .end method

@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 288
+    .line 289
     iput-object p2, p0, Lcom/example/ui/settings/SettingsScreen$8$1;->val$body:Landroid/widget/LinearLayout;
 
     iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$8$1;->this$0:Lcom/example/ui/settings/SettingsScreen$8;
@@ -58,7 +58,7 @@
 .method public run()V
     .registers 3
 
-    .line 289
+    .line 290
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$8$1;->val$body:Landroid/widget/LinearLayout;
 
     const/16 v1, 0x8

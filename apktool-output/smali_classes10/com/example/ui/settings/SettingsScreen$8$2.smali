@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 294
+    .line 295
     iput-object p2, p0, Lcom/example/ui/settings/SettingsScreen$8$2;->val$v:Landroid/view/View;
 
     iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$8$2;->this$0:Lcom/example/ui/settings/SettingsScreen$8;
@@ -58,7 +58,7 @@
 .method public run()V
     .registers 4
 
-    .line 296
+    .line 297
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$8$2;->val$v:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -87,13 +87,13 @@
 
     invoke-direct {v1, v2}, Landroid/view/animation/OvershootInterpolator;-><init>(F)V
 
-    .line 297
+    .line 298
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 298
+    .line 299
     return-void
 .end method

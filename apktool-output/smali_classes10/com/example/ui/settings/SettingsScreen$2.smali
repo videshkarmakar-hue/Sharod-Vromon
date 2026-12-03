@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 119
+    .line 120
     iput-object p1, p0, Lcom/example/ui/settings/SettingsScreen$2;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 122
+    .line 123
     :try_start_0
     const-string p1, "com.example.update.UpdateGate"
 
@@ -51,7 +51,7 @@
 
     move-result-object p1
 
-    .line 123
+    .line 124
     const-string v0, "check"
 
     const-class v1, Landroid/app/Activity;
@@ -64,7 +64,7 @@
 
     move-result-object p1
 
-    .line 124
+    .line 125
     iget-object v0, p0, Lcom/example/ui/settings/SettingsScreen$2;->val$activity:Landroid/app/Activity;
 
     filled-new-array {v0}, [Ljava/lang/Object;
@@ -79,13 +79,13 @@
 
     goto :goto_1e
 
-    .line 125
+    .line 126
     :catchall_1d
     move-exception p1
 
     :goto_1e
     nop
 
-    .line 126
+    .line 127
     return-void
 .end method
