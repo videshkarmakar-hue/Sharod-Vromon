@@ -132,7 +132,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 281
+    .line 282
     return-object v0
 .end method
 
@@ -186,7 +186,7 @@
 .method private actionRow(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
     .registers 19
 
-    .line 299
+    .line 300
     move-object/from16 v0, p5
 
     iget-object v1, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
@@ -195,7 +195,7 @@
 
     move-result-object v1
 
-    .line 300
+    .line 301
     iget-object v2, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
     const/high16 v3, 0x41800000    # 16.0f
@@ -214,7 +214,7 @@
 
     iget-object v6, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
-    .line 301
+    .line 302
     invoke-static {v6, v3}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
     move-result v6
@@ -225,10 +225,10 @@
 
     move-result v5
 
-    .line 300
+    .line 301
     invoke-virtual {v1, v2, v4, v6, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 302
+    .line 303
     iget-object v7, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
     iget-object v8, p0, Lcom/example/ui/m3/SettingsScreen;->t:Lcom/example/ui/m3/Tokens;
@@ -245,12 +245,12 @@
 
     move-result-object p1
 
-    .line 303
+    .line 304
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     iget-object v2, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
-    .line 304
+    .line 305
     const/high16 v4, 0x42200000    # 40.0f
 
     invoke-static {v2, v4}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
@@ -265,10 +265,10 @@
 
     invoke-direct {p2, v2, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 303
+    .line 304
     invoke-virtual {v1, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 305
+    .line 306
     iget-object v5, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
     iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen;->t:Lcom/example/ui/m3/Tokens;
@@ -287,7 +287,7 @@
 
     move-result-object p1
 
-    .line 307
+    .line 308
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x2
@@ -298,7 +298,7 @@
 
     invoke-direct {p2, v5, v2, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 309
+    .line 310
     iget-object v2, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
     const/high16 v4, 0x41600000    # 14.0f
@@ -309,10 +309,10 @@
 
     iput v2, p2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 310
+    .line 311
     invoke-virtual {v1, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 311
+    .line 312
     if-eqz p4, :cond_8c
 
     invoke-virtual/range {p4 .. p4}, Ljava/lang/String;->length()I
@@ -321,7 +321,7 @@
 
     if-lez p1, :cond_8c
 
-    .line 312
+    .line 313
     iget-object v4, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
     iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen;->t:Lcom/example/ui/m3/Tokens;
@@ -342,7 +342,7 @@
 
     invoke-virtual {v1, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 315
+    .line 316
     :cond_8c
     iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
@@ -360,7 +360,7 @@
 
     iget-object v2, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
-    .line 316
+    .line 317
     invoke-static {v2, v3}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
     move-result v2
@@ -373,19 +373,19 @@
 
     invoke-direct {p2, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 315
+    .line 316
     invoke-virtual {v1, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 317
+    .line 318
     if-eqz v0, :cond_b4
 
-    .line 318
+    .line 319
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 319
+    .line 320
     invoke-static {v1}, Lcom/example/ui/m3/M3;->press(Landroid/view/View;)V
 
-    .line 321
+    .line 322
     :cond_b4
     return-object v1
 .end method
@@ -732,7 +732,7 @@
 .method private clearCache()V
     .registers 7
 
-    .line 340
+    .line 341
     :try_start_0
     iget-object v0, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
@@ -740,7 +740,7 @@
 
     move-result-object v0
 
-    .line 341
+    .line 342
     new-instance v1, Ljava/io/File;
 
     const-string v2, "updates"
@@ -749,15 +749,15 @@
 
     invoke-direct {p0, v1}, Lcom/example/ui/m3/SettingsScreen;->delete(Ljava/io/File;)V
 
-    .line 342
+    .line 343
     invoke-virtual {v0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v0
 
-    .line 343
+    .line 344
     if-eqz v0, :cond_37
 
-    .line 344
+    .line 345
     array-length v1, v0
 
     const/4 v2, 0x0
@@ -767,12 +767,12 @@
 
     aget-object v3, v0, v2
 
-    .line 345
+    .line 346
     invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 346
+    .line 347
     const-string v5, ".apk"
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
@@ -794,20 +794,20 @@
     :try_end_33
     .catchall {:try_start_0 .. :try_end_33} :catchall_36
 
-    .line 344
+    .line 345
     :cond_33
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_18
 
-    .line 349
+    .line 350
     :catchall_36
     move-exception v0
 
     :cond_37
     nop
 
-    .line 350
+    .line 351
     return-void
 .end method
 
@@ -1164,7 +1164,7 @@
 .method private delete(Ljava/io/File;)V
     .registers 6
 
-    .line 353
+    .line 354
     if-eqz p1, :cond_25
 
     invoke-virtual {p1}, Ljava/io/File;->exists()Z
@@ -1175,7 +1175,7 @@
 
     goto :goto_25
 
-    .line 354
+    .line 355
     :cond_9
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
@@ -1183,12 +1183,12 @@
 
     if-eqz v0, :cond_21
 
-    .line 355
+    .line 356
     invoke-virtual {p1}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v0
 
-    .line 356
+    .line 357
     if-eqz v0, :cond_21
 
     array-length v1, v0
@@ -1206,14 +1206,14 @@
 
     goto :goto_17
 
-    .line 358
+    .line 359
     :cond_21
     invoke-virtual {p1}, Ljava/io/File;->delete()Z
 
-    .line 359
+    .line 360
     return-void
 
-    .line 353
+    .line 354
     :cond_25
     :goto_25
     return-void
@@ -1351,14 +1351,14 @@
 .method private group()Landroid/widget/LinearLayout;
     .registers 7
 
-    .line 290
+    .line 291
     iget-object v0, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 291
+    .line 292
     iget-object v1, p0, Lcom/example/ui/m3/SettingsScreen;->t:Lcom/example/ui/m3/Tokens;
 
     iget v1, v1, Lcom/example/ui/m3/Tokens;->surfaceContainerLow:I
@@ -1373,7 +1373,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 292
+    .line 293
     iget-object v1, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
     const/high16 v2, 0x40c00000    # 6.0f
@@ -1392,7 +1392,7 @@
 
     iget-object v5, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
-    .line 293
+    .line 294
     invoke-static {v5, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
     move-result v2
@@ -1403,17 +1403,17 @@
 
     move-result v4
 
-    .line 292
+    .line 293
     invoke-virtual {v0, v1, v3, v2, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 294
+    .line 295
     return-object v0
 .end method
 
 .method private label(Landroid/widget/LinearLayout;Ljava/lang/String;)V
     .registers 9
 
-    .line 285
+    .line 286
     iget-object v0, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
     invoke-virtual {p2}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
@@ -1436,14 +1436,14 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 287
+    .line 288
     return-void
 .end method
 
 .method private message(Ljava/lang/String;Ljava/lang/String;)V
     .registers 5
 
-    .line 363
+    .line 364
     :try_start_0
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
@@ -1461,7 +1461,7 @@
 
     const-string p2, "OK"
 
-    .line 364
+    .line 365
     const/4 v0, 0x0
 
     invoke-virtual {p1, p2, v0}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
@@ -1474,21 +1474,21 @@
 
     goto :goto_1b
 
-    .line 365
+    .line 366
     :catchall_1a
     move-exception p1
 
     :goto_1b
     nop
 
-    .line 366
+    .line 367
     return-void
 .end method
 
 .method private prefs()Landroid/content/SharedPreferences;
     .registers 4
 
-    .line 325
+    .line 326
     iget-object v0, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
     const-string v1, "pandal_prefs"
@@ -1505,7 +1505,7 @@
 .method private version()Ljava/lang/String;
     .registers 5
 
-    .line 330
+    .line 331
     const-string v0, ""
 
     :try_start_2
@@ -1517,7 +1517,7 @@
 
     iget-object v2, p0, Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
 
-    .line 331
+    .line 332
     invoke-virtual {v2}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
@@ -1528,7 +1528,7 @@
 
     move-result-object v1
 
-    .line 332
+    .line 333
     iget-object v2, v1, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
 
     if-nez v2, :cond_18
@@ -1543,11 +1543,11 @@
     :goto_1a
     return-object v0
 
-    .line 333
+    .line 334
     :catchall_1b
     move-exception v1
 
-    .line 334
+    .line 335
     return-object v0
 .end method
 

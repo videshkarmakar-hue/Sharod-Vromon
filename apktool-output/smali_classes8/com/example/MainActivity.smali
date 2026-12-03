@@ -1580,6 +1580,40 @@
     .line 30
     invoke-super {p0, p1}, Landroidx/activity/ComponentActivity;->onCreate(Landroid/os/Bundle;)V
 
+    # A stale home-screen shortcut can still launch this component directly.
+    # Route it back to the Material shell unless the full guide was requested.
+    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    const-string v2, "full_guide"
+
+    invoke-virtual {v0, v2, v1}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-nez v0, :full_guide
+
+    new-instance v0, Landroid/content/Intent;
+
+    invoke-direct {v0}, Landroid/content/Intent;-><init>()V
+
+    const-string v1, "com.aistudio.sharadiyabhromon.pkfwtg"
+
+    const-string v2, "com.example.ui.m3.MaterialActivity"
+
+    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+
+    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+
+    return-void
+
+    :full_guide
+
     invoke-static {p0}, Lcom/example/ui/settings/AppPrefs;->init(Landroid/content/Context;)V
 
     .line 31

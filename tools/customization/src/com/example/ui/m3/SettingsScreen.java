@@ -272,6 +272,7 @@ final class SettingsScreen {
                         try {
                             Intent intent = new Intent();
                             intent.setClassName(activity, "com.example.MainActivity");
+                            intent.putExtra("full_guide", true);
                             activity.startActivity(intent);
                         } catch (Throwable ignored) {
                             message("Full guide", "The map view could not be opened.");

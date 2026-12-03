@@ -33,6 +33,7 @@ public final class MaterialActivity extends Activity {
             try {
                 Intent fallback = new Intent();
                 fallback.setClassName(this, "com.example.MainActivity");
+                fallback.putExtra("full_guide", true);
                 startActivity(fallback);
             } catch (Throwable ignored) {}
             finish();

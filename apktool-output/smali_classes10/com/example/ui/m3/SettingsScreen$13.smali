@@ -65,6 +65,13 @@
     invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->setClassName(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;
 
     .line 275
+    const-string v0, "full_guide"
+
+    const/4 v1, 0x1
+
+    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+
+    .line 276
     iget-object v0, p0, Lcom/example/ui/m3/SettingsScreen$13;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     # getter for: Lcom/example/ui/m3/SettingsScreen;->activity:Landroid/app/Activity;
@@ -73,17 +80,17 @@
     move-result-object v0
 
     invoke-virtual {v0, p1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-    :try_end_19
-    .catchall {:try_start_0 .. :try_end_19} :catchall_1a
+    :try_end_1f
+    .catchall {:try_start_0 .. :try_end_1f} :catchall_20
 
-    .line 278
-    goto :goto_24
-
-    .line 276
-    :catchall_1a
-    move-exception p1
+    .line 279
+    goto :goto_2a
 
     .line 277
+    :catchall_20
+    move-exception p1
+
+    .line 278
     iget-object p1, p0, Lcom/example/ui/m3/SettingsScreen$13;->this$0:Lcom/example/ui/m3/SettingsScreen;
 
     const-string v0, "Full guide"
@@ -93,7 +100,7 @@
     # invokes: Lcom/example/ui/m3/SettingsScreen;->message(Ljava/lang/String;Ljava/lang/String;)V
     invoke-static {p1, v0, v1}, Lcom/example/ui/m3/SettingsScreen;->access$300(Lcom/example/ui/m3/SettingsScreen;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 279
-    :goto_24
+    .line 280
+    :goto_2a
     return-void
 .end method
