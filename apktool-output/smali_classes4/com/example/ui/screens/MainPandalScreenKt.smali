@@ -38604,7 +38604,9 @@
 
     .end local v7    # "$composer":Landroidx/compose/runtime/Composer;
     .local v4, "$composer":Landroidx/compose/runtime/Composer;
-    invoke-static/range {v1 .. v6}, Lcom/example/ui/components/SettingsDialogKt;->SettingsDialog(Lcom/example/data/update/UpdateManager;Lcom/example/ui/components/SettingsSubPage;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+    invoke-static {v15}, Lcom/example/ui/settings/SettingsScreen;->show(Landroid/content/Context;)V
+
+    invoke-interface {v3}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
 
     .line 347
     move-object v5, v4
