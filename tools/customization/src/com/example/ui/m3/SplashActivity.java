@@ -354,7 +354,7 @@ public final class SplashActivity extends Activity {
     private void openGuide() {
         try {
             Intent intent = new Intent();
-            intent.setClassName(this, "com.example.ui.m3.MaterialActivity");
+            intent.setClassName(this, "com.example.MainActivity");
             startActivity(intent);
         } catch (Throwable ignored) {
         }

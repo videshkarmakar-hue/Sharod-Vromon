@@ -34,13 +34,23 @@ Write-Host "[3/4] Baksmali..."
 if ($LASTEXITCODE -ne 0) { throw "baksmali failed" }
 Write-Host "[4/4] Installing..."
 $count = 0
-foreach ($pkg in @("settings", "m3")) {
+$install = @(
+    @{ Package = "settings"; Filter = $null },
+    @{ Package = "m3"; Filter = "SplashActivity*" }
+)
+foreach ($entry in $install) {
+    $pkg = $entry.Package
     $src = Join-Path $SmaliOut "com\example\ui\$pkg"
     if (!(Test-Path $src)) { continue }
     $Target = Join-Path $SmaliRoot "com\example\ui\$pkg"
     if (Test-Path $Target) { Remove-Item $Target -Recurse -Force }
     New-Item -ItemType Directory -Path (Split-Path $Target -Parent) -Force | Out-Null
-    Copy-Item $src $Target -Recurse -Force
+    New-Item -ItemType Directory -Path $Target -Force | Out-Null
+    if ($entry.Filter) {
+        Get-ChildItem $src -Filter $entry.Filter -File | Copy-Item -Destination $Target -Force
+    } else {
+        Copy-Item (Join-Path $src "*") $Target -Recurse -Force
+    }
     $count += (Get-ChildItem $Target -Recurse -Filter *.smali).Count
     Write-Host "  installed $pkg"
 }
