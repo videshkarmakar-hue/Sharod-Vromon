@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 46
+    .line 65
     iput-object p1, p0, Lcom/example/ui/m3/SplashActivity$1;->this$0:Lcom/example/ui/m3/SplashActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,21 +46,21 @@
 .method public onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
     .registers 6
 
-    .line 49
+    .line 68
     invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetTop()I
 
     move-result v0
 
-    .line 50
+    .line 69
     invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetBottom()I
 
     move-result v1
 
-    .line 49
+    .line 68
     const/4 v2, 0x0
 
     invoke-virtual {p1, v2, v0, v2, v1}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 51
+    .line 70
     return-object p2
 .end method

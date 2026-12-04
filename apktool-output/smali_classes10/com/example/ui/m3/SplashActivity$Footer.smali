@@ -1,0 +1,42 @@
+.class final Lcom/example/ui/m3/SplashActivity$Footer;
+.super Ljava/lang/Object;
+.source "SplashActivity.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/example/ui/m3/SplashActivity;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1a
+    name = "Footer"
+.end annotation
+
+
+# instance fields
+.field button:Landroid/widget/LinearLayout;
+
+.field credit:Landroid/widget/TextView;
+
+.field view:Landroid/view/View;
+
+
+# direct methods
+.method private constructor <init>()V
+    .registers 1
+
+    .line 428
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method synthetic constructor <init>(Lcom/example/ui/m3/SplashActivity$1;)V
+    .registers 2
+
+    .line 428
+    invoke-direct {p0}, Lcom/example/ui/m3/SplashActivity$Footer;-><init>()V
+
+    return-void
+.end method
