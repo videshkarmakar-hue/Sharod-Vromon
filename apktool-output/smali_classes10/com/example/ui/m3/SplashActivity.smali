@@ -950,7 +950,7 @@
     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 
     .line 357
-    const-string v1, "com.example.MainActivity"
+    const-string v1, "com.example.ui.m3.MaterialActivity"
 
     invoke-virtual {v0, p0, v1}, Landroid/content/Intent;->setClassName(Landroid/content/Context;Ljava/lang/String;)Landroid/content/Intent;
 

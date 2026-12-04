@@ -54,7 +54,7 @@
 
     move-result-object p1
 
-    const/4 v0, 0x1
+    const/4 v0, 0x0
 
     invoke-interface {p1, v0}, Lcom/example/ui/m3/Shell$Host;->go(I)V
 

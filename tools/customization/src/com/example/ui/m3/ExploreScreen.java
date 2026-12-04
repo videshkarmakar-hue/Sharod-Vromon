@@ -590,17 +590,23 @@ final class ExploreScreen {
 
     private View row(final Data.Pandal pandal) {
         LinearLayout r = M3.row(activity);
-        r.setPadding(M3.dp(activity, 10), M3.dp(activity, 12),
-                M3.dp(activity, 10), M3.dp(activity, 12));
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(M3.dp(activity, 60));
+        r.setPadding(M3.dp(activity, 12), M3.dp(activity, 12),
+                M3.dp(activity, 12), M3.dp(activity, 12));
         boolean visited = Visits.is(activity, pandal.id);
         int accent = visited ? t.visited : (pandal.mustVisit ? t.tertiary : t.primary);
+
+        // Leading slot: icon tile.
         LinearLayout tile = M3.iconTile(activity, t,
                 visited ? "rf_check" : (pandal.mustVisit ? "rf_star" : "rf_pin"),
-                accent, 17f, 12f);
+                accent, 18f, 13f);
         r.addView(tile, new LinearLayout.LayoutParams(
-                M3.dp(activity, 42), M3.dp(activity, 42)));
+                M3.dp(activity, 44), M3.dp(activity, 44)));
+
+        // Supporting slot: headline + supporting text.
         LinearLayout texts = M3.column(activity);
-        TextView name = M3.type(activity, pandal.name, Tokens.TITLE_SMALL,
+        TextView name = M3.type(activity, pandal.name, Tokens.TITLE_MEDIUM,
                 t.onSurface, android.graphics.Typeface.BOLD, 0f);
         name.setMaxLines(1);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -613,13 +619,38 @@ final class ExploreScreen {
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         tp.leftMargin = M3.dp(activity, 14);
         r.addView(texts, tp);
+
+        // Trailing slot: status cluster + chevron.
+        LinearLayout trailing = M3.row(activity);
+        trailing.setGravity(Gravity.CENTER_VERTICAL);
+        if (pandal.mustVisit) {
+            android.widget.ImageView star = M3.icon(activity, "rf_star", 14f, t.tertiary);
+            star.setContentDescription("Must visit");
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
+                    M3.dp(activity, 14), M3.dp(activity, 14));
+            trailing.addView(star, sp);
+        }
         if (pandal.toilet.length() > 0) {
             ImageView toiletIcon = M3.icon(activity, "m3_toilet", 15f, t.secondary);
             toiletIcon.setContentDescription("Nearby toilet");
             LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(
                     M3.dp(activity, 15), M3.dp(activity, 15));
-            ip.leftMargin = M3.dp(activity, Tokens.SPACE_SM);
-            r.addView(toiletIcon, ip);
+            if (trailing.getChildCount() > 0) ip.leftMargin = M3.dp(activity, 6);
+            trailing.addView(toiletIcon, ip);
+        }
+        if (visited) {
+            ImageView check = M3.icon(activity, "rf_check", 14f, t.visited);
+            check.setContentDescription("Visited");
+            LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(
+                    M3.dp(activity, 14), M3.dp(activity, 14));
+            if (trailing.getChildCount() > 0) vp.leftMargin = M3.dp(activity, 6);
+            trailing.addView(check, vp);
+        }
+        if (trailing.getChildCount() > 0) {
+            LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            cl.leftMargin = M3.dp(activity, Tokens.SPACE_SM);
+            r.addView(trailing, cl);
         }
         r.addView(M3.icon(activity, "rf_arrow_right", 16f, t.outline),
                 new LinearLayout.LayoutParams(M3.dp(activity, 16), M3.dp(activity, 16)));

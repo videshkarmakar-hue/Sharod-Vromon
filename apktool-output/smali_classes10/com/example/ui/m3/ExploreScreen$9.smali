@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 626
+    .line 657
     iput-object p2, p0, Lcom/example/ui/m3/ExploreScreen$9;->val$pandal:Lcom/example/ui/m3/Data$Pandal;
 
     iput-object p1, p0, Lcom/example/ui/m3/ExploreScreen$9;->this$0:Lcom/example/ui/m3/ExploreScreen;
@@ -58,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 629
+    .line 660
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen$9;->this$0:Lcom/example/ui/m3/ExploreScreen;
 
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen$9;->val$pandal:Lcom/example/ui/m3/Data$Pandal;
@@ -67,6 +67,6 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/example/ui/m3/ExploreScreen;->showDetail(Lcom/example/ui/m3/Data$Pandal;Z)V
 
-    .line 630
+    .line 661
     return-void
 .end method
