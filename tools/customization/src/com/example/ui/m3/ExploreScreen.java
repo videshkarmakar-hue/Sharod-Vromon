@@ -363,17 +363,14 @@ final class ExploreScreen {
         }
 
         LinearLayout hero = M3.column(activity);
-        hero.setBackground(M3.round(t.tertiaryContainer, activity, Tokens.SHAPE_LG));
-        hero.setPadding(M3.dp(activity, Tokens.SPACE_XL), M3.dp(activity, Tokens.SPACE_XL),
-                M3.dp(activity, Tokens.SPACE_XL), M3.dp(activity, Tokens.SPACE_XL));
         hero.addView(M3.type(activity, trailTitle(pandal.trail), Tokens.LABEL_SMALL,
-                t.onTertiaryContainer, android.graphics.Typeface.BOLD, 0.14f));
+                t.onSurfaceVariant, android.graphics.Typeface.BOLD, 0.14f));
         hero.addView(M3.type(activity, pandal.highlight.length() == 0
                         ? "A must-see stop on your Kolkata pandal route."
-                        : pandal.highlight, Tokens.TITLE_MEDIUM, t.onTertiaryContainer,
+                        : pandal.highlight, Tokens.TITLE_MEDIUM, t.onSurface,
                         android.graphics.Typeface.NORMAL, 0f),
                 M3.lp(activity, LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT, 0, 10, 0, 0));
+                        LinearLayout.LayoutParams.WRAP_CONTENT, 0, 8, 0, 0));
         col.addView(hero, M3.lp(activity, LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 0, Tokens.SPACE_XL, 0, 0));
 
@@ -387,9 +384,6 @@ final class ExploreScreen {
                             LinearLayout.LayoutParams.WRAP_CONTENT, 0, Tokens.SPACE_XL, 0,
                             Tokens.SPACE_SM));
             LinearLayout card = M3.column(activity);
-            card.setBackground(M3.round(t.surfaceContainerLow, activity, Tokens.SHAPE_MD));
-            card.setPadding(M3.dp(activity, 8), M3.dp(activity, 4),
-                    M3.dp(activity, 8), M3.dp(activity, 4));
             if (hasMetro) info(card, "rf_train", "Nearest metro", pandal.metro);
             if (hasToilet) info(card, "m3_toilet", "Toilets", pandal.toilet);
             if (hasFood) info(card, "rf_heart", "Food nearby", pandal.food);
@@ -429,11 +423,8 @@ final class ExploreScreen {
 
     private void info(LinearLayout card, String icon, String label, String value) {
         LinearLayout row = M3.row(activity);
-        row.setPadding(M3.dp(activity, 10), M3.dp(activity, 10),
-                M3.dp(activity, 10), M3.dp(activity, 10));
-        LinearLayout tile = M3.iconTile(activity, t, icon, t.secondary, 17f, 12f);
-        row.addView(tile, new LinearLayout.LayoutParams(
-                M3.dp(activity, 40), M3.dp(activity, 40)));
+        row.setPadding(M3.dp(activity, 14), M3.dp(activity, 12),
+                M3.dp(activity, 14), M3.dp(activity, 12));
         LinearLayout texts = M3.column(activity);
         texts.addView(M3.type(activity, label, Tokens.LABEL_SMALL,
                 t.onSurfaceVariant, android.graphics.Typeface.BOLD, 0.12f));
@@ -441,12 +432,10 @@ final class ExploreScreen {
                 android.graphics.Typeface.NORMAL, 0f),
                 M3.lp(activity, LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT, 0, 4, 0, 0));
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-        tp.leftMargin = M3.dp(activity, 14);
-        row.addView(texts, tp);
+        row.addView(texts, new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         card.addView(row);
-        card.addView(M3.divider(activity, t, 62));
+        card.addView(M3.divider(activity, t, 14));
     }
 
     void showList(String key) {
@@ -506,17 +495,14 @@ final class ExploreScreen {
                         M3.lp(activity, LinearLayout.LayoutParams.MATCH_PARENT,
                                 LinearLayout.LayoutParams.WRAP_CONTENT, 2, Tokens.SPACE_MD, 0,
                                 Tokens.SPACE_SM));
-                LinearLayout card = M3.column(activity);
-                card.setBackground(M3.round(t.surfaceContainerLow, activity, Tokens.SHAPE_MD));
-                card.setPadding(M3.dp(activity, 4), M3.dp(activity, 2),
-                        M3.dp(activity, 4), M3.dp(activity, 2));
+                LinearLayout groupView = M3.column(activity);
                 List<Data.Pandal> group = entry.getValue();
                 int limit = Math.min(group.size(), 60);
                 for (int i = 0; i < limit; i++) {
-                    card.addView(row(group.get(i)));
-                    if (i < limit - 1) card.addView(M3.divider(activity, t, 64));
+                    groupView.addView(row(group.get(i)));
+                    if (i < limit - 1) groupView.addView(M3.divider(activity, t, 14));
                 }
-                col.addView(card);
+                col.addView(groupView);
             }
         }
         setBody(scroll, "Explore", 0);
@@ -530,10 +516,10 @@ final class ExploreScreen {
         scroll.addView(col, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (!trainsOnly) {
-            addRoutes(col, "Metro", Data.metro(), t.primary, "rf_train");
+            addRoutes(col, "Metro", Data.metro());
         }
         if (!metroOnly) {
-            addRoutes(col, "Local trains", Data.trains(), t.secondary, "rf_train");
+            addRoutes(col, "Local trains", Data.trains());
         }
         boolean emptyMetro = metroOnly && Data.metro().isEmpty();
         boolean emptyTrains = trainsOnly && Data.trains().isEmpty();
@@ -545,8 +531,7 @@ final class ExploreScreen {
         setBody(scroll, metroOnly ? "Metro" : (trainsOnly ? "Local trains" : "Metro & trains"), 0);
     }
 
-    private void addRoutes(LinearLayout col, String label, List<Data.Route> routes,
-                           int accent, String icon) {
+    private void addRoutes(LinearLayout col, String label, List<Data.Route> routes) {
         if (routes.isEmpty()) return;
         col.addView(M3.type(activity, label.toUpperCase(), Tokens.LABEL_SMALL,
                 t.onSurfaceVariant, android.graphics.Typeface.BOLD, 0.12f),
@@ -554,17 +539,11 @@ final class ExploreScreen {
                         LinearLayout.LayoutParams.WRAP_CONTENT, 2, Tokens.SPACE_MD, 0,
                         Tokens.SPACE_SM));
         LinearLayout card = M3.column(activity);
-        card.setBackground(M3.round(t.surfaceContainerLow, activity, Tokens.SHAPE_MD));
-        card.setPadding(M3.dp(activity, 4), M3.dp(activity, 2),
-                M3.dp(activity, 4), M3.dp(activity, 2));
         for (int i = 0; i < routes.size(); i++) {
             Data.Route route = routes.get(i);
             LinearLayout r = M3.row(activity);
-            r.setPadding(M3.dp(activity, 10), M3.dp(activity, 10),
-                    M3.dp(activity, 10), M3.dp(activity, 10));
-            LinearLayout tile = M3.iconTile(activity, t, icon, accent, 17f, 12f);
-            r.addView(tile, new LinearLayout.LayoutParams(
-                    M3.dp(activity, 40), M3.dp(activity, 40)));
+            r.setPadding(M3.dp(activity, 14), M3.dp(activity, 12),
+                    M3.dp(activity, 14), M3.dp(activity, 12));
             LinearLayout texts = M3.column(activity);
             texts.addView(M3.type(activity, route.title, Tokens.TITLE_SMALL,
                     t.onSurface, android.graphics.Typeface.BOLD, 0f));
@@ -576,35 +555,33 @@ final class ExploreScreen {
             }
             LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0,
                     LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-            tp.leftMargin = M3.dp(activity, 14);
             r.addView(texts, tp);
             if (route.count.length() > 0) {
+                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
+                cp.leftMargin = M3.dp(activity, Tokens.SPACE_SM);
                 r.addView(M3.type(activity, route.count, Tokens.BODY_SMALL,
-                        t.onSurfaceVariant, android.graphics.Typeface.NORMAL, 0f));
+                        t.onSurfaceVariant, android.graphics.Typeface.NORMAL, 0f), cp);
             }
             card.addView(r);
-            if (i < routes.size() - 1) card.addView(M3.divider(activity, t, 64));
+            if (i < routes.size() - 1) card.addView(M3.divider(activity, t, 14));
         }
         col.addView(card);
     }
 
+    /**
+     * Plain pandal row: headline and supporting line only. No icon tile, no
+     * status cluster, no chevron and no card container - the whole row is the
+     * single tap target.
+     */
     private View row(final Data.Pandal pandal) {
         LinearLayout r = M3.row(activity);
         r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setMinimumHeight(M3.dp(activity, 60));
-        r.setPadding(M3.dp(activity, 12), M3.dp(activity, 12),
-                M3.dp(activity, 12), M3.dp(activity, 12));
-        boolean visited = Visits.is(activity, pandal.id);
-        int accent = visited ? t.visited : (pandal.mustVisit ? t.tertiary : t.primary);
+        r.setMinimumHeight(M3.dp(activity, 56));
+        r.setPadding(M3.dp(activity, 14), M3.dp(activity, 14),
+                M3.dp(activity, 14), M3.dp(activity, 14));
 
-        // Leading slot: icon tile.
-        LinearLayout tile = M3.iconTile(activity, t,
-                visited ? "rf_check" : (pandal.mustVisit ? "rf_star" : "rf_pin"),
-                accent, 18f, 13f);
-        r.addView(tile, new LinearLayout.LayoutParams(
-                M3.dp(activity, 44), M3.dp(activity, 44)));
-
-        // Supporting slot: headline + supporting text.
         LinearLayout texts = M3.column(activity);
         TextView name = M3.type(activity, pandal.name, Tokens.TITLE_MEDIUM,
                 t.onSurface, android.graphics.Typeface.BOLD, 0f);
@@ -615,45 +592,20 @@ final class ExploreScreen {
                 t.onSurfaceVariant, android.graphics.Typeface.NORMAL, 0f),
                 M3.lp(activity, LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT, 0, 3, 0, 0));
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-        tp.leftMargin = M3.dp(activity, 14);
-        r.addView(texts, tp);
+        r.addView(texts, new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
-        // Trailing slot: status cluster + chevron.
-        LinearLayout trailing = M3.row(activity);
-        trailing.setGravity(Gravity.CENTER_VERTICAL);
-        if (pandal.mustVisit) {
-            android.widget.ImageView star = M3.icon(activity, "rf_star", 14f, t.tertiary);
-            star.setContentDescription("Must visit");
-            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
-                    M3.dp(activity, 14), M3.dp(activity, 14));
-            trailing.addView(star, sp);
+        boolean visited = Visits.is(activity, pandal.id);
+        if (visited && pandal.mustVisit) {
+            r.setContentDescription(pandal.name + ", visited, must visit");
+        } else if (visited) {
+            r.setContentDescription(pandal.name + ", visited");
+        } else if (pandal.mustVisit) {
+            r.setContentDescription(pandal.name + ", must visit");
+        } else {
+            r.setContentDescription(pandal.name);
         }
-        if (pandal.toilet.length() > 0) {
-            ImageView toiletIcon = M3.icon(activity, "m3_toilet", 15f, t.secondary);
-            toiletIcon.setContentDescription("Nearby toilet");
-            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(
-                    M3.dp(activity, 15), M3.dp(activity, 15));
-            if (trailing.getChildCount() > 0) ip.leftMargin = M3.dp(activity, 6);
-            trailing.addView(toiletIcon, ip);
-        }
-        if (visited) {
-            ImageView check = M3.icon(activity, "rf_check", 14f, t.visited);
-            check.setContentDescription("Visited");
-            LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(
-                    M3.dp(activity, 14), M3.dp(activity, 14));
-            if (trailing.getChildCount() > 0) vp.leftMargin = M3.dp(activity, 6);
-            trailing.addView(check, vp);
-        }
-        if (trailing.getChildCount() > 0) {
-            LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            cl.leftMargin = M3.dp(activity, Tokens.SPACE_SM);
-            r.addView(trailing, cl);
-        }
-        r.addView(M3.icon(activity, "rf_arrow_right", 16f, t.outline),
-                new LinearLayout.LayoutParams(M3.dp(activity, 16), M3.dp(activity, 16)));
+
         r.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -665,15 +617,12 @@ final class ExploreScreen {
     }
 
     private void render(LinearLayout parent, List<Data.Pandal> list, int limit) {
-        LinearLayout card = M3.column(activity);
-        card.setBackground(M3.round(t.surfaceContainerLow, activity, Tokens.SHAPE_MD));
-        card.setPadding(M3.dp(activity, 4), M3.dp(activity, 2),
-                M3.dp(activity, 4), M3.dp(activity, 2));
+        LinearLayout groupView = M3.column(activity);
         for (int i = 0; i < limit; i++) {
-            card.addView(row(list.get(i)));
-            if (i < limit - 1) card.addView(M3.divider(activity, t, 64));
+            groupView.addView(row(list.get(i)));
+            if (i < limit - 1) groupView.addView(M3.divider(activity, t, 14));
         }
-        parent.addView(card, M3.lp(activity, LinearLayout.LayoutParams.MATCH_PARENT,
+        parent.addView(groupView, M3.lp(activity, LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 0, 0, 0, 0));
         if (list.size() > limit) {
             parent.addView(M3.type(activity, "Showing " + limit + " of " + list.size(),

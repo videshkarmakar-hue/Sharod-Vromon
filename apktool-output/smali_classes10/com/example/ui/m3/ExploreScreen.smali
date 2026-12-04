@@ -266,8 +266,8 @@
     return-void
 .end method
 
-.method private addRoutes(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/util/List;ILjava/lang/String;)V
-    .registers 24
+.method private addRoutes(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/util/List;)V
+    .registers 22
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -275,13 +275,11 @@
             "Ljava/lang/String;",
             "Ljava/util/List<",
             "Lcom/example/ui/m3/Data$Route;",
-            ">;I",
-            "Ljava/lang/String;",
-            ")V"
+            ">;)V"
         }
     .end annotation
 
-    .line 550
+    .line 535
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -294,7 +292,7 @@
 
     return-void
 
-    .line 551
+    .line 536
     :cond_b
     iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
@@ -318,7 +316,7 @@
 
     iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 553
+    .line 538
     const/4 v4, -0x1
 
     const/4 v5, -0x2
@@ -335,75 +333,29 @@
 
     move-result-object v3
 
-    .line 551
+    .line 536
     invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 556
+    .line 541
     iget-object v2, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     invoke-static {v2}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    .line 557
-    iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v3, v3, Lcom/example/ui/m3/Tokens;->surfaceContainerLow:I
-
-    iget-object v4, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v5, 0x41c00000    # 24.0f
-
-    invoke-static {v3, v4, v5}, Lcom/example/ui/m3/M3;->round(ILandroid/content/Context;F)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 558
-    iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v4, 0x40800000    # 4.0f
-
-    invoke-static {v3, v4}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v3
-
-    iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v5, v6}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 559
-    invoke-static {v7, v4}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v4
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v7, v6}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v6
-
-    .line 558
-    invoke-virtual {v2, v3, v5, v4, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 560
+    .line 542
     const/4 v3, 0x0
 
     move v4, v3
 
-    :goto_65
+    :goto_39
     invoke-interface/range {p3 .. p3}, Ljava/util/List;->size()I
 
     move-result v5
 
-    if-ge v4, v5, :cond_149
+    if-ge v4, v5, :cond_fe
 
-    .line 561
+    .line 543
     move-object/from16 v5, p3
 
     invoke-interface {v5, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -412,17 +364,17 @@
 
     check-cast v6, Lcom/example/ui/m3/Data$Route;
 
-    .line 562
+    .line 544
     iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     invoke-static {v7}, Lcom/example/ui/m3/M3;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v7
 
-    .line 563
+    .line 545
     iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    const/high16 v9, 0x41200000    # 10.0f
+    const/high16 v9, 0x41600000    # 14.0f
 
     invoke-static {v8, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
@@ -430,50 +382,7 @@
 
     iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    invoke-static {v10, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v10
-
-    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 564
-    invoke-static {v11, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v11
-
-    iget-object v12, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v12, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v9
-
-    .line 563
-    invoke-virtual {v7, v8, v10, v11, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 565
-    iget-object v12, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    iget-object v13, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    const/high16 v16, 0x41880000    # 17.0f
-
-    const/high16 v17, 0x41400000    # 12.0f
-
-    move/from16 v15, p4
-
-    move-object/from16 v14, p5
-
-    invoke-static/range {v12 .. v17}, Lcom/example/ui/m3/M3;->iconTile(Landroid/content/Context;Lcom/example/ui/m3/Tokens;Ljava/lang/String;IFF)Landroid/widget/LinearLayout;
-
-    move-result-object v8
-
-    .line 566
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
-
-    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 567
-    const/high16 v11, 0x42200000    # 40.0f
+    const/high16 v11, 0x41400000    # 12.0f
 
     invoke-static {v10, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
@@ -481,181 +390,189 @@
 
     iget-object v12, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    invoke-static {v12, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    .line 546
+    invoke-static {v12, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v12
+
+    iget-object v13, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    invoke-static {v13, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
     move-result v11
 
-    invoke-direct {v9, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    .line 545
+    invoke-virtual {v7, v8, v10, v12, v11}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 566
-    invoke-virtual {v7, v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 568
+    .line 547
     iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     invoke-static {v8}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v8
 
-    .line 569
-    iget-object v9, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    iget-object v10, v6, Lcom/example/ui/m3/Data$Route;->title:Ljava/lang/String;
-
-    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v12, v11, Lcom/example/ui/m3/Tokens;->onSurface:I
-
-    const/4 v13, 0x1
-
-    const/4 v14, 0x0
-
-    const/high16 v11, 0x41700000    # 15.0f
-
-    invoke-static/range {v9 .. v14}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
-
-    move-result-object v9
-
-    invoke-virtual {v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 571
-    iget-object v9, v6, Lcom/example/ui/m3/Data$Route;->subtitle:Ljava/lang/String;
-
-    invoke-virtual {v9}, Ljava/lang/String;->length()I
-
-    move-result v9
-
-    if-lez v9, :cond_fd
-
-    .line 572
+    .line 548
     iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    iget-object v11, v6, Lcom/example/ui/m3/Data$Route;->subtitle:Ljava/lang/String;
+    iget-object v11, v6, Lcom/example/ui/m3/Data$Route;->title:Ljava/lang/String;
 
-    iget-object v9, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    iget-object v12, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    iget v13, v9, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
+    iget v13, v12, Lcom/example/ui/m3/Tokens;->onSurface:I
 
-    const/4 v14, 0x0
+    const/4 v14, 0x1
 
     const/4 v15, 0x0
 
-    const/high16 v12, 0x41480000    # 12.5f
+    const/high16 v12, 0x41700000    # 15.0f
 
     invoke-static/range {v10 .. v15}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
 
-    move-result-object v9
-
-    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 574
-    const/4 v11, -0x1
-
-    const/4 v12, -0x2
-
-    const/4 v13, 0x0
-
-    const/high16 v14, 0x40000000    # 2.0f
-
-    const/16 v16, 0x0
-
-    invoke-static/range {v10 .. v16}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
-
     move-result-object v10
 
-    .line 572
-    invoke-virtual {v8, v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 577
-    :cond_fd
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    .line 550
+    iget-object v10, v6, Lcom/example/ui/m3/Data$Route;->subtitle:Ljava/lang/String;
 
-    const/4 v10, -0x2
-
-    const/high16 v11, 0x3f800000    # 1.0f
-
-    invoke-direct {v9, v3, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    .line 579
-    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v11, 0x41600000    # 14.0f
-
-    invoke-static {v10, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    invoke-virtual {v10}, Ljava/lang/String;->length()I
 
     move-result v10
 
-    iput v10, v9, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    if-lez v10, :cond_ae
 
-    .line 580
-    invoke-virtual {v7, v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 551
+    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 581
+    iget-object v12, v6, Lcom/example/ui/m3/Data$Route;->subtitle:Ljava/lang/String;
+
+    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+
+    iget v14, v10, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
+
+    const/4 v15, 0x0
+
+    const/16 v16, 0x0
+
+    const/high16 v13, 0x41480000    # 12.5f
+
+    invoke-static/range {v11 .. v16}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
+
+    move-result-object v10
+
+    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    .line 553
+    const/4 v12, -0x1
+
+    const/4 v13, -0x2
+
+    const/4 v14, 0x0
+
+    const/high16 v15, 0x40000000    # 2.0f
+
+    const/16 v17, 0x0
+
+    invoke-static/range {v11 .. v17}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v11
+
+    .line 551
+    invoke-virtual {v8, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 556
+    :cond_ae
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v11, 0x3f800000    # 1.0f
+
+    const/4 v12, -0x2
+
+    invoke-direct {v10, v3, v12, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    .line 558
+    invoke-virtual {v7, v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 559
     iget-object v8, v6, Lcom/example/ui/m3/Data$Route;->count:Ljava/lang/String;
 
     invoke-virtual {v8}, Ljava/lang/String;->length()I
 
     move-result v8
 
-    if-lez v8, :cond_12d
+    if-lez v8, :cond_e4
 
-    .line 582
-    iget-object v9, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 560
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    iget-object v10, v6, Lcom/example/ui/m3/Data$Route;->count:Ljava/lang/String;
+    invoke-direct {v8, v12, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 563
+    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    const/high16 v11, 0x41000000    # 8.0f
+
+    invoke-static {v10, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v10
+
+    iput v10, v8, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 564
+    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    iget-object v12, v6, Lcom/example/ui/m3/Data$Route;->count:Ljava/lang/String;
 
     iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    iget v12, v6, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
+    iget v14, v6, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
 
-    const/4 v13, 0x0
+    const/4 v15, 0x0
 
-    const/4 v14, 0x0
+    const/16 v16, 0x0
 
-    const/high16 v11, 0x41480000    # 12.5f
+    const/high16 v13, 0x41480000    # 12.5f
 
-    invoke-static/range {v9 .. v14}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
+    invoke-static/range {v11 .. v16}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
 
     move-result-object v6
 
-    invoke-virtual {v7, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v7, v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 585
-    :cond_12d
+    .line 567
+    :cond_e4
     invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 586
+    .line 568
     invoke-interface {v5}, Ljava/util/List;->size()I
 
     move-result v6
 
     add-int/lit8 v6, v6, -0x1
 
-    if-ge v4, v6, :cond_145
+    if-ge v4, v6, :cond_fa
 
     iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    const/high16 v8, 0x42800000    # 64.0f
-
-    invoke-static {v6, v7, v8}, Lcom/example/ui/m3/M3;->divider(Landroid/content/Context;Lcom/example/ui/m3/Tokens;F)Landroid/view/View;
+    invoke-static {v6, v7, v9}, Lcom/example/ui/m3/M3;->divider(Landroid/content/Context;Lcom/example/ui/m3/Tokens;F)Landroid/view/View;
 
     move-result-object v6
 
     invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 560
-    :cond_145
+    .line 542
+    :cond_fa
     add-int/lit8 v4, v4, 0x1
 
-    goto/16 :goto_65
+    goto/16 :goto_39
 
-    .line 588
-    :cond_149
+    .line 570
+    :cond_fe
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 589
+    .line 571
     return-void
 .end method
 
@@ -670,26 +587,26 @@
         }
     .end annotation
 
-    .line 728
+    .line 677
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 729
+    .line 678
     invoke-static {}, Lcom/example/ui/m3/Data;->all()Ljava/util/List;
 
     move-result-object v1
 
     invoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 730
+    .line 679
     invoke-static {}, Lcom/example/ui/m3/Data;->theme()Ljava/util/List;
 
     move-result-object v1
 
     invoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 731
+    .line 680
     return-object v0
 .end method
 
@@ -1053,19 +970,19 @@
 .method private empty(Landroid/widget/LinearLayout;Ljava/lang/String;)V
     .registers 14
 
-    .line 687
+    .line 636
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 688
+    .line 637
     const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 689
+    .line 638
     iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     const/high16 v2, 0x41c00000    # 24.0f
@@ -1084,7 +1001,7 @@
 
     iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 690
+    .line 639
     invoke-static {v5, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
     move-result v2
@@ -1095,10 +1012,10 @@
 
     move-result v4
 
-    .line 689
+    .line 638
     invoke-virtual {v0, v1, v3, v2, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 691
+    .line 640
     iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
@@ -1117,7 +1034,7 @@
 
     iget-object v3, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 692
+    .line 641
     invoke-static {v3, v4}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
     move-result v3
@@ -1130,10 +1047,10 @@
 
     invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 691
+    .line 640
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 693
+    .line 642
     iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
@@ -1154,7 +1071,7 @@
 
     iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 695
+    .line 644
     const/4 v2, -0x2
 
     const/4 v3, -0x2
@@ -1171,13 +1088,13 @@
 
     move-result-object v1
 
-    .line 693
+    .line 642
     invoke-virtual {v0, p2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 697
+    .line 646
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 698
+    .line 647
     return-void
 .end method
 
@@ -1210,32 +1127,32 @@
 .method private hideKeyboard()V
     .registers 4
 
-    .line 718
+    .line 667
     :try_start_0
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     const-string v1, "input_method"
 
-    .line 719
+    .line 668
     invoke-virtual {v0, v1}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Landroid/view/inputmethod/InputMethodManager;
 
-    .line 720
+    .line 669
     iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     invoke-virtual {v1}, Landroid/app/Activity;->getCurrentFocus()Landroid/view/View;
 
     move-result-object v1
 
-    .line 721
+    .line 670
     if-eqz v0, :cond_1e
 
     if-eqz v1, :cond_1e
 
-    .line 722
+    .line 671
     invoke-virtual {v1}, Landroid/view/View;->getWindowToken()Landroid/os/IBinder;
 
     move-result-object v1
@@ -1248,7 +1165,7 @@
 
     goto :goto_1e
 
-    .line 724
+    .line 673
     :catchall_1d
     move-exception v0
 
@@ -1256,77 +1173,32 @@
     :goto_1e
     nop
 
-    .line 725
+    .line 674
     return-void
 .end method
 
 .method private info(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    .registers 16
+    .registers 14
 
-    .line 431
-    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 425
+    iget-object p2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    invoke-static {v0}, Lcom/example/ui/m3/M3;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v0
-
-    .line 432
-    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v2, 0x41200000    # 10.0f
-
-    invoke-static {v1, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v1
-
-    iget-object v3, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v3, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v3
-
-    iget-object v4, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 433
-    invoke-static {v4, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v4
-
-    iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v5, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v2
-
-    .line 432
-    invoke-virtual {v0, v1, v3, v4, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 434
-    iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    iget-object v6, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v8, v1, Lcom/example/ui/m3/Tokens;->secondary:I
-
-    const/high16 v9, 0x41880000    # 17.0f
-
-    const/high16 v10, 0x41400000    # 12.0f
-
-    move-object v7, p2
-
-    invoke-static/range {v5 .. v10}, Lcom/example/ui/m3/M3;->iconTile(Landroid/content/Context;Lcom/example/ui/m3/Tokens;Ljava/lang/String;IFF)Landroid/widget/LinearLayout;
+    invoke-static {p2}, Lcom/example/ui/m3/M3;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object p2
 
-    .line 435
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+    .line 426
+    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    const/high16 v1, 0x41600000    # 14.0f
+
+    invoke-static {v0, v1}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v0
 
     iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 436
-    const/high16 v3, 0x42200000    # 40.0f
+    const/high16 v3, 0x41400000    # 12.0f
 
     invoke-static {v2, v3}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
@@ -1334,131 +1206,122 @@
 
     iget-object v4, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    invoke-static {v4, v3}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    .line 427
+    invoke-static {v4, v1}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    invoke-static {v5, v3}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
     move-result v3
 
-    invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    .line 426
+    invoke-virtual {p2, v0, v2, v4, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 435
-    invoke-virtual {v0, p2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 428
+    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 437
-    iget-object p2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    invoke-static {v0}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    invoke-static {p2}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
+    move-result-object v0
 
-    move-result-object p2
+    .line 429
+    iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 438
-    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    iget-object v3, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    iget v5, v3, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
 
-    iget v4, v2, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
+    const/4 v6, 0x1
 
-    const/4 v5, 0x1
+    const v7, 0x3df5c28f    # 0.12f
 
-    const v6, 0x3df5c28f    # 0.12f
+    const/high16 v4, 0x41300000    # 11.0f
 
-    const/high16 v3, 0x41300000    # 11.0f
+    move-object v3, p3
 
-    move-object v2, p3
-
-    invoke-static/range {v1 .. v6}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
+    invoke-static/range {v2 .. v7}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
 
     move-result-object p3
 
-    invoke-virtual {p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v0, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 440
-    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 431
+    iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object p3, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    iget v4, p3, Lcom/example/ui/m3/Tokens;->onSurface:I
-
-    const/4 v5, 0x0
+    iget v5, p3, Lcom/example/ui/m3/Tokens;->onSurface:I
 
     const/4 v6, 0x0
 
-    const/high16 v3, 0x41600000    # 14.0f
+    const/4 v7, 0x0
 
-    move-object v2, p4
+    const/high16 v4, 0x41600000    # 14.0f
 
-    invoke-static/range {v1 .. v6}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
+    move-object v3, p4
+
+    invoke-static/range {v2 .. v7}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
 
     move-result-object p3
 
-    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 442
-    const/4 v2, -0x1
+    .line 433
+    const/4 v3, -0x1
 
-    const/4 v3, -0x2
+    const/4 v4, -0x2
 
-    const/4 v4, 0x0
+    const/4 v5, 0x0
 
-    const/high16 v5, 0x40800000    # 4.0f
+    const/high16 v6, 0x40800000    # 4.0f
 
-    const/4 v7, 0x0
+    const/4 v8, 0x0
 
-    invoke-static/range {v1 .. v7}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static/range {v2 .. v8}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object p4
 
-    .line 440
-    invoke-virtual {p2, p3, p4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 431
+    invoke-virtual {v0, p3, p4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 444
+    .line 435
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 p4, -0x2
 
-    const/high16 v1, 0x3f800000    # 1.0f
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    const/4 v2, 0x0
+    const/4 v3, 0x0
 
-    invoke-direct {p3, v2, p4, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {p3, v3, p4, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 446
-    iget-object p4, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    invoke-virtual {p2, v0, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const/high16 v1, 0x41600000    # 14.0f
+    .line 437
+    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-static {p4, v1}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result p4
-
-    iput p4, p3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 447
-    invoke-virtual {v0, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 448
-    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 449
+    .line 438
     iget-object p2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object p3, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    const/high16 p4, 0x42780000    # 62.0f
-
-    invoke-static {p2, p3, p4}, Lcom/example/ui/m3/M3;->divider(Landroid/content/Context;Lcom/example/ui/m3/Tokens;F)Landroid/view/View;
+    invoke-static {p2, p3, v1}, Lcom/example/ui/m3/M3;->divider(Landroid/content/Context;Lcom/example/ui/m3/Tokens;F)Landroid/view/View;
 
     move-result-object p2
 
     invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 450
+    .line 439
     return-void
 .end method
 
 .method private openMaps(Ljava/lang/String;)V
     .registers 7
 
-    .line 736
+    .line 685
     const-string v0, "android.intent.action.VIEW"
 
     :try_start_2
@@ -1476,7 +1339,7 @@
 
     move-result-object v3
 
-    .line 737
+    .line 686
     invoke-static {p1}, Landroid/net/Uri;->encode(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
@@ -1495,19 +1358,19 @@
 
     invoke-direct {v2, v0, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 736
+    .line 685
     invoke-virtual {v1, v2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end_27
     .catchall {:try_start_2 .. :try_end_27} :catchall_28
 
-    .line 746
+    .line 695
     goto :goto_5c
 
-    .line 738
+    .line 687
     :catchall_28
     move-exception v1
 
-    .line 740
+    .line 689
     :try_start_29
     iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
@@ -1523,7 +1386,7 @@
 
     move-result-object v3
 
-    .line 742
+    .line 691
     invoke-static {p1}, Landroid/net/Uri;->encode(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
@@ -1536,26 +1399,26 @@
 
     move-result-object p1
 
-    .line 741
+    .line 690
     invoke-static {p1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object p1
 
     invoke-direct {v2, v0, p1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 740
+    .line 689
     invoke-virtual {v1, v2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end_4e
     .catchall {:try_start_29 .. :try_end_4e} :catchall_4f
 
-    .line 745
+    .line 694
     goto :goto_5c
 
-    .line 743
+    .line 692
     :catchall_4f
     move-exception p1
 
-    .line 744
+    .line 693
     iget-object p1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     const-string v0, "No maps app available"
@@ -1568,7 +1431,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 747
+    .line 696
     :goto_5c
     return-void
 .end method
@@ -1595,68 +1458,20 @@
         }
     .end annotation
 
-    .line 668
+    .line 620
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 669
-    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v1, v1, Lcom/example/ui/m3/Tokens;->surfaceContainerLow:I
-
-    iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v3, 0x41c00000    # 24.0f
-
-    invoke-static {v1, v2, v3}, Lcom/example/ui/m3/M3;->round(ILandroid/content/Context;F)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 670
-    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v2, 0x40800000    # 4.0f
-
-    invoke-static {v1, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v1
-
-    iget-object v3, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v4, 0x40000000    # 2.0f
-
-    invoke-static {v3, v4}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v3
-
-    iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 671
-    invoke-static {v5, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v2
-
-    iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v5, v4}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v4
-
-    .line 670
-    invoke-virtual {v0, v1, v3, v2, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 672
+    .line 621
     const/4 v1, 0x0
 
-    :goto_35
-    if-ge v1, p3, :cond_58
+    :goto_7
+    if-ge v1, p3, :cond_2a
 
-    .line 673
+    .line 622
     invoke-interface {p2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v2
@@ -1669,16 +1484,16 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 674
+    .line 623
     add-int/lit8 v2, p3, -0x1
 
-    if-ge v1, v2, :cond_55
+    if-ge v1, v2, :cond_27
 
     iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object v3, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    const/high16 v4, 0x42800000    # 64.0f
+    const/high16 v4, 0x41600000    # 14.0f
 
     invoke-static {v2, v3, v4}, Lcom/example/ui/m3/M3;->divider(Landroid/content/Context;Lcom/example/ui/m3/Tokens;F)Landroid/view/View;
 
@@ -1686,14 +1501,14 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 672
-    :cond_55
+    .line 621
+    :cond_27
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_35
+    goto :goto_7
 
-    .line 676
-    :cond_58
+    .line 625
+    :cond_2a
     iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     const/4 v7, 0x0
@@ -1714,14 +1529,14 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 678
+    .line 627
     invoke-interface {p2}, Ljava/util/List;->size()I
 
     move-result v0
 
-    if-le v0, p3, :cond_ac
+    if-le v0, p3, :cond_7e
 
-    .line 679
+    .line 628
     iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1772,7 +1587,7 @@
 
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 681
+    .line 630
     const/4 v1, -0x2
 
     const/4 v2, -0x2
@@ -1787,536 +1602,284 @@
 
     move-result-object p3
 
-    .line 679
+    .line 628
     invoke-virtual {p1, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 684
-    :cond_ac
+    .line 633
+    :cond_7e
     return-void
 .end method
 
 .method private row(Lcom/example/ui/m3/Data$Pandal;)Landroid/view/View;
-    .registers 22
+    .registers 12
 
-    .line 592
-    move-object/from16 v0, p0
+    .line 579
+    iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    move-object/from16 v1, p1
+    invoke-static {v0}, Lcom/example/ui/m3/M3;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    iget-object v2, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    move-result-object v0
 
-    invoke-static {v2}, Lcom/example/ui/m3/M3;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
+    .line 580
+    const/16 v1, 0x10
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 581
+    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    const/high16 v2, 0x42600000    # 56.0f
+
+    invoke-static {v1, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
+
+    .line 582
+    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    const/high16 v2, 0x41600000    # 14.0f
+
+    invoke-static {v1, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v1
+
+    iget-object v3, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    invoke-static {v3, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    iget-object v4, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    .line 583
+    invoke-static {v4, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    invoke-static {v5, v2}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    .line 582
+    invoke-virtual {v0, v1, v3, v4, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 585
+    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    invoke-static {v1}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v1
+
+    .line 586
+    iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    iget-object v3, p1, Lcom/example/ui/m3/Data$Pandal;->name:Ljava/lang/String;
+
+    iget-object v4, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+
+    iget v5, v4, Lcom/example/ui/m3/Tokens;->onSurface:I
+
+    const/4 v6, 0x1
+
+    const/4 v7, 0x0
+
+    const/high16 v4, 0x41900000    # 18.0f
+
+    invoke-static/range {v2 .. v7}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
 
     move-result-object v2
 
-    .line 593
-    const/16 v3, 0x10
+    .line 588
+    const/4 v3, 0x1
 
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 594
-    iget-object v4, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 589
+    sget-object v3, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    const/high16 v5, 0x42700000    # 60.0f
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    invoke-static {v4, v5}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    .line 590
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    move-result v4
+    .line 591
+    iget-object v4, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
+    invoke-virtual {p1}, Lcom/example/ui/m3/Data$Pandal;->meta()Ljava/lang/String;
 
-    .line 595
-    iget-object v4, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    move-result-object v5
 
-    const/high16 v5, 0x41400000    # 12.0f
+    iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    invoke-static {v4, v5}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v4
-
-    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v6, v5}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v6
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 596
-    invoke-static {v7, v5}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v7
-
-    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v8, v5}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    .line 595
-    invoke-virtual {v2, v4, v6, v7, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 597
-    iget-object v4, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    iget-object v5, v1, Lcom/example/ui/m3/Data$Pandal;->id:Ljava/lang/String;
-
-    invoke-static {v4, v5}, Lcom/example/ui/m3/Visits;->is(Landroid/content/Context;Ljava/lang/String;)Z
-
-    move-result v4
-
-    .line 598
-    if-eqz v4, :cond_47
-
-    iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v5, v5, Lcom/example/ui/m3/Tokens;->visited:I
-
-    :goto_45
-    move v9, v5
-
-    goto :goto_55
-
-    :cond_47
-    iget-boolean v5, v1, Lcom/example/ui/m3/Data$Pandal;->mustVisit:Z
-
-    if-eqz v5, :cond_50
-
-    iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v5, v5, Lcom/example/ui/m3/Tokens;->tertiary:I
-
-    goto :goto_45
-
-    :cond_50
-    iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v5, v5, Lcom/example/ui/m3/Tokens;->primary:I
-
-    goto :goto_45
-
-    .line 601
-    :goto_55
-    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    .line 602
-    const-string v5, "rf_star"
-
-    const-string v12, "rf_check"
-
-    if-eqz v4, :cond_61
-
-    move-object v8, v12
-
-    goto :goto_69
-
-    :cond_61
-    iget-boolean v8, v1, Lcom/example/ui/m3/Data$Pandal;->mustVisit:Z
-
-    if-eqz v8, :cond_67
-
-    move-object v8, v5
-
-    goto :goto_69
-
-    :cond_67
-    const-string v8, "rf_pin"
-
-    .line 601
-    :goto_69
-    const/high16 v10, 0x41900000    # 18.0f
-
-    const/high16 v11, 0x41500000    # 13.0f
-
-    invoke-static/range {v6 .. v11}, Lcom/example/ui/m3/M3;->iconTile(Landroid/content/Context;Lcom/example/ui/m3/Tokens;Ljava/lang/String;IFF)Landroid/widget/LinearLayout;
-
-    move-result-object v6
-
-    .line 604
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
-
-    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 605
-    const/high16 v9, 0x42300000    # 44.0f
-
-    invoke-static {v8, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v8
-
-    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v10, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v9
-
-    invoke-direct {v7, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 604
-    invoke-virtual {v2, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 608
-    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v6}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v6
-
-    .line 609
-    iget-object v13, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    iget-object v14, v1, Lcom/example/ui/m3/Data$Pandal;->name:Ljava/lang/String;
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v7, v7, Lcom/example/ui/m3/Tokens;->onSurface:I
-
-    const/16 v17, 0x1
-
-    const/16 v18, 0x0
-
-    const/high16 v15, 0x41900000    # 18.0f
-
-    move/from16 v16, v7
-
-    invoke-static/range {v13 .. v18}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
-
-    move-result-object v7
-
-    .line 611
-    const/4 v8, 0x1
-
-    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setMaxLines(I)V
-
-    .line 612
-    sget-object v8, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-
-    .line 613
-    invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 614
-    iget-object v13, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-virtual {v1}, Lcom/example/ui/m3/Data$Pandal;->meta()Ljava/lang/String;
-
-    move-result-object v14
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v7, v7, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
-
-    const/16 v17, 0x0
-
-    const/high16 v15, 0x41480000    # 12.5f
-
-    move/from16 v16, v7
-
-    invoke-static/range {v13 .. v18}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
-
-    move-result-object v7
-
-    iget-object v13, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 616
-    const/4 v14, -0x1
-
-    const/4 v15, -0x2
-
-    const/16 v16, 0x0
-
-    const/high16 v17, 0x40400000    # 3.0f
-
-    const/16 v19, 0x0
-
-    invoke-static/range {v13 .. v19}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v8
-
-    .line 614
-    invoke-virtual {v6, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 618
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+    iget v7, v2, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
 
     const/4 v8, 0x0
 
-    const/high16 v9, 0x3f800000    # 1.0f
+    const/4 v9, 0x0
 
-    const/4 v10, -0x2
+    const/high16 v6, 0x41480000    # 12.5f
 
-    invoke-direct {v7, v8, v10, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-static/range {v4 .. v9}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
 
-    .line 620
-    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    move-result-object v2
 
-    const/high16 v9, 0x41600000    # 14.0f
+    iget-object v3, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    invoke-static {v8, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    .line 593
+    const/4 v4, -0x1
 
-    move-result v8
+    const/4 v5, -0x2
 
-    iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    const/4 v6, 0x0
 
-    .line 621
-    invoke-virtual {v2, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/high16 v7, 0x40400000    # 3.0f
 
-    .line 624
-    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    const/4 v8, 0x0
 
-    invoke-static {v6}, Lcom/example/ui/m3/M3;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v6
-
-    .line 625
-    invoke-virtual {v6, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 626
-    iget-boolean v3, v1, Lcom/example/ui/m3/Data$Pandal;->mustVisit:Z
-
-    if-eqz v3, :cond_118
-
-    .line 627
-    iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v7, v7, Lcom/example/ui/m3/Tokens;->tertiary:I
-
-    invoke-static {v3, v5, v9, v7}, Lcom/example/ui/m3/M3;->icon(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/ImageView;
+    invoke-static/range {v3 .. v9}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
-    .line 628
-    const-string v5, "Must visit"
+    .line 591
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {v3, v5}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
+    .line 595
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 629
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v3, -0x2
 
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    const/high16 v4, 0x3f800000    # 1.0f
 
-    .line 630
-    invoke-static {v7, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    const/4 v5, 0x0
 
-    move-result v7
+    invoke-direct {v2, v5, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-static {v8, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    .line 598
+    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    move-result v8
+    iget-object v2, p1, Lcom/example/ui/m3/Data$Pandal;->id:Ljava/lang/String;
 
-    invoke-direct {v5, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-static {v1, v2}, Lcom/example/ui/m3/Visits;->is(Landroid/content/Context;Ljava/lang/String;)Z
 
-    .line 631
-    invoke-virtual {v6, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    move-result v1
 
-    .line 633
-    :cond_118
-    iget-object v3, v1, Lcom/example/ui/m3/Data$Pandal;->toilet:Ljava/lang/String;
+    .line 599
+    if-eqz v1, :cond_a9
 
-    invoke-virtual {v3}, Ljava/lang/String;->length()I
+    iget-boolean v2, p1, Lcom/example/ui/m3/Data$Pandal;->mustVisit:Z
 
-    move-result v3
+    if-eqz v2, :cond_a9
 
-    const/high16 v5, 0x40c00000    # 6.0f
+    .line 600
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    if-lez v3, :cond_157
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 634
-    iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    iget-object v2, p1, Lcom/example/ui/m3/Data$Pandal;->name:Ljava/lang/String;
 
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget v7, v7, Lcom/example/ui/m3/Tokens;->secondary:I
+    move-result-object v1
 
-    const-string v8, "m3_toilet"
+    const-string v2, ", visited, must visit"
 
-    const/high16 v11, 0x41700000    # 15.0f
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v3, v8, v11, v7}, Lcom/example/ui/m3/M3;->icon(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/ImageView;
+    move-result-object v1
 
-    move-result-object v3
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    .line 635
-    const-string v7, "Nearby toilet"
+    move-result-object v1
 
-    invoke-virtual {v3, v7}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 636
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+    goto :goto_e6
 
-    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 601
+    :cond_a9
+    if-eqz v1, :cond_c4
 
-    .line 637
-    invoke-static {v8, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    .line 602
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    move-result v8
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v13, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    iget-object v2, p1, Lcom/example/ui/m3/Data$Pandal;->name:Ljava/lang/String;
 
-    invoke-static {v13, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result v11
+    move-result-object v1
 
-    invoke-direct {v7, v8, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const-string v2, ", visited"
 
-    .line 638
-    invoke-virtual {v6}, Landroid/widget/LinearLayout;->getChildCount()I
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result v8
+    move-result-object v1
 
-    if-lez v8, :cond_154
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    move-result-object v1
 
-    invoke-static {v8, v5}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    move-result v8
+    goto :goto_e6
 
-    iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    .line 603
+    :cond_c4
+    iget-boolean v1, p1, Lcom/example/ui/m3/Data$Pandal;->mustVisit:Z
 
-    .line 639
-    :cond_154
-    invoke-virtual {v6, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    if-eqz v1, :cond_e1
 
-    .line 641
-    :cond_157
-    if-eqz v4, :cond_18a
+    .line 604
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    .line 642
-    iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v4, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    iget-object v2, p1, Lcom/example/ui/m3/Data$Pandal;->name:Ljava/lang/String;
 
-    iget v4, v4, Lcom/example/ui/m3/Tokens;->visited:I
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v3, v12, v9, v4}, Lcom/example/ui/m3/M3;->icon(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/ImageView;
+    move-result-object v1
 
-    move-result-object v3
+    const-string v2, ", must visit"
 
-    .line 643
-    const-string v4, "Visited"
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
+    move-result-object v1
 
-    .line 644
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    move-result-object v1
 
-    .line 645
-    invoke-static {v7, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    move-result v7
+    goto :goto_e6
 
-    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 606
+    :cond_e1
+    iget-object v1, p1, Lcom/example/ui/m3/Data$Pandal;->name:Ljava/lang/String;
 
-    invoke-static {v8, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    move-result v8
+    .line 609
+    :goto_e6
+    new-instance v1, Lcom/example/ui/m3/ExploreScreen$9;
 
-    invoke-direct {v4, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v1, p0, p1}, Lcom/example/ui/m3/ExploreScreen$9;-><init>(Lcom/example/ui/m3/ExploreScreen;Lcom/example/ui/m3/Data$Pandal;)V
 
-    .line 646
-    invoke-virtual {v6}, Landroid/widget/LinearLayout;->getChildCount()I
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    move-result v7
+    .line 615
+    invoke-static {v0}, Lcom/example/ui/m3/M3;->press(Landroid/view/View;)V
 
-    if-lez v7, :cond_187
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v7, v5}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 647
-    :cond_187
-    invoke-virtual {v6, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 649
-    :cond_18a
-    invoke-virtual {v6}, Landroid/widget/LinearLayout;->getChildCount()I
-
-    move-result v3
-
-    if-lez v3, :cond_1a2
-
-    .line 650
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v3, v10, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 652
-    iget-object v4, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v5, 0x41000000    # 8.0f
-
-    invoke-static {v4, v5}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v4
-
-    iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 653
-    invoke-virtual {v2, v6, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 655
-    :cond_1a2
-    iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    iget-object v4, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v4, v4, Lcom/example/ui/m3/Tokens;->outline:I
-
-    const-string v5, "rf_arrow_right"
-
-    const/high16 v6, 0x41800000    # 16.0f
-
-    invoke-static {v3, v5, v6, v4}, Lcom/example/ui/m3/M3;->icon(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/ImageView;
-
-    move-result-object v3
-
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 656
-    invoke-static {v5, v6}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v7, v6}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v6
-
-    invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 655
-    invoke-virtual {v2, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 657
-    new-instance v3, Lcom/example/ui/m3/ExploreScreen$9;
-
-    invoke-direct {v3, v0, v1}, Lcom/example/ui/m3/ExploreScreen$9;-><init>(Lcom/example/ui/m3/ExploreScreen;Lcom/example/ui/m3/Data$Pandal;)V
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 663
-    invoke-static {v2}, Lcom/example/ui/m3/M3;->press(Landroid/view/View;)V
-
-    .line 664
-    return-object v2
+    .line 616
+    return-object v0
 .end method
 
 .method private selectedIndex()I
@@ -2367,15 +1930,15 @@
 .method private setBody(Landroid/view/View;Ljava/lang/String;I)V
     .registers 7
 
-    .line 701
+    .line 650
     invoke-direct {p0}, Lcom/example/ui/m3/ExploreScreen;->hideKeyboard()V
 
-    .line 702
+    .line 651
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen;->body:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->removeAllViews()V
 
-    .line 703
+    .line 652
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen;->body:Landroid/widget/FrameLayout;
 
     new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
@@ -2386,15 +1949,15 @@
 
     invoke-virtual {v0, p1, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 705
+    .line 654
     iget-object v0, p0, Lcom/example/ui/m3/ExploreScreen;->heading:Landroid/widget/TextView;
 
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 706
+    .line 655
     iput p3, p0, Lcom/example/ui/m3/ExploreScreen;->depth:I
 
-    .line 707
+    .line 656
     iget-object p2, p0, Lcom/example/ui/m3/ExploreScreen;->fab:Landroid/view/View;
 
     if-nez p3, :cond_20
@@ -2409,19 +1972,19 @@
     :goto_22
     invoke-virtual {p2, p3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 708
+    .line 657
     invoke-static {}, Lcom/example/ui/settings/AppPrefs;->reduceMotion()Z
 
     move-result p2
 
     if-nez p2, :cond_57
 
-    .line 709
+    .line 658
     const/4 p2, 0x0
 
     invoke-virtual {p1, p2}, Landroid/view/View;->setAlpha(F)V
 
-    .line 710
+    .line 659
     iget-object p3, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     const/high16 v0, 0x41000000    # 8.0f
@@ -2434,7 +1997,7 @@
 
     invoke-virtual {p1, p3}, Landroid/view/View;->setTranslationY(F)V
 
-    .line 711
+    .line 660
     invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -2449,7 +2012,7 @@
 
     move-result-object p1
 
-    .line 712
+    .line 661
     const/16 p2, 0xdc
 
     invoke-static {p2}, Lcom/example/ui/settings/AppPrefs;->scaledDuration(I)I
@@ -2464,7 +2027,7 @@
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 714
+    .line 663
     :cond_57
     return-void
 .end method
@@ -2472,120 +2035,79 @@
 .method private showRoutes(ZZ)V
     .registers 12
 
-    .line 526
+    .line 512
     new-instance v0, Landroid/widget/ScrollView;
 
     iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 527
+    .line 513
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
 
-    .line 528
+    .line 514
     iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     invoke-static {v2}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    move-result-object v4
+    move-result-object v2
 
-    .line 529
-    iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 515
+    iget-object v3, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    const/high16 v3, 0x41c00000    # 24.0f
+    const/high16 v4, 0x41c00000    # 24.0f
 
-    invoke-static {v2, v3}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    invoke-static {v3, v4}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
-    move-result v2
+    move-result v3
 
-    invoke-virtual {v4, v1, v1, v1, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v2, v1, v1, v1, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 530
-    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
+    .line 516
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
 
-    const/4 v3, -0x1
+    const/4 v4, -0x1
 
     const/4 v5, -0x2
 
-    invoke-direct {v2, v3, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v4, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v0, v4, v2}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v2, v3}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 532
-    if-nez p2, :cond_39
+    .line 518
+    const-string v3, "Metro"
 
-    .line 533
+    if-nez p2, :cond_31
+
+    .line 519
     invoke-static {}, Lcom/example/ui/m3/Data;->metro()Ljava/util/List;
 
-    move-result-object v6
+    move-result-object v4
 
-    iget-object v2, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    invoke-direct {p0, v2, v3, v4}, Lcom/example/ui/m3/ExploreScreen;->addRoutes(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/util/List;)V
 
-    iget v7, v2, Lcom/example/ui/m3/Tokens;->primary:I
+    .line 521
+    :cond_31
+    const-string v4, "Local trains"
 
-    const-string v8, "rf_train"
+    if-nez p1, :cond_3c
 
-    const-string v5, "Metro"
-
-    move-object v3, p0
-
-    invoke-direct/range {v3 .. v8}, Lcom/example/ui/m3/ExploreScreen;->addRoutes(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/util/List;ILjava/lang/String;)V
-
-    goto :goto_3a
-
-    .line 532
-    :cond_39
-    move-object v3, p0
-
-    .line 535
-    :goto_3a
-    if-nez p1, :cond_4b
-
-    .line 536
+    .line 522
     invoke-static {}, Lcom/example/ui/m3/Data;->trains()Ljava/util/List;
-
-    move-result-object v6
-
-    iget-object v2, v3, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v7, v2, Lcom/example/ui/m3/Tokens;->secondary:I
-
-    const-string v8, "rf_train"
-
-    const-string v5, "Local trains"
-
-    invoke-direct/range {v3 .. v8}, Lcom/example/ui/m3/ExploreScreen;->addRoutes(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/util/List;ILjava/lang/String;)V
-
-    .line 538
-    :cond_4b
-    const/4 v2, 0x1
-
-    if-eqz p1, :cond_5a
-
-    invoke-static {}, Lcom/example/ui/m3/Data;->metro()Ljava/util/List;
 
     move-result-object v5
 
-    invoke-interface {v5}, Ljava/util/List;->isEmpty()Z
+    invoke-direct {p0, v2, v4, v5}, Lcom/example/ui/m3/ExploreScreen;->addRoutes(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/util/List;)V
 
-    move-result v5
+    .line 524
+    :cond_3c
+    const/4 v5, 0x1
 
-    if-eqz v5, :cond_5a
+    if-eqz p1, :cond_4b
 
-    move v5, v2
-
-    goto :goto_5b
-
-    :cond_5a
-    move v5, v1
-
-    .line 539
-    :goto_5b
-    if-eqz p2, :cond_68
-
-    invoke-static {}, Lcom/example/ui/m3/Data;->trains()Ljava/util/List;
+    invoke-static {}, Lcom/example/ui/m3/Data;->metro()Ljava/util/List;
 
     move-result-object v6
 
@@ -2593,30 +2115,18 @@
 
     move-result v6
 
-    if-eqz v6, :cond_68
+    if-eqz v6, :cond_4b
 
-    goto :goto_69
+    move v6, v5
 
-    :cond_68
-    move v2, v1
+    goto :goto_4c
 
-    .line 540
-    :goto_69
-    const-string v6, "Route information is unavailable right now."
+    :cond_4b
+    move v6, v1
 
-    if-nez p1, :cond_87
-
-    if-nez p2, :cond_87
-
-    invoke-static {}, Lcom/example/ui/m3/Data;->metro()Ljava/util/List;
-
-    move-result-object v7
-
-    invoke-interface {v7}, Ljava/util/List;->isEmpty()Z
-
-    move-result v7
-
-    if-eqz v7, :cond_87
+    .line 525
+    :goto_4c
+    if-eqz p2, :cond_59
 
     invoke-static {}, Lcom/example/ui/m3/Data;->trains()Ljava/util/List;
 
@@ -2626,60 +2136,91 @@
 
     move-result v7
 
-    if-eqz v7, :cond_87
+    if-eqz v7, :cond_59
 
-    .line 541
-    invoke-direct {p0, v4, v6}, Lcom/example/ui/m3/ExploreScreen;->empty(Landroid/widget/LinearLayout;Ljava/lang/String;)V
+    goto :goto_5a
 
-    goto :goto_8e
+    :cond_59
+    move v5, v1
 
-    .line 542
-    :cond_87
-    if-nez v5, :cond_8b
+    .line 526
+    :goto_5a
+    const-string v7, "Route information is unavailable right now."
 
-    if-eqz v2, :cond_8e
+    if-nez p1, :cond_78
 
-    .line 543
-    :cond_8b
-    invoke-direct {p0, v4, v6}, Lcom/example/ui/m3/ExploreScreen;->empty(Landroid/widget/LinearLayout;Ljava/lang/String;)V
+    if-nez p2, :cond_78
 
-    .line 545
-    :cond_8e
-    :goto_8e
-    if-eqz p1, :cond_93
+    invoke-static {}, Lcom/example/ui/m3/Data;->metro()Ljava/util/List;
 
-    const-string p1, "Metro"
+    move-result-object v8
 
-    goto :goto_9a
+    invoke-interface {v8}, Ljava/util/List;->isEmpty()Z
 
-    :cond_93
-    if-eqz p2, :cond_98
+    move-result v8
 
-    const-string p1, "Local trains"
+    if-eqz v8, :cond_78
 
-    goto :goto_9a
+    invoke-static {}, Lcom/example/ui/m3/Data;->trains()Ljava/util/List;
 
-    :cond_98
-    const-string p1, "Metro & trains"
+    move-result-object v8
 
-    :goto_9a
-    invoke-direct {p0, v0, p1, v1}, Lcom/example/ui/m3/ExploreScreen;->setBody(Landroid/view/View;Ljava/lang/String;I)V
+    invoke-interface {v8}, Ljava/util/List;->isEmpty()Z
 
-    .line 546
+    move-result v8
+
+    if-eqz v8, :cond_78
+
+    .line 527
+    invoke-direct {p0, v2, v7}, Lcom/example/ui/m3/ExploreScreen;->empty(Landroid/widget/LinearLayout;Ljava/lang/String;)V
+
+    goto :goto_7f
+
+    .line 528
+    :cond_78
+    if-nez v6, :cond_7c
+
+    if-eqz v5, :cond_7f
+
+    .line 529
+    :cond_7c
+    invoke-direct {p0, v2, v7}, Lcom/example/ui/m3/ExploreScreen;->empty(Landroid/widget/LinearLayout;Ljava/lang/String;)V
+
+    .line 531
+    :cond_7f
+    :goto_7f
+    if-eqz p1, :cond_82
+
+    goto :goto_88
+
+    :cond_82
+    if-eqz p2, :cond_86
+
+    move-object v3, v4
+
+    goto :goto_88
+
+    :cond_86
+    const-string v3, "Metro & trains"
+
+    :goto_88
+    invoke-direct {p0, v0, v3, v1}, Lcom/example/ui/m3/ExploreScreen;->setBody(Landroid/view/View;Ljava/lang/String;I)V
+
+    .line 532
     return-void
 .end method
 
 .method private trailTitle(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 750
+    .line 699
     if-nez p1, :cond_5
 
     const-string p1, "Kolkata"
 
     return-object p1
 
-    .line 751
+    .line 700
     :cond_5
     const-string v0, "NORTH_KOLKATA"
 
@@ -2693,7 +2234,7 @@
 
     return-object p1
 
-    .line 752
+    .line 701
     :cond_10
     const-string v0, "SOUTH_KOLKATA"
 
@@ -2707,7 +2248,7 @@
 
     return-object p1
 
-    .line 753
+    .line 702
     :cond_1b
     const-string v0, "BONEDI_BARI"
 
@@ -2721,7 +2262,7 @@
 
     return-object p1
 
-    .line 754
+    .line 703
     :cond_26
     const-string v0, "KALYANI"
 
@@ -2735,7 +2276,7 @@
 
     return-object p1
 
-    .line 755
+    .line 704
     :cond_31
     const-string v0, "KOLKATA_THEME_2026"
 
@@ -2749,7 +2290,7 @@
 
     return-object p1
 
-    .line 756
+    .line 705
     :cond_3c
     const-string p1, "Durga Puja"
 
@@ -3294,7 +2835,7 @@
 .end method
 
 .method showDetail(Lcom/example/ui/m3/Data$Pandal;Z)V
-    .registers 28
+    .registers 27
 
     .line 318
     move-object/from16 v0, p0
@@ -3342,11 +2883,11 @@
     .line 324
     new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
 
-    const/4 v7, -0x1
+    const/4 v6, -0x1
 
-    const/4 v8, -0x2
+    const/4 v7, -0x2
 
-    invoke-direct {v5, v7, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v5, v6, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v2, v4, v5}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -3355,29 +2896,29 @@
 
     invoke-virtual {v1}, Lcom/example/ui/m3/Data$Pandal;->meta()Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v6
 
-    invoke-virtual {v7}, Ljava/lang/String;->length()I
+    invoke-virtual {v6}, Ljava/lang/String;->length()I
 
-    move-result v7
+    move-result v6
 
-    if-nez v7, :cond_3f
+    if-nez v6, :cond_3f
 
     .line 328
-    const-string v7, "Kolkata"
+    const-string v6, "Kolkata"
 
     goto :goto_43
 
     :cond_3f
     invoke-virtual {v1}, Lcom/example/ui/m3/Data$Pandal;->meta()Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v6
 
     :goto_43
-    iget-object v9, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
     .line 327
-    invoke-static {v5, v7, v9}, Lcom/example/ui/m3/M3;->overline(Landroid/content/Context;Ljava/lang/String;Lcom/example/ui/m3/Tokens;)Landroid/widget/TextView;
+    invoke-static {v5, v6, v8}, Lcom/example/ui/m3/M3;->overline(Landroid/content/Context;Ljava/lang/String;Lcom/example/ui/m3/Tokens;)Landroid/widget/TextView;
 
     move-result-object v5
 
@@ -3386,34 +2927,34 @@
     .line 329
     iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    iget-object v7, v1, Lcom/example/ui/m3/Data$Pandal;->name:Ljava/lang/String;
+    iget-object v6, v1, Lcom/example/ui/m3/Data$Pandal;->name:Ljava/lang/String;
 
-    iget-object v9, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    invoke-static {v5, v7, v9}, Lcom/example/ui/m3/M3;->headline(Landroid/content/Context;Ljava/lang/String;Lcom/example/ui/m3/Tokens;)Landroid/widget/TextView;
+    invoke-static {v5, v6, v8}, Lcom/example/ui/m3/M3;->headline(Landroid/content/Context;Ljava/lang/String;Lcom/example/ui/m3/Tokens;)Landroid/widget/TextView;
 
     move-result-object v5
 
     .line 330
-    iget-object v9, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    const/4 v13, 0x0
 
     const/4 v14, 0x0
 
-    const/4 v15, 0x0
+    const/4 v9, -0x1
 
-    const/4 v10, -0x1
+    const/4 v10, -0x2
 
-    const/4 v11, -0x2
+    const/4 v11, 0x0
 
-    const/4 v12, 0x0
+    const/high16 v12, 0x41000000    # 8.0f
 
-    const/high16 v13, 0x41000000    # 8.0f
+    invoke-static/range {v8 .. v14}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-static/range {v9 .. v15}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
+    move-result-object v6
 
-    move-result-object v7
-
-    invoke-virtual {v4, v5, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 333
     iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
@@ -3423,108 +2964,108 @@
     move-result-object v5
 
     .line 334
-    iget-boolean v7, v1, Lcom/example/ui/m3/Data$Pandal;->mustVisit:Z
+    iget-boolean v6, v1, Lcom/example/ui/m3/Data$Pandal;->mustVisit:Z
 
-    const/4 v9, 0x0
+    const/4 v8, 0x0
 
-    const/4 v10, 0x1
+    const/4 v9, 0x1
 
-    if-eqz v7, :cond_7f
+    if-eqz v6, :cond_7f
 
     .line 335
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    const-string v12, "Must visit"
+    const-string v11, "Must visit"
 
-    invoke-static {v7, v11, v12, v10, v9}, Lcom/example/ui/m3/M3;->chip(Landroid/content/Context;Lcom/example/ui/m3/Tokens;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/view/View;
+    invoke-static {v6, v10, v11, v9, v8}, Lcom/example/ui/m3/M3;->chip(Landroid/content/Context;Lcom/example/ui/m3/Tokens;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/view/View;
 
-    move-result-object v7
+    move-result-object v6
 
-    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 337
     :cond_7f
-    iget-object v7, v1, Lcom/example/ui/m3/Data$Pandal;->toilet:Ljava/lang/String;
+    iget-object v6, v1, Lcom/example/ui/m3/Data$Pandal;->toilet:Ljava/lang/String;
 
-    invoke-virtual {v7}, Ljava/lang/String;->length()I
-
-    move-result v7
-
-    const-string v11, "m3_toilet"
-
-    const/high16 v12, 0x41000000    # 8.0f
-
-    if-lez v7, :cond_f4
-
-    .line 338
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v7}, Lcom/example/ui/m3/M3;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v7
-
-    .line 339
-    iget-object v13, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    iget-object v14, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v14, v14, Lcom/example/ui/m3/Tokens;->secondary:I
-
-    const/high16 v15, 0x41600000    # 14.0f
-
-    invoke-static {v13, v11, v15, v14}, Lcom/example/ui/m3/M3;->icon(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/ImageView;
-
-    move-result-object v13
-
-    new-instance v14, Landroid/widget/LinearLayout$LayoutParams;
-
-    iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 340
-    invoke-static {v3, v15}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v3
-
-    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v6, v15}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    invoke-virtual {v6}, Ljava/lang/String;->length()I
 
     move-result v6
 
-    invoke-direct {v14, v3, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/high16 v10, 0x41000000    # 8.0f
+
+    const-string v11, "m3_toilet"
+
+    if-lez v6, :cond_f4
+
+    .line 338
+    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    invoke-static {v6}, Lcom/example/ui/m3/M3;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v6
 
     .line 339
-    invoke-virtual {v7, v13, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    iget-object v12, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    iget-object v13, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+
+    iget v13, v13, Lcom/example/ui/m3/Tokens;->secondary:I
+
+    const/high16 v14, 0x41600000    # 14.0f
+
+    invoke-static {v12, v11, v14, v13}, Lcom/example/ui/m3/M3;->icon(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/ImageView;
+
+    move-result-object v12
+
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+
+    iget-object v15, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    .line 340
+    invoke-static {v15, v14}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v15
+
+    iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    invoke-static {v3, v14}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    invoke-direct {v13, v15, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 339
+    invoke-virtual {v6, v12, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 341
     iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    iget-object v12, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    iget v6, v6, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
+    iget v12, v12, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
+
+    const/16 v21, 0x0
 
     const/16 v22, 0x0
 
-    const/16 v23, 0x0
+    const-string v18, "Toilets nearby"
 
-    const-string v19, "Toilets nearby"
+    const/high16 v19, 0x41480000    # 12.5f
 
-    const/high16 v20, 0x41480000    # 12.5f
+    move-object/from16 v17, v3
 
-    move-object/from16 v18, v3
+    move/from16 v20, v12
 
-    move/from16 v21, v6
-
-    invoke-static/range {v18 .. v23}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
+    invoke-static/range {v17 .. v22}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
 
     move-result-object v3
 
     .line 343
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v6, v8, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v12, v7, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 345
     iget-object v13, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
@@ -3535,39 +3076,39 @@
 
     move-result v13
 
-    iput v13, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v13, v12, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 346
-    invoke-virtual {v7, v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v6, v3, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 347
     const-string v3, "Nearby toilet available"
 
-    invoke-virtual {v7, v3}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+    invoke-virtual {v6, v3}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
     .line 348
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v3, v8, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v7, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 350
     invoke-virtual {v5}, Landroid/widget/LinearLayout;->getChildCount()I
 
-    move-result v6
+    move-result v12
 
-    if-lez v6, :cond_f1
+    if-lez v12, :cond_f1
 
-    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    iget-object v12, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    invoke-static {v6, v12}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    invoke-static {v12, v10}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
-    move-result v6
+    move-result v12
 
-    iput v6, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v12, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 351
     :cond_f1
-    invoke-virtual {v5, v7, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v5, v6, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 353
     :cond_f4
@@ -3584,12 +3125,12 @@
     .line 354
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v3, v8, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v7, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 357
     iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    invoke-static {v6, v12}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+    invoke-static {v6, v10}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
     move-result v6
 
@@ -3600,9 +3141,9 @@
 
     iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    const-string v8, "Visited"
+    const-string v10, "Visited"
 
-    invoke-static {v6, v7, v8, v10, v9}, Lcom/example/ui/m3/M3;->chip(Landroid/content/Context;Lcom/example/ui/m3/Tokens;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/view/View;
+    invoke-static {v6, v7, v10, v9, v8}, Lcom/example/ui/m3/M3;->chip(Landroid/content/Context;Lcom/example/ui/m3/Tokens;Ljava/lang/String;ZLandroid/view/View$OnClickListener;)Landroid/view/View;
 
     move-result-object v6
 
@@ -3619,21 +3160,21 @@
     .line 361
     iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
+    const/16 v22, 0x0
+
     const/16 v23, 0x0
 
-    const/16 v24, 0x0
+    const/16 v18, -0x2
 
     const/16 v19, -0x2
 
-    const/16 v20, -0x2
+    const/16 v20, 0x0
 
-    const/16 v21, 0x0
+    const/high16 v21, 0x41400000    # 12.0f
 
-    const/high16 v22, 0x41400000    # 12.0f
+    move-object/from16 v17, v3
 
-    move-object/from16 v18, v3
-
-    invoke-static/range {v18 .. v24}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static/range {v17 .. v23}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
@@ -3648,81 +3189,35 @@
     move-result-object v3
 
     .line 366
-    iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v5, v5, Lcom/example/ui/m3/Tokens;->tertiaryContainer:I
-
-    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v7, 0x42000000    # 32.0f
-
-    invoke-static {v5, v6, v7}, Lcom/example/ui/m3/M3;->round(ILandroid/content/Context;F)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v5
-
-    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 367
-    iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v6, 0x41c00000    # 24.0f
-
-    invoke-static {v5, v6}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v7, v6}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v7
-
-    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 368
-    invoke-static {v8, v6}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v8
-
-    iget-object v9, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v9, v6}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v9
-
-    .line 367
-    invoke-virtual {v3, v5, v7, v8, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 369
     iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object v6, v1, Lcom/example/ui/m3/Data$Pandal;->trail:Ljava/lang/String;
 
     invoke-direct {v0, v6}, Lcom/example/ui/m3/ExploreScreen;->trailTitle(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v19
+    move-result-object v18
 
     iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    iget v6, v6, Lcom/example/ui/m3/Tokens;->onTertiaryContainer:I
+    iget v6, v6, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
 
-    const/16 v22, 0x1
+    const/16 v21, 0x1
 
-    const v23, 0x3e0f5c29    # 0.14f
+    const v22, 0x3e0f5c29    # 0.14f
 
-    const/high16 v20, 0x41300000    # 11.0f
+    const/high16 v19, 0x41300000    # 11.0f
 
-    move-object/from16 v18, v5
+    move-object/from16 v17, v5
 
-    move/from16 v21, v6
+    move/from16 v20, v6
 
-    invoke-static/range {v18 .. v23}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
+    invoke-static/range {v17 .. v22}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
 
     move-result-object v5
 
     invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 371
+    .line 368
     iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object v6, v1, Lcom/example/ui/m3/Data$Pandal;->highlight:Ljava/lang/String;
@@ -3731,237 +3226,191 @@
 
     move-result v6
 
-    if-nez v6, :cond_194
+    if-nez v6, :cond_168
 
-    .line 372
+    .line 369
     const-string v6, "A must-see stop on your Kolkata pandal route."
 
-    move-object/from16 v19, v6
+    move-object/from16 v18, v6
 
-    goto :goto_198
+    goto :goto_16c
 
-    .line 373
-    :cond_194
+    .line 370
+    :cond_168
     iget-object v6, v1, Lcom/example/ui/m3/Data$Pandal;->highlight:Ljava/lang/String;
 
-    move-object/from16 v19, v6
+    move-object/from16 v18, v6
 
-    :goto_198
+    :goto_16c
     iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    iget v6, v6, Lcom/example/ui/m3/Tokens;->onTertiaryContainer:I
+    iget v6, v6, Lcom/example/ui/m3/Tokens;->onSurface:I
 
-    .line 371
-    const/high16 v20, 0x41900000    # 18.0f
+    .line 368
+    const/high16 v19, 0x41900000    # 18.0f
+
+    const/16 v21, 0x0
 
     const/16 v22, 0x0
 
-    const/16 v23, 0x0
+    move-object/from16 v17, v5
 
-    move-object/from16 v18, v5
+    move/from16 v20, v6
 
-    move/from16 v21, v6
-
-    invoke-static/range {v18 .. v23}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
+    invoke-static/range {v17 .. v22}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
 
     move-result-object v5
 
     iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 375
-    const/16 v19, -0x1
+    .line 372
+    const/16 v18, -0x1
 
-    const/16 v20, -0x2
+    const/16 v19, -0x2
 
-    const/16 v21, 0x0
+    const/16 v20, 0x0
 
-    const/high16 v22, 0x41200000    # 10.0f
+    const/high16 v21, 0x41000000    # 8.0f
 
-    const/16 v24, 0x0
+    const/16 v23, 0x0
 
-    move-object/from16 v18, v6
+    move-object/from16 v17, v6
 
-    invoke-static/range {v18 .. v24}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static/range {v17 .. v23}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v6
 
-    .line 371
+    .line 368
     invoke-virtual {v3, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 377
+    .line 374
     iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    const/high16 v22, 0x41c00000    # 24.0f
+    const/high16 v21, 0x41c00000    # 24.0f
 
-    move-object/from16 v18, v5
+    move-object/from16 v17, v5
 
-    invoke-static/range {v18 .. v24}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static/range {v17 .. v23}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v5
 
     invoke-virtual {v4, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 380
+    .line 377
     iget-object v3, v1, Lcom/example/ui/m3/Data$Pandal;->metro:Ljava/lang/String;
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
     move-result v3
 
-    if-lez v3, :cond_1d6
+    if-lez v3, :cond_1aa
 
-    move v3, v10
+    move v3, v9
 
-    goto :goto_1d7
+    goto :goto_1ab
 
-    :cond_1d6
+    :cond_1aa
     const/4 v3, 0x0
 
-    .line 381
-    :goto_1d7
+    .line 378
+    :goto_1ab
     iget-object v5, v1, Lcom/example/ui/m3/Data$Pandal;->toilet:Ljava/lang/String;
 
     invoke-virtual {v5}, Ljava/lang/String;->length()I
 
     move-result v5
 
-    if-lez v5, :cond_1e1
+    if-lez v5, :cond_1b5
 
-    move v5, v10
+    move v5, v9
 
-    goto :goto_1e2
+    goto :goto_1b6
 
-    :cond_1e1
+    :cond_1b5
     const/4 v5, 0x0
 
-    .line 382
-    :goto_1e2
+    .line 379
+    :goto_1b6
     iget-object v6, v1, Lcom/example/ui/m3/Data$Pandal;->food:Ljava/lang/String;
 
     invoke-virtual {v6}, Ljava/lang/String;->length()I
 
     move-result v6
 
-    if-lez v6, :cond_1ed
+    if-lez v6, :cond_1c1
 
-    move/from16 v16, v10
+    move/from16 v16, v9
 
-    goto :goto_1ef
+    goto :goto_1c3
 
-    :cond_1ed
+    :cond_1c1
     const/16 v16, 0x0
 
-    .line 383
-    :goto_1ef
-    if-nez v3, :cond_1f5
+    .line 380
+    :goto_1c3
+    if-nez v3, :cond_1c9
 
-    if-nez v5, :cond_1f5
+    if-nez v5, :cond_1c9
 
-    if-eqz v16, :cond_277
+    if-eqz v16, :cond_21f
 
-    .line 384
-    :cond_1f5
+    .line 381
+    :cond_1c9
     iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
     iget v7, v7, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
 
-    const/16 v22, 0x1
+    const/16 v21, 0x1
 
-    const v23, 0x3e0f5c29    # 0.14f
+    const v22, 0x3e0f5c29    # 0.14f
 
-    const-string v19, "GOOD TO KNOW"
+    const-string v18, "GOOD TO KNOW"
 
-    const/high16 v20, 0x41300000    # 11.0f
+    const/high16 v19, 0x41300000    # 11.0f
 
-    move-object/from16 v18, v6
+    move-object/from16 v17, v6
 
-    move/from16 v21, v7
+    move/from16 v20, v7
 
-    invoke-static/range {v18 .. v23}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
+    invoke-static/range {v17 .. v22}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
 
     move-result-object v6
 
     iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 386
-    const/16 v19, -0x1
+    .line 383
+    const/16 v18, -0x1
 
-    const/16 v20, -0x2
+    const/16 v19, -0x2
 
-    const/16 v21, 0x0
+    const/16 v20, 0x0
 
-    const/high16 v22, 0x41c00000    # 24.0f
+    const/high16 v21, 0x41c00000    # 24.0f
 
-    const/16 v23, 0x0
+    const/16 v22, 0x0
 
-    const/high16 v24, 0x41000000    # 8.0f
+    const/high16 v23, 0x41000000    # 8.0f
 
-    move-object/from16 v18, v7
+    move-object/from16 v17, v7
 
-    invoke-static/range {v18 .. v24}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static/range {v17 .. v23}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v7
 
-    .line 384
+    .line 381
     invoke-virtual {v4, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 389
+    .line 386
     iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     invoke-static {v6}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v6
 
-    .line 390
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v7, v7, Lcom/example/ui/m3/Tokens;->surfaceContainerLow:I
-
-    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v9, 0x41c00000    # 24.0f
-
-    invoke-static {v7, v8, v9}, Lcom/example/ui/m3/M3;->round(ILandroid/content/Context;F)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v7
-
-    invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 391
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v7, v12}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v7
-
-    iget-object v8, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v9, 0x40800000    # 4.0f
-
-    invoke-static {v8, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v8
-
-    iget-object v13, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 392
-    invoke-static {v13, v12}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v12
-
-    iget-object v13, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v13, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v9
-
-    .line 391
-    invoke-virtual {v6, v7, v8, v12, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 393
-    if-eqz v3, :cond_260
+    .line 387
+    if-eqz v3, :cond_208
 
     const-string v3, "Nearest metro"
 
@@ -3971,9 +3420,9 @@
 
     invoke-direct {v0, v6, v8, v3, v7}, Lcom/example/ui/m3/ExploreScreen;->info(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 394
-    :cond_260
-    if-eqz v5, :cond_269
+    .line 388
+    :cond_208
+    if-eqz v5, :cond_211
 
     const-string v3, "Toilets"
 
@@ -3981,9 +3430,9 @@
 
     invoke-direct {v0, v6, v11, v3, v5}, Lcom/example/ui/m3/ExploreScreen;->info(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 395
-    :cond_269
-    if-eqz v16, :cond_274
+    .line 389
+    :cond_211
+    if-eqz v16, :cond_21c
 
     const-string v3, "Food nearby"
 
@@ -3993,62 +3442,60 @@
 
     invoke-direct {v0, v6, v7, v3, v5}, Lcom/example/ui/m3/ExploreScreen;->info(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 396
-    :cond_274
+    .line 390
+    :cond_21c
     invoke-virtual {v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 399
-    :cond_277
-    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 393
+    :cond_21f
+    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    iget-object v12, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    new-instance v3, Lcom/example/ui/m3/ExploreScreen$7;
+    new-instance v15, Lcom/example/ui/m3/ExploreScreen$7;
 
-    invoke-direct {v3, v0, v1}, Lcom/example/ui/m3/ExploreScreen$7;-><init>(Lcom/example/ui/m3/ExploreScreen;Lcom/example/ui/m3/Data$Pandal;)V
+    invoke-direct {v15, v0, v1}, Lcom/example/ui/m3/ExploreScreen$7;-><init>(Lcom/example/ui/m3/ExploreScreen;Lcom/example/ui/m3/Data$Pandal;)V
 
-    const-string v13, "Open in Maps"
+    const-string v12, "Open in Maps"
 
-    const-string v14, "rf_pin"
+    const-string v13, "rf_pin"
 
-    const/4 v15, 0x0
+    const/4 v14, 0x0
 
-    move-object/from16 v16, v3
-
-    invoke-static/range {v11 .. v16}, Lcom/example/ui/m3/M3;->button(Landroid/content/Context;Lcom/example/ui/m3/Tokens;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
+    invoke-static/range {v10 .. v15}, Lcom/example/ui/m3/M3;->button(Landroid/content/Context;Lcom/example/ui/m3/Tokens;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
 
     move-result-object v3
 
-    .line 406
-    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 400
+    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object v5, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 407
+    .line 401
     const/high16 v6, 0x42400000    # 48.0f
 
     invoke-static {v5, v6}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
-    move-result v13
+    move-result v12
 
-    .line 406
-    const/4 v12, -0x1
+    .line 400
+    const/4 v11, -0x1
 
-    const/4 v14, 0x0
+    const/4 v13, 0x0
 
-    const/high16 v15, 0x41c00000    # 24.0f
+    const/high16 v14, 0x41c00000    # 24.0f
+
+    const/4 v15, 0x0
 
     const/16 v16, 0x0
 
-    const/16 v17, 0x0
-
-    invoke-static/range {v11 .. v17}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static/range {v10 .. v16}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v5
 
     invoke-virtual {v4, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 409
+    .line 403
     iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object v5, v1, Lcom/example/ui/m3/Data$Pandal;->id:Ljava/lang/String;
@@ -4057,710 +3504,658 @@
 
     move-result v3
 
-    .line 410
-    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 404
+    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    iget-object v12, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    .line 411
-    if-eqz v3, :cond_2b5
+    .line 405
+    if-eqz v3, :cond_25a
 
     const-string v5, "Mark as not visited"
 
-    goto :goto_2b7
+    goto :goto_25c
 
-    :cond_2b5
+    :cond_25a
     const-string v5, "Mark as visited"
 
-    :goto_2b7
-    move-object v13, v5
+    :goto_25c
+    move-object v12, v5
 
-    .line 412
-    if-eqz v3, :cond_2bd
+    .line 406
+    if-eqz v3, :cond_262
 
     const-string v5, "rf_check"
 
-    goto :goto_2bf
+    goto :goto_264
 
-    :cond_2bd
+    :cond_262
     const-string v5, "rf_star"
 
-    :goto_2bf
-    move-object v14, v5
+    :goto_264
+    move-object v13, v5
 
-    new-instance v5, Lcom/example/ui/m3/ExploreScreen$8;
+    new-instance v15, Lcom/example/ui/m3/ExploreScreen$8;
 
-    move/from16 v7, p2
+    move/from16 v5, p2
 
-    invoke-direct {v5, v0, v1, v3, v7}, Lcom/example/ui/m3/ExploreScreen$8;-><init>(Lcom/example/ui/m3/ExploreScreen;Lcom/example/ui/m3/Data$Pandal;ZZ)V
+    invoke-direct {v15, v0, v1, v3, v5}, Lcom/example/ui/m3/ExploreScreen$8;-><init>(Lcom/example/ui/m3/ExploreScreen;Lcom/example/ui/m3/Data$Pandal;ZZ)V
 
-    .line 410
-    const/4 v15, 0x1
+    .line 404
+    const/4 v14, 0x1
 
-    move-object/from16 v16, v5
-
-    invoke-static/range {v11 .. v16}, Lcom/example/ui/m3/M3;->button(Landroid/content/Context;Lcom/example/ui/m3/Tokens;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
+    invoke-static/range {v10 .. v15}, Lcom/example/ui/m3/M3;->button(Landroid/content/Context;Lcom/example/ui/m3/Tokens;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)Landroid/view/View;
 
     move-result-object v1
 
-    .line 424
-    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 418
+    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
     iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    .line 425
+    .line 419
     invoke-static {v3, v6}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
 
-    move-result v13
+    move-result v12
 
-    .line 424
-    const/4 v12, -0x1
+    .line 418
+    const/4 v11, -0x1
 
-    const/4 v14, 0x0
+    const/4 v13, 0x0
 
-    const/high16 v15, 0x41000000    # 8.0f
-
-    const/16 v16, 0x0
-
-    const/16 v17, 0x0
-
-    invoke-static/range {v11 .. v17}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v3
-
-    invoke-virtual {v4, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 427
-    const-string v1, "Pandal details"
-
-    invoke-direct {v0, v2, v1, v10}, Lcom/example/ui/m3/ExploreScreen;->setBody(Landroid/view/View;Ljava/lang/String;I)V
-
-    .line 428
-    return-void
-.end method
-
-.method showList(Ljava/lang/String;)V
-    .registers 19
-
-    .line 453
-    move-object/from16 v0, p0
-
-    move-object/from16 v1, p1
-
-    invoke-direct {v0}, Lcom/example/ui/m3/ExploreScreen;->hideKeyboard()V
-
-    .line 455
-    const-string v2, "MUST_VISIT"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    const-string v3, "VISITED"
-
-    const/4 v4, 0x0
-
-    if-eqz v2, :cond_33
-
-    .line 456
-    new-instance v2, Ljava/util/ArrayList;
-
-    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
-
-    .line 457
-    invoke-static {}, Lcom/example/ui/m3/ExploreScreen;->allPandals()Ljava/util/List;
-
-    move-result-object v5
-
-    invoke-interface {v5}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v5
-
-    :cond_1f
-    :goto_1f
-    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v6
-
-    if-eqz v6, :cond_bd
-
-    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v6
-
-    check-cast v6, Lcom/example/ui/m3/Data$Pandal;
-
-    iget-boolean v7, v6, Lcom/example/ui/m3/Data$Pandal;->mustVisit:Z
-
-    if-eqz v7, :cond_1f
-
-    invoke-interface {v2, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    goto :goto_1f
-
-    .line 458
-    :cond_33
-    const-string v2, "METRO_ROUTES"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    const/4 v5, 0x1
-
-    if-eqz v2, :cond_40
-
-    .line 459
-    invoke-direct {v0, v5, v4}, Lcom/example/ui/m3/ExploreScreen;->showRoutes(ZZ)V
-
-    .line 460
-    return-void
-
-    .line 461
-    :cond_40
-    const-string v2, "TOILETS"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_6d
-
-    .line 462
-    new-instance v2, Ljava/util/ArrayList;
-
-    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
-
-    .line 463
-    invoke-static {}, Lcom/example/ui/m3/ExploreScreen;->allPandals()Ljava/util/List;
-
-    move-result-object v5
-
-    invoke-interface {v5}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v5
-
-    :cond_55
-    :goto_55
-    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v6
-
-    if-eqz v6, :cond_bd
-
-    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v6
-
-    check-cast v6, Lcom/example/ui/m3/Data$Pandal;
-
-    iget-object v7, v6, Lcom/example/ui/m3/Data$Pandal;->toilet:Ljava/lang/String;
-
-    invoke-virtual {v7}, Ljava/lang/String;->length()I
-
-    move-result v7
-
-    if-lez v7, :cond_55
-
-    invoke-interface {v2, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    goto :goto_55
-
-    .line 464
-    :cond_6d
-    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_9a
-
-    .line 465
-    new-instance v2, Ljava/util/ArrayList;
-
-    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
-
-    .line 466
-    invoke-static {}, Lcom/example/ui/m3/ExploreScreen;->allPandals()Ljava/util/List;
-
-    move-result-object v5
-
-    invoke-interface {v5}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v5
-
-    :cond_80
-    :goto_80
-    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v6
-
-    if-eqz v6, :cond_bd
-
-    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v6
-
-    check-cast v6, Lcom/example/ui/m3/Data$Pandal;
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    iget-object v8, v6, Lcom/example/ui/m3/Data$Pandal;->id:Ljava/lang/String;
-
-    invoke-static {v7, v8}, Lcom/example/ui/m3/Visits;->is(Landroid/content/Context;Ljava/lang/String;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_80
-
-    invoke-interface {v2, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    goto :goto_80
-
-    .line 467
-    :cond_9a
-    const-string v2, "ROUTES"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_a6
-
-    .line 468
-    invoke-direct {v0, v4, v4}, Lcom/example/ui/m3/ExploreScreen;->showRoutes(ZZ)V
-
-    .line 469
-    return-void
-
-    .line 470
-    :cond_a6
-    const-string v2, "TRAIN_ROUTES"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_b2
-
-    .line 471
-    invoke-direct {v0, v4, v5}, Lcom/example/ui/m3/ExploreScreen;->showRoutes(ZZ)V
-
-    .line 472
-    return-void
-
-    .line 473
-    :cond_b2
-    if-nez v1, :cond_b9
-
-    .line 474
-    invoke-static {}, Lcom/example/ui/m3/ExploreScreen;->allPandals()Ljava/util/List;
-
-    move-result-object v2
-
-    goto :goto_bd
-
-    .line 476
-    :cond_b9
-    invoke-static {v1}, Lcom/example/ui/m3/Data;->forTrail(Ljava/lang/String;)Ljava/util/List;
-
-    move-result-object v2
-
-    .line 479
-    :cond_bd
-    :goto_bd
-    new-instance v5, Landroid/widget/ScrollView;
-
-    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-direct {v5, v6}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
-
-    .line 480
-    invoke-virtual {v5, v4}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
-
-    .line 481
-    iget-object v6, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v6}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v6
-
-    .line 482
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v8, 0x41c00000    # 24.0f
-
-    invoke-static {v7, v8}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v7
-
-    invoke-virtual {v6, v4, v4, v4, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 483
-    new-instance v7, Landroid/widget/FrameLayout$LayoutParams;
-
-    const/4 v9, -0x1
-
-    const/4 v10, -0x2
-
-    invoke-direct {v7, v9, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v5, v6, v7}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 486
-    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    new-instance v7, Ljava/lang/StringBuilder;
-
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-interface {v2}, Ljava/util/List;->size()I
-
-    move-result v9
-
-    invoke-virtual {v7, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    const-string v9, " pandals"
-
-    invoke-virtual {v7, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v12
-
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v14, v7, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
+    const/high16 v14, 0x41000000    # 8.0f
 
     const/4 v15, 0x0
 
     const/16 v16, 0x0
 
-    const/high16 v13, 0x41480000    # 12.5f
+    invoke-static/range {v10 .. v16}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-static/range {v11 .. v16}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
+    move-result-object v3
 
-    move-result-object v7
+    invoke-virtual {v4, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    iget-object v9, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 421
+    const-string v1, "Pandal details"
 
-    .line 488
-    const/4 v11, -0x2
+    invoke-direct {v0, v2, v1, v9}, Lcom/example/ui/m3/ExploreScreen;->setBody(Landroid/view/View;Ljava/lang/String;I)V
 
-    const/high16 v12, 0x40000000    # 2.0f
+    .line 422
+    return-void
+.end method
 
-    const/4 v13, 0x0
+.method showList(Ljava/lang/String;)V
+    .registers 16
 
-    const/4 v14, 0x0
+    .line 442
+    invoke-direct {p0}, Lcom/example/ui/m3/ExploreScreen;->hideKeyboard()V
 
-    const/high16 v15, 0x41400000    # 12.0f
+    .line 444
+    const-string v0, "MUST_VISIT"
 
-    invoke-static/range {v9 .. v15}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    const-string v1, "VISITED"
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_2f
+
+    .line 445
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 446
+    invoke-static {}, Lcom/example/ui/m3/ExploreScreen;->allPandals()Ljava/util/List;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :cond_1b
+    :goto_1b
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_b9
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/example/ui/m3/Data$Pandal;
+
+    iget-boolean v5, v4, Lcom/example/ui/m3/Data$Pandal;->mustVisit:Z
+
+    if-eqz v5, :cond_1b
+
+    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_1b
+
+    .line 447
+    :cond_2f
+    const-string v0, "METRO_ROUTES"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    const/4 v3, 0x1
+
+    if-eqz v0, :cond_3c
+
+    .line 448
+    invoke-direct {p0, v3, v2}, Lcom/example/ui/m3/ExploreScreen;->showRoutes(ZZ)V
+
+    .line 449
+    return-void
+
+    .line 450
+    :cond_3c
+    const-string v0, "TOILETS"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_69
+
+    .line 451
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 452
+    invoke-static {}, Lcom/example/ui/m3/ExploreScreen;->allPandals()Ljava/util/List;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :cond_51
+    :goto_51
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_b9
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/example/ui/m3/Data$Pandal;
+
+    iget-object v5, v4, Lcom/example/ui/m3/Data$Pandal;->toilet:Ljava/lang/String;
+
+    invoke-virtual {v5}, Ljava/lang/String;->length()I
+
+    move-result v5
+
+    if-lez v5, :cond_51
+
+    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_51
+
+    .line 453
+    :cond_69
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_96
+
+    .line 454
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 455
+    invoke-static {}, Lcom/example/ui/m3/ExploreScreen;->allPandals()Ljava/util/List;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :cond_7c
+    :goto_7c
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_b9
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/example/ui/m3/Data$Pandal;
+
+    iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    iget-object v6, v4, Lcom/example/ui/m3/Data$Pandal;->id:Ljava/lang/String;
+
+    invoke-static {v5, v6}, Lcom/example/ui/m3/Visits;->is(Landroid/content/Context;Ljava/lang/String;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_7c
+
+    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_7c
+
+    .line 456
+    :cond_96
+    const-string v0, "ROUTES"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a2
+
+    .line 457
+    invoke-direct {p0, v2, v2}, Lcom/example/ui/m3/ExploreScreen;->showRoutes(ZZ)V
+
+    .line 458
+    return-void
+
+    .line 459
+    :cond_a2
+    const-string v0, "TRAIN_ROUTES"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_ae
+
+    .line 460
+    invoke-direct {p0, v2, v3}, Lcom/example/ui/m3/ExploreScreen;->showRoutes(ZZ)V
+
+    .line 461
+    return-void
+
+    .line 462
+    :cond_ae
+    if-nez p1, :cond_b5
+
+    .line 463
+    invoke-static {}, Lcom/example/ui/m3/ExploreScreen;->allPandals()Ljava/util/List;
+
+    move-result-object v0
+
+    goto :goto_b9
+
+    .line 465
+    :cond_b5
+    invoke-static {p1}, Lcom/example/ui/m3/Data;->forTrail(Ljava/lang/String;)Ljava/util/List;
+
+    move-result-object v0
+
+    .line 468
+    :cond_b9
+    :goto_b9
+    new-instance v3, Landroid/widget/ScrollView;
+
+    iget-object v4, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    invoke-direct {v3, v4}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    .line 469
+    invoke-virtual {v3, v2}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
+
+    .line 470
+    iget-object v4, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    invoke-static {v4}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v4
+
+    .line 471
+    iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    const/high16 v6, 0x41c00000    # 24.0f
+
+    invoke-static {v5, v6}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
+
+    move-result v5
+
+    invoke-virtual {v4, v2, v2, v2, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 472
+    new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v6, -0x1
+
+    const/4 v7, -0x2
+
+    invoke-direct {v5, v6, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v3, v4, v5}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 475
+    iget-object v8, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v6, " pandals"
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v9
 
+    iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+
+    iget v11, v5, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/high16 v10, 0x41480000    # 12.5f
+
+    invoke-static/range {v8 .. v13}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
+
+    move-result-object v5
+
+    iget-object v6, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    .line 477
+    const/4 v8, -0x2
+
+    const/high16 v9, 0x40000000    # 2.0f
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/high16 v12, 0x41400000    # 12.0f
+
+    invoke-static/range {v6 .. v12}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v6
+
+    .line 475
+    invoke-virtual {v4, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 480
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_129
+
+    .line 481
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_122
+
+    .line 482
+    const-string p1, "No visits yet. Open a pandal and tap Mark as visited."
+
+    goto :goto_124
+
+    .line 483
+    :cond_122
+    const-string p1, "No pandals in this trail yet. Try another filter."
+
+    .line 481
+    :goto_124
+    invoke-direct {p0, v4, p1}, Lcom/example/ui/m3/ExploreScreen;->empty(Landroid/widget/LinearLayout;Ljava/lang/String;)V
+
+    goto/16 :goto_1e1
+
+    .line 485
+    :cond_129
+    new-instance p1, Ljava/util/LinkedHashMap;
+
+    invoke-direct {p1}, Ljava/util/LinkedHashMap;-><init>()V
+
     .line 486
-    invoke-virtual {v6, v7, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    .line 491
-    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
+    move-result-object v0
 
-    move-result v7
-
-    if-eqz v7, :cond_12e
-
-    .line 492
-    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    :goto_132
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_127
+    if-eqz v1, :cond_163
 
-    .line 493
-    const-string v1, "No visits yet. Open a pandal and tap Mark as visited."
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    goto :goto_129
+    move-result-object v1
 
-    .line 494
-    :cond_127
-    const-string v1, "No pandals in this trail yet. Try another filter."
+    check-cast v1, Lcom/example/ui/m3/Data$Pandal;
+
+    .line 487
+    iget-object v5, v1, Lcom/example/ui/m3/Data$Pandal;->zone:Ljava/lang/String;
+
+    invoke-virtual {v5}, Ljava/lang/String;->length()I
+
+    move-result v5
+
+    if-nez v5, :cond_149
+
+    const-string v5, "Kolkata"
+
+    goto :goto_14b
+
+    :cond_149
+    iget-object v5, v1, Lcom/example/ui/m3/Data$Pandal;->zone:Ljava/lang/String;
+
+    .line 488
+    :goto_14b
+    invoke-interface {p1, v5}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_159
+
+    new-instance v6, Ljava/util/ArrayList;
+
+    invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-interface {p1, v5, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 489
+    :cond_159
+    invoke-interface {p1, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/util/List;
+
+    invoke-interface {v5, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 490
+    goto :goto_132
+
+    .line 491
+    :cond_163
+    invoke-interface {p1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :goto_16b
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1e1
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/Map$Entry;
 
     .line 492
-    :goto_129
-    invoke-direct {v0, v6, v1}, Lcom/example/ui/m3/ExploreScreen;->empty(Landroid/widget/LinearLayout;Ljava/lang/String;)V
+    iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    goto/16 :goto_213
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
-    .line 496
-    :cond_12e
-    new-instance v1, Ljava/util/LinkedHashMap;
+    move-result-object v1
 
-    invoke-direct {v1}, Ljava/util/LinkedHashMap;-><init>()V
+    check-cast v1, Ljava/lang/String;
 
-    .line 497
-    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-virtual {v1}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v6
 
-    :goto_137
-    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    move-result v3
+    iget v8, v1, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
 
-    if-eqz v3, :cond_168
+    const/4 v9, 0x1
 
-    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    const v10, 0x3df5c28f    # 0.12f
 
-    move-result-object v3
+    const/high16 v7, 0x41300000    # 11.0f
 
-    check-cast v3, Lcom/example/ui/m3/Data$Pandal;
+    invoke-static/range {v5 .. v10}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    iget-object v5, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+
+    .line 495
+    const/4 v6, -0x1
+
+    const/4 v7, -0x2
+
+    const/high16 v8, 0x40000000    # 2.0f
+
+    const/high16 v9, 0x41400000    # 12.0f
+
+    const/4 v10, 0x0
+
+    const/high16 v11, 0x41000000    # 8.0f
+
+    invoke-static/range {v5 .. v11}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v5
+
+    .line 492
+    invoke-virtual {v4, v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 498
-    iget-object v7, v3, Lcom/example/ui/m3/Data$Pandal;->zone:Ljava/lang/String;
+    iget-object v1, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    invoke-virtual {v7}, Ljava/lang/String;->length()I
+    invoke-static {v1}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    move-result v7
-
-    if-nez v7, :cond_14e
-
-    const-string v7, "Kolkata"
-
-    goto :goto_150
-
-    :cond_14e
-    iget-object v7, v3, Lcom/example/ui/m3/Data$Pandal;->zone:Ljava/lang/String;
+    move-result-object v1
 
     .line 499
-    :goto_150
-    invoke-interface {v1, v7}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
-    move-result v9
+    move-result-object v0
 
-    if-nez v9, :cond_15e
-
-    new-instance v9, Ljava/util/ArrayList;
-
-    invoke-direct {v9}, Ljava/util/ArrayList;-><init>()V
-
-    invoke-interface {v1, v7, v9}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    check-cast v0, Ljava/util/List;
 
     .line 500
-    :cond_15e
-    invoke-interface {v1, v7}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v0}, Ljava/util/List;->size()I
 
-    move-result-object v7
+    move-result v5
 
-    check-cast v7, Ljava/util/List;
+    const/16 v6, 0x3c
 
-    invoke-interface {v7, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-static {v5, v6}, Ljava/lang/Math;->min(II)I
+
+    move-result v5
 
     .line 501
-    goto :goto_137
+    move v6, v2
+
+    :goto_1ba
+    if-ge v6, v5, :cond_1dd
 
     .line 502
-    :cond_168
-    invoke-interface {v1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+    invoke-interface {v0, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v7
 
-    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+    check-cast v7, Lcom/example/ui/m3/Data$Pandal;
 
-    move-result-object v1
+    invoke-direct {p0, v7}, Lcom/example/ui/m3/ExploreScreen;->row(Lcom/example/ui/m3/Data$Pandal;)Landroid/view/View;
 
-    :goto_170
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    move-result-object v7
 
-    move-result v2
-
-    if-eqz v2, :cond_213
-
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/util/Map$Entry;
+    invoke-virtual {v1, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 503
-    iget-object v9, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    add-int/lit8 v7, v5, -0x1
 
-    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+    if-ge v6, v7, :cond_1da
 
-    move-result-object v3
+    iget-object v7, p0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
 
-    check-cast v3, Ljava/lang/String;
+    iget-object v8, p0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
 
-    invoke-virtual {v3}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
+    const/high16 v9, 0x41600000    # 14.0f
 
-    move-result-object v10
+    invoke-static {v7, v8, v9}, Lcom/example/ui/m3/M3;->divider(Landroid/content/Context;Lcom/example/ui/m3/Tokens;F)Landroid/view/View;
 
-    iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
+    move-result-object v7
 
-    iget v12, v3, Lcom/example/ui/m3/Tokens;->onSurfaceVariant:I
+    invoke-virtual {v1, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const/4 v13, 0x1
+    .line 501
+    :cond_1da
+    add-int/lit8 v6, v6, 0x1
 
-    const v14, 0x3df5c28f    # 0.12f
+    goto :goto_1ba
 
-    const/high16 v11, 0x41300000    # 11.0f
-
-    invoke-static/range {v9 .. v14}, Lcom/example/ui/m3/M3;->type(Landroid/content/Context;Ljava/lang/String;FIIF)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    iget-object v9, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
+    .line 505
+    :cond_1dd
+    invoke-virtual {v4, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 506
-    const/4 v10, -0x1
+    goto :goto_16b
 
-    const/4 v11, -0x2
+    .line 508
+    :cond_1e1
+    :goto_1e1
+    const-string p1, "Explore"
 
-    const/high16 v12, 0x40000000    # 2.0f
-
-    const/high16 v13, 0x41400000    # 12.0f
-
-    const/4 v14, 0x0
-
-    const/high16 v15, 0x41000000    # 8.0f
-
-    invoke-static/range {v9 .. v15}, Lcom/example/ui/m3/M3;->lp(Landroid/content/Context;IIFFFF)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v7
-
-    .line 503
-    invoke-virtual {v6, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {p0, v3, p1, v2}, Lcom/example/ui/m3/ExploreScreen;->setBody(Landroid/view/View;Ljava/lang/String;I)V
 
     .line 509
-    iget-object v3, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v3}, Lcom/example/ui/m3/M3;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v3
-
-    .line 510
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    iget v7, v7, Lcom/example/ui/m3/Tokens;->surfaceContainerLow:I
-
-    iget-object v9, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v7, v9, v8}, Lcom/example/ui/m3/M3;->round(ILandroid/content/Context;F)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v7
-
-    invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 511
-    iget-object v7, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v9, 0x40800000    # 4.0f
-
-    invoke-static {v7, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v7
-
-    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    const/high16 v11, 0x40000000    # 2.0f
-
-    invoke-static {v10, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v10
-
-    iget-object v12, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    .line 512
-    invoke-static {v12, v9}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v9
-
-    iget-object v12, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    invoke-static {v12, v11}, Lcom/example/ui/m3/M3;->dp(Landroid/content/Context;F)I
-
-    move-result v11
-
-    .line 511
-    invoke-virtual {v3, v7, v10, v9, v11}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 513
-    invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/util/List;
-
-    .line 514
-    invoke-interface {v2}, Ljava/util/List;->size()I
-
-    move-result v7
-
-    const/16 v9, 0x3c
-
-    invoke-static {v7, v9}, Ljava/lang/Math;->min(II)I
-
-    move-result v7
-
-    .line 515
-    move v9, v4
-
-    :goto_1eb
-    if-ge v9, v7, :cond_20e
-
-    .line 516
-    invoke-interface {v2, v9}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v10
-
-    check-cast v10, Lcom/example/ui/m3/Data$Pandal;
-
-    invoke-direct {v0, v10}, Lcom/example/ui/m3/ExploreScreen;->row(Lcom/example/ui/m3/Data$Pandal;)Landroid/view/View;
-
-    move-result-object v10
-
-    invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 517
-    add-int/lit8 v10, v7, -0x1
-
-    if-ge v9, v10, :cond_20b
-
-    iget-object v10, v0, Lcom/example/ui/m3/ExploreScreen;->activity:Landroid/app/Activity;
-
-    iget-object v11, v0, Lcom/example/ui/m3/ExploreScreen;->t:Lcom/example/ui/m3/Tokens;
-
-    const/high16 v12, 0x42800000    # 64.0f
-
-    invoke-static {v10, v11, v12}, Lcom/example/ui/m3/M3;->divider(Landroid/content/Context;Lcom/example/ui/m3/Tokens;F)Landroid/view/View;
-
-    move-result-object v10
-
-    invoke-virtual {v3, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 515
-    :cond_20b
-    add-int/lit8 v9, v9, 0x1
-
-    goto :goto_1eb
-
-    .line 519
-    :cond_20e
-    invoke-virtual {v6, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 520
-    goto/16 :goto_170
-
-    .line 522
-    :cond_213
-    :goto_213
-    const-string v1, "Explore"
-
-    invoke-direct {v0, v5, v1, v4}, Lcom/example/ui/m3/ExploreScreen;->setBody(Landroid/view/View;Ljava/lang/String;I)V
-
-    .line 523
     return-void
 .end method
 
